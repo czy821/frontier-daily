@@ -8,6 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
   <style>
     :root {
       --bg-page: #FAF9F6;
@@ -70,6 +71,20 @@
     }
     .reading-progress-fill {
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kaiti-reading {
+      font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "BiauKai", Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+    .kaiti-reading-body {
+      font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "BiauKai", Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.9;
+      letter-spacing: 0.025em;
+      color: #1F2937;
+    }
+    html.dark .kaiti-reading-body {
+      color: #E2E8F0;
     }
   </style>
 </head>
@@ -239,7 +254,7 @@
           <span>导出 daily_edition.json</span>
         </button>
       </div>
-      <div id="liveDeepDiveBody" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm leading-relaxed"></div>
+      <div id="liveDeepDiveBody" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       <div id="livePapersRow" class="hidden pt-3 border-t border-[var(--border-soft)] space-y-2"></div>
     </section>
 
@@ -2369,17 +2384,17 @@ print("最终闭环状态:", state["summary"])`,
           const sid = makeSnippetId(ed.date, 'deepdive', c.title);
           const saved = Boolean(permanentSnippets[sid]);
           return `
-            <div class="surface-soft rounded-xl p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold accent-jade">${c.title}</span>
+            <div class="surface-soft rounded-xl p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-soft)]">
+                <span class="kaiti-reading text-base font-bold accent-jade">${c.title}</span>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="px-1.5 py-0.5 rounded bg-amber-600/15 accent-bronze text-[10px] font-semibold">${c.tag}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-600/15 accent-bronze text-[11px] font-medium">${c.tag}</span>
                   <button type="button" data-dd-idx="${idx}" class="dd-fav-btn px-1.5 py-0.5 rounded text-[11px] font-semibold cursor-pointer ${
                     saved ? 'bg-amber-600/20 accent-bronze' : 'surface-card text-muted-custom hover:text-amber-600'
                   }" title="${saved ? '已永久收藏' : '永久收藏本段导读'}">${saved ? '★' : '☆'}</button>
                 </div>
               </div>
-              <p class="text-xs sm:text-sm text-muted-custom leading-relaxed">${c.text}</p>
+              <p class="kaiti-reading-body text-justify">${c.text}</p>
             </div>
           `;
         }).join('');
