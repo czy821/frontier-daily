@@ -1,7 +1,15 @@
 {
   "retention_days": 40,
-  "updated_at_bjt": "2026-12-04 22:40:27 +08:00",
+  "updated_at_bjt": "2026-12-05 06:10:54 +08:00",
   "editions": [
+    {
+      "date": "2026-12-05",
+      "issue": "第 339 期",
+      "focus": "AI4MBSE 与认知数字孪生 · 36 分钟预算",
+      "headline": "低空商业落地，先造认知数字孪生",
+      "subtitle": "Graphify 与 Understand-Anything 让代码/文档变知识图谱；AI4MBSE 正走向低空与航空验证闭环。本期 36 分钟拆商业、岗位与零显卡路径，帮你在不追热搜中积累复利。",
+      "file": "data/archive/2026-12-05.json"
+    },
     {
       "date": "2026-12-04",
       "issue": "第 338 期",

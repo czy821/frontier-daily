@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-05",
+  "issue": "第 339 期",
+  "focus": "AI4MBSE 与认知数字孪生 · 36 分钟预算",
+  "headline": "低空商业落地，先造认知数字孪生",
+  "subtitle": "Graphify 与 Understand-Anything 让代码/文档变知识图谱；AI4MBSE 正走向低空与航空验证闭环。本期 36 分钟拆商业、岗位与零显卡路径，帮你在不追热搜中积累复利。",
+  "defaultTrack": "4",
+  "defaultSalary": "embodied_fleet",
+  "signals": [
+    {
+      "label": "AI4MBSE 市场",
+      "value": "$18.5B→$165B",
+      "sub": "2026→2035，CAGR 26–38%，航空/低空验证是首批场景"
+    },
+    {
+      "label": "认知数字孪生壁垒",
+      "value": "93.5/100",
+      "sub": "本体+验证+行业流程，非单纯模型参数"
+    },
+    {
+      "label": "开源知识图谱热度",
+      "value": "★25.3万",
+      "sub": "Graphify 15.7万 + Understand-Anything 9.5万，代码/文档变图"
+    },
+    {
+      "label": "零显卡入场",
+      "value": "CPU + Python",
+      "sub": "需求追溯、GraphRAG 原型可今晚跑通"
+    }
+  ],
+  "aiDeepDive": {
+    "productAndCommercial": "Graphify（★15.7万）与Understand-Anything（★9.5万）把代码、文档、SQL、配置和PDF转成可查询知识图谱，产品形态已从搜索框走向“可追溯的工程记忆”。在低空/航空，需求-接口-测试-适航证据的闭环最适合先商业化：减少评审返工、缩短取证审计时间。项目可用开源图数据库+CPU服务器起量，部署成本远低于重型PLM定制；但收入仍取决于行业模板与数据治理，而非模型参数。",
+    "techSummary": "拐点在“图+本体+仿真”的缝合：SysML v2提供模型骨架，BFO/IOF-Core约束工业语义，GraphRAG把散落PDF和设计变更接进认知数字孪生；MINDI提醒视觉基础模型缺实例维度，孪生不能只靠“看图”，还要实例级对齐。USC AIHub则显示高校算力正公共化，产业链价值转向数据治理、本体工程、验证与适航服务，CPU侧图计算更稀缺。",
+    "roleInsight": "高附加值岗位是MBSE系统工程师、本体/知识图谱工程师、数字孪生验证与适航证据工程师。中国应届18–30万元，资深45–80万元，Lead 90–150万元；美国应届$10–14万、资深$16–23万、Lead $25万+；韩国应届4500–6500万韩元、资深8000–12000万、Lead 1.4亿+。按PPP看中国资深不弱，壁垒在SysML v2、图查询、航空流程与可复现交付。",
+    "labSpotlight": "优先看EPFL ICT4SM郑晓晨组（AI4DESE母港）、南科大AIM郑晓晨课题组、ETH SAFARI/RSL、KAIST、NUS/NTU与CMU RI。套磁别只发简历：附SysML v2需求片段、GraphRAG小原型和README，证明你能把“文档→图→验证”跑通。EPFL直系推荐与JCR Q1是长期信号，零显卡项目也能展示工程品味。",
+    "beginnerPath": "今晚就做三件事：用Python把10条需求与测试写成CSV，画成节点图；读SysML v2官方示例，抄一个需求图；把结果发GitHub并写200字复盘。免费资源：MIT Missing Semester补齐命令行/Git，d2l.ai补基础，GraphRAG与MCP官方文档，鱼香ROS 2练工程。全程CPU即可，不需要显卡。",
+    "studentStrategy": "别挤“只会调参/标数据”的短跑赛道。用CPU图算法+公开航空文档做一个小而完整的追溯Demo，持续迭代本体模板和测试报告；每学期产出一个可审计工件。它不依赖算力，却能在保研、实习和面试中形成复利。"
+  },
+  "microWin": {
+    "title": "12 分钟搭一个需求-测试追溯图",
+    "duration": "约 12 分钟 · ¥0 预算",
+    "desc": "用纯标准库把需求—测试关系建成有向图，立刻看到孤儿需求与变更影响面；这是MBSE追溯性的最小闭环，跑通即有正反馈。",
+    "code": "req = {\n    'R1': ['T1'],\n    'R2': ['T1', 'T2'],\n    'R3': [],\n    'R4': ['T3'],\n}\n\ndef reach(start):\n    seen, stack = set(), [start]\n    while stack:\n        x = stack.pop()\n        if x in seen:\n            continue\n        seen.add(x)\n        stack += req.get(x, [])\n    return seen\n\norphans = [r for r, ts in req.items() if not ts]\nimpact = reach('R2')\nprint('孤儿需求:', orphans)\nprint('R2 影响测试:', sorted(x for x in impact if x.startswith('T')))\nprint('覆盖率:', f'{(len(req)-len(orphans))/len(req):.0%}')",
+    "verify": "运行后应输出孤儿需求 ['R3']、R2 影响测试 ['T1', 'T2']、覆盖率 75%。"
+  },
+  "quote": "真正的护城河，不是抢到最多算力，而是把复杂系统讲清楚、可追溯、可验证。",
+  "tip": "读到此处先停30秒，做三次慢呼吸。今天只保留一个动作：跑通微交付并写下三行复盘；其余收藏夹可以明天再看，信息不会因为你休息而消失。",
+  "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
+  "updated_at_bjt": "2026-12-05 06:10:54 +08:00",
+  "reading_budget_minutes": 36,
+  "liveSignals": [
+    {
+      "type": "前沿产品",
+      "title": "Graphify-Labs/graphify (★157085): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowled",
+      "url": "https://github.com/Graphify-Labs/graphify"
+    },
+    {
+      "type": "前沿产品",
+      "title": "Egonex-AI/Understand-Anything (★95476): Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph",
+      "url": "https://github.com/Egonex-AI/Understand-Anything"
+    },
+    {
+      "type": "学术论文",
+      "title": "MINDI: The Missing Instance Dimension in Visual Foundation Models",
+      "url": "http://arxiv.org/abs/2612.06304v1"
+    },
+    {
+      "type": "学术论文",
+      "title": "USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
+      "url": "http://arxiv.org/abs/2612.06141v1"
+    }
+  ]
+}
