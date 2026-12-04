@@ -508,7 +508,13 @@
                 复制成就卡
               </button>
             </div>
-            <div id="savedReflectionsList" class="space-y-1.5 max-h-28 overflow-y-auto text-xs"></div>
+            <div class="surface-card rounded-xl px-3 py-2.5 flex items-center justify-between gap-2.5">
+              <div id="savedReflectionsList" class="text-xs text-muted-custom truncate flex-1">尚无记录——写下今晚 1 句收获吧</div>
+              <button id="openReflectionsSpaceBtn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-soft hover:border-amber-600/50 text-[11px] font-semibold accent-bronze cursor-pointer">
+                <i data-lucide="book-heart" class="w-3.5 h-3.5"></i>
+                <span>收获手账 (<span id="reflectionsCountBadge">0</span>)</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -570,6 +576,43 @@ permissions:
         <p>2. 在仓库 <strong>Settings → Pages</strong> 中将 Source 设为 <strong>GitHub Actions</strong>（或 Branch <code>main</code> / root）。</p>
         <p>3. 在 <strong>Actions</strong> 标签页分别可手动触发 <code>Daily Frontier Brief Update</code>（每晚 22:45 日更）与 <code>Quarterly Baseline Update</code>（每季度首日自动刷新产业/产品/薪资/名校中长期基线）。</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Reflections Journal Space Modal -->
+  <div id="reflectionsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="surface-card rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="book-heart" class="w-5 h-5 accent-bronze"></i>
+          <div>
+            <h3 class="text-lg font-bold">每日一句收获手账空间</h3>
+            <p class="text-xs text-muted-custom">专门收纳你每天封存的真实进步，支持按日期回顾与导出 Markdown 复盘</p>
+          </div>
+        </div>
+        <button id="closeReflectionsModal" type="button" class="p-1.5 rounded-lg surface-soft cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Filter & Export Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 shrink-0">
+        <div class="sm:col-span-4 flex items-center gap-1.5 surface-soft rounded-xl px-3 py-1.5">
+          <i data-lucide="calendar" class="w-4 h-4 accent-bronze shrink-0"></i>
+          <input id="refDateFilter" type="date" aria-label="按日期查找收获" class="w-full bg-transparent text-xs sm:text-sm focus:outline-none cursor-pointer" />
+        </div>
+        <div class="sm:col-span-5 flex items-center gap-1.5 surface-soft rounded-xl px-3 py-1.5">
+          <i data-lucide="search" class="w-4 h-4 text-muted-custom shrink-0"></i>
+          <input id="refKeywordFilter" type="text" placeholder="搜索收获关键词..." class="w-full bg-transparent text-xs sm:text-sm focus:outline-none" />
+        </div>
+        <button id="exportReflectionsMdBtn" type="button" class="sm:col-span-3 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl bg-[#164E4A] hover:bg-[#113d3a] text-white text-xs font-semibold cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>导出 .md</span>
+        </button>
+      </div>
+
+      <!-- Reflections Timeline List -->
+      <div id="reflectionsSpaceList" class="flex-1 overflow-y-auto space-y-2.5 pr-1 min-h-[220px]"></div>
     </div>
   </div>
 
@@ -1855,16 +1898,84 @@ print("最终闭环状态:", state["summary"])`,
       }
 
       const listEl = document.getElementById('savedReflectionsList');
-      if (state.reflections.length === 0) {
-        listEl.innerHTML = `<div class="text-muted-custom italic">尚无记录——写下今天哪怕 1 句收获，给大脑一个清晰的正向闭环。</div>`;
-      } else {
-        listEl.innerHTML = state.reflections.slice(0, 4).map((r) => `
-          <div class="surface-card rounded-lg px-2.5 py-1.5 flex items-start justify-between gap-2">
-            <span>${r.text}</span>
-            <span class="text-[10px] text-muted-custom shrink-0">${r.date}</span>
-          </div>
-        `).join('');
+      const countBadge = document.getElementById('reflectionsCountBadge');
+      if (countBadge) countBadge.textContent = state.reflections.length;
+      if (listEl) {
+        if (state.reflections.length === 0) {
+          listEl.textContent = '尚无记录——写下今晚 1 句收获，自动收纳进手账空间';
+        } else {
+          const latest = state.reflections[0];
+          listEl.textContent = `最新 (${latest.date})：${latest.text}`;
+        }
       }
+      renderReflectionsSpace();
+    }
+
+    function renderReflectionsSpace() {
+      const box = document.getElementById('reflectionsSpaceList');
+      if (!box) return;
+      const dateVal = (document.getElementById('refDateFilter')?.value || '').trim();
+      const kwVal = (document.getElementById('refKeywordFilter')?.value || '').trim().toLowerCase();
+
+      const indexed = state.reflections.map((r, idx) => ({ ...r, _idx: idx }));
+      const filtered = indexed.filter((r) => {
+        if (dateVal && r.date !== dateVal) return false;
+        if (kwVal && !`${r.date} ${r.text}`.toLowerCase().includes(kwVal)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        box.innerHTML = `
+          <div class="surface-soft rounded-xl p-8 text-center space-y-2">
+            <div class="text-sm font-bold">${state.reflections.length === 0 ? '收获手账还是空的' : '没有匹配该筛选条件的记录'}</div>
+            <p class="text-xs text-muted-custom">${state.reflections.length === 0 ? '在模块 05 写下今晚 1 句真实收获并点击「封存今日收获」，就会整齐收纳在这里。' : '尝试清空日期或更换关键词查看全部收获。'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = filtered.map((r) => `
+        <div class="surface-soft rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-[#0D131D] text-amber-300 text-xs font-bold tabular-nums">${r.date}</span>
+            <button type="button" data-del-ref="${r._idx}" class="del-ref-btn px-2 py-0.5 rounded-md surface-card text-[11px] text-red-600 dark:text-red-400 font-medium hover:opacity-85 cursor-pointer">删除</button>
+          </div>
+          <p class="kaiti-reading-body">${r.text}</p>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.del-ref-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-del-ref'));
+          if (!isNaN(i) && i >= 0 && i < state.reflections.length) {
+            state.reflections.splice(i, 1);
+            saveState();
+            renderFeedbackWorkshop();
+            showToast('已删除该条收获记录');
+          }
+        });
+      });
+    }
+
+    function exportReflectionsMarkdown() {
+      if (state.reflections.length === 0) {
+        showToast('手账里还没有收获记录可导出');
+        return;
+      }
+      const lines = ['# 夜航灯 · 每日一句真实收获手账', ''];
+      state.reflections.forEach((r) => {
+        lines.push(`- **${r.date}**：${r.text}`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `frontier_daily_reflections_${getBeijingTodayDate()}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`已导出 ${state.reflections.length} 条收获为 Markdown`);
     }
 
     function applyTheme() {
@@ -2968,6 +3079,28 @@ print("最终闭环状态:", state["summary"])`,
           body: ed.tip || ''
         });
       });
+
+      // Dedicated Reflections Journal Space Modal bindings
+      const refModal = document.getElementById('reflectionsModal');
+      document.getElementById('openReflectionsSpaceBtn').addEventListener('click', () => {
+        renderReflectionsSpace();
+        refModal.classList.remove('hidden');
+        refModal.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('closeReflectionsModal').addEventListener('click', () => {
+        refModal.classList.add('hidden');
+        refModal.classList.remove('flex');
+      });
+      refModal.addEventListener('click', (e) => {
+        if (e.target === refModal) {
+          refModal.classList.add('hidden');
+          refModal.classList.remove('flex');
+        }
+      });
+      document.getElementById('refDateFilter').addEventListener('change', renderReflectionsSpace);
+      document.getElementById('refKeywordFilter').addEventListener('input', renderReflectionsSpace);
+      document.getElementById('exportReflectionsMdBtn').addEventListener('click', exportReflectionsMarkdown);
       document.getElementById('exportFavsBtn').addEventListener('click', exportPermanentFavorites);
       document.getElementById('importFavsInput').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
