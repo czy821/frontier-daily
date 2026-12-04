@@ -1,13 +1,13 @@
 {
   "retention_days": 40,
-  "updated_at_bjt": "2026-12-04 22:27:20 +08:00",
+  "updated_at_bjt": "2026-12-04 22:40:27 +08:00",
   "editions": [
     {
       "date": "2026-12-04",
       "issue": "第 338 期",
       "focus": "多智能体研发协作与 Agent Infra · 36 分钟预算",
-      "headline": "多智能体落地年：MCP 与百万年薪架构岗",
-      "subtitle": "Paige 随 ARR 5.04 亿美元上线，LangChain 成协作底座；Agent Infra 走向规模化，架构岗走俏。今晚 12 分钟跑通纯 Python 消息总线，不追焦虑。",
+      "headline": "MCP 网关成新控制面，百万年薪缺架构师",
+      "subtitle": "LangChain 与 Paperclip 把 Agent 管理推向工作台，MCP 网关成为企业治理入口；百万年薪岗位要的是协议、评测与成本控制能力。别追每条新闻，今晚跑通一个最小网关，就已领先。",
       "file": "data/archive/2026-12-04.json"
     }
   ]

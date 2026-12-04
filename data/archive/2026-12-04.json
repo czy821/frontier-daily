@@ -2,72 +2,72 @@
   "date": "2026-12-04",
   "issue": "第 338 期",
   "focus": "多智能体研发协作与 Agent Infra · 36 分钟预算",
-  "headline": "多智能体落地年：MCP 与百万年薪架构岗",
-  "subtitle": "Paige 随 ARR 5.04 亿美元上线，LangChain 成协作底座；Agent Infra 走向规模化，架构岗走俏。今晚 12 分钟跑通纯 Python 消息总线，不追焦虑。",
+  "headline": "MCP 网关成新控制面，百万年薪缺架构师",
+  "subtitle": "LangChain 与 Paperclip 把 Agent 管理推向工作台，MCP 网关成为企业治理入口；百万年薪岗位要的是协议、评测与成本控制能力。别追每条新闻，今晚跑通一个最小网关，就已领先。",
   "defaultTrack": "3A",
   "defaultSalary": "agent_infra",
   "signals": [
     {
-      "label": "Agent Infra 2035 TAM",
-      "value": "$294.7B",
-      "sub": "2026 为 78 亿美元，CAGR 43.6% 居全赛道前列"
+      "label": "3A 市场规模",
+      "value": "7.8B→294.7B",
+      "sub": "2026→2035 美元，CAGR 43.6%"
     },
     {
-      "label": "规模化多智能体生产",
+      "label": "生产渗透",
       "value": "18–25%",
-      "sub": "65–72% 企业已进入 Agent 实验，鸿沟即机会"
+      "sub": "多智能体规模化；65–72% 仍在实验"
     },
     {
-      "label": "PagerDuty ARR",
-      "value": "$504M",
-      "sub": "FY27 指引上调，Paige AI Agent 正式随财报交付"
+      "label": "LangChain",
+      "value": "15.0万★",
+      "sub": "Agent 工程平台，社区采用信号"
     },
     {
-      "label": "LangChain 星标",
-      "value": "150K+",
-      "sub": "Agent 工程平台成为事实上的协作底座"
+      "label": "Paperclip",
+      "value": "11.9万★",
+      "sub": "开源管理工作中的 Agent"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "商业化已清晰分层：底层是 LangChain（15 万星）这类 Agent 工程平台，把编排、记忆、评测与沙箱收敛成 SDK；中层是 paperclip（近 12 万星）的开源控制台，把 Agent 当数字员工排班与审计；上层是 PagerDuty 把 Paige Agent 直接绑进 ARR 报表，FY27 指引上调、ARR 达 5.04 亿美元。8 家金融公司把它写进 2026 财报议程，采购口径从“试点预算”转向“生产线预算”，客户问的不再是 demo，而是 SLA、可观测性与单任务成本——ROI 第一次被真正量化。",
-    "techSummary": "拐点不在模型能力，而在协议与运行时。MCP 统一工具接入、A2A 统一智能体间通信，让多智能体从 prompt 拼装变成可部署的服务网格；云原生沙箱与细粒度权限，把不可控的自主性关进可审计的笼子。今日两篇论文指向同一处：FireAnt 做端侧 agentic phone control 的高效调度，Agentic Geometric Perception 给智能体补上空间几何理解——都在为“有限算力下稳定跑通”服务。65–72% 企业实验、仅 18–25% 规模化，这道鸿沟就是可靠性工程的市场。",
-    "roleInsight": "岗位分三层：Agent 编排工程师（编排与评测集建设）、Agent Infra 架构师（沙箱隔离、状态存储、可观测性与成本治理）、系统 Lead（把业务流程翻译成 Agent 拓扑并背 ROI）。薪资：美国应届 14–18 万美元、资深 22–28 万、Lead 32 万+；中国一线应届 30–45 万人民币、资深 60–100 万、Lead 120 万+ 常带期权；韩国经 KAIST/SNU 进 Naver、Upstage，应届 6000–8000 万韩元，PPP 下性价比更高。壁垒不是会调 API，而是把不可靠的自主性做成可运维系统。",
-    "labSpotlight": "美国首选 Berkeley SkyLab（vLLM 出身，Agent 推理调度）与 CMU PDL；韩国 KAIST CAMELab、SNU 系统侧强，全奖免学费，套磁要亮系统实现；欧洲 ETH SAFARI（Onur Mutlu）与 EPFL 郑晓晨组（AI4MBSE×认知数字孪生）对无算力者友好，SysML v2 + GraphRAG 即可出成果；新加坡 NUS HELIX 端侧存算、NTU MARS Lab 有 NVIDIA Grant。切入法：读一篇组内近作，写 300 字复现笔记加一个最小 PR，胜过海投。",
-    "beginnerPath": "今晚三件事：一、跑一遍 MCP 官方文档 Quickstart，理解“工具即服务”；二、pip install langgraph，写一个两节点最小图，让一个 Agent 产出、一个 Agent 审核；三、读 FireAnt 摘要，记下端侧调度与云端的差异。免费资源：MIT Missing Semester 补命令行与 Git、d2l.ai 补深度学习直觉、LangGraph 教程补编排、Hugging Face LeRobot 补具身。全程零 GPU，只用 CPU 与免费额度。",
-    "studentStrategy": "别卷“会调更多模型”，去卷“让一次任务可复现、可计费”。给每个小项目配一个评测脚本与成本表，CPU 就能跑；把周报写成 Agent 日志。三个月后，你可能是同学里唯一有可运维作品的人。算力不是门槛，可观测性才是复利。"
+    "productAndCommercial": "今日信号集中：LangChain 以 15 万星升级为 Agent 工程平台，Paperclip 以 11.9 万星切入“工作里的 Agent 管理台”，竞争从模型转向编排、权限与审计。Snowflake 的 MCP Gateway 指南说明，企业入口正变成统一网关：认证、限流、成本核算与留痕。ROI 不看 demo，而看闭环率、人工接管率与单任务成本；能省人时的 Agent，常数月回本。",
+    "techSummary": "底层拐点在“协议+运行时+沙箱”。MCP 统一工具、资源、提示接口，A2A 连接 Agent 协作；云原生沙箱隔离执行，网关承接身份、配额与审计。FireAnt 的端侧手机控制、Agentic Geometric Perception 说明 Agent 正走向多模态与设备操作，权限与可观测性成刚需。3A 市场 2026 年约 78 亿美元，2035 年看至 2947 亿美元，CAGR 43.6%，增量主要来自生产级编排与治理，而非单点模型。",
+    "roleInsight": "高价值岗位分三层：Agent Infra 架构师管运行时、沙箱、网关与多租户；编排工程师管任务分解、重试与人工接管；评测工程师管轨迹回放、权限审计与成本看板。薪资：中国应届 25–40 万、资深 60–100 万、Lead 120–250 万；美国湾区总包约 15–22、25–40、45–70 万美元；首尔约为湾区 55–75%，按 PPP 接近 70–85%。壁垒是讲清协议、失败恢复、安全与单位成本，而非会调 API。",
+    "labSpotlight": "高校切入点：美国看 Berkeley SkyLab（vLLM/推理系统）、MIT CSAIL、Stanford SAIL；韩国 KAIST CAMELab、SNU 适合全奖与系统方向；欧洲 ETH SAFARI/RSL、EPFL ICT4SM 重系统与机器人；新加坡 NUS HELIX、NTU MMLab/MARS 有企业联合项目；国内清华 MADSys 与南科大 AIM 郑晓晨组适合低算力起步。套磁附一个可运行 MCP server、评测脚本和 1 页失败分析，比“我对 AI 感兴趣”有力。",
+    "beginnerPath": "今晚零门槛路径：读 MCP 文档的 tools/resources/prompts 三章，理解能力如何暴露；用标准库写 mock MCP server，把搜索、读文件、计算器包成 JSON 接口；用文件队列模拟 supervisor 分派与重试；最后加成本/审计日志。全程 CPU，不需 GPU。资源：MCP 文档、LangGraph 教程、LangChain/Paperclip 仓库、MIT Missing Semester。先跑通，再读源码。",
+    "studentStrategy": "避开“提示词套壳”和追榜内卷，把时间投向协议、状态机、评测、安全与成本五件事。用最小算力做三个可展示资产：一个带权限的 MCP server、一个可失败恢复的多 Agent 工作流、一张评测与成本看板。持续给开源项目补文档、测试和复现实验，让作品替你说话；这比刷完所有新闻更能形成复利。"
   },
   "microWin": {
-    "title": "20 行手写一个多智能体消息总线",
+    "title": "12 分钟写一个 MCP 工具网关",
     "duration": "约 12 分钟 · ¥0 预算",
-    "desc": "用纯标准库实现注册、路由与审计日志，你会立刻看清“Agent 协作”本质是消息传递与状态合并——这正是 Agent Infra 岗每天在做的事。",
-    "code": "class Bus:\n    def __init__(self):\n        self.agents, self.log = {}, []\n    def register(self, name, fn):\n        self.agents[name] = fn\n    def send(self, frm, to, payload):\n        self.log.append((frm, to))\n        return self.agents[to](payload)\n\nbus = Bus()\nbus.register('planner', lambda t: {'task': t, 'steps': ['draft', 'review']})\nbus.register('worker', lambda m: {**m, 'draft': m['task'] + '（初稿）'})\nbus.register('reviewer', lambda m: {**m, 'ok': '初稿' in m['draft']})\nplan = bus.send('user', 'planner', '写一份 MCP 工具说明')\ndone = bus.send('planner', 'worker', plan)\nfinal = bus.send('worker', 'reviewer', done)\nprint('通过:', final['ok'], '| 产出:', final['draft'])\nprint('调用链:', ' -> '.join(a + '→' + b for a, b in bus.log))\nprint('消息数:', len(bus.log))",
-    "verify": "运行后输出“通过: True”，调用链为 user→planner→worker→reviewer，消息数 3。"
+    "desc": "把 MCP 工具调用收束到网关：白名单、预算、审计日志。12 分钟跑通，立刻理解 Agent Infra 的最小控制面。",
+    "code": "import json, time\nclass MCPGateway:\n    def __init__(self, allow, budget):\n        self.allow, self.budget, self.log = set(allow), budget, []\n    def call(self, tool, cost=1, **args):\n        ok = tool in self.allow and cost <= self.budget\n        self.log.append({'ts': round(time.time(), 2), 'tool': tool, 'args': args, 'ok': ok, 'cost': cost})\n        if not ok:\n            return {'error': 'blocked', 'reason': 'allowlist_or_budget'}\n        self.budget -= cost\n        return {'ok': True, 'tool': tool, 'result': f'mock:{args}'}\ngw = MCPGateway(allow=['search', 'read_file'], budget=3)\nprint(gw.call('search', q='MCP gateway'))\nprint(gw.call('shell', cmd='rm -rf /'))\nprint(gw.call('read_file', path='notes.md', cost=2))\nprint('budget=', gw.budget)\nprint(json.dumps(gw.log, ensure_ascii=False, indent=2))",
+    "verify": "运行后 shell 调用被拦截，budget 归零，日志含 3 条审计记录。"
   },
-  "quote": "你不需要跑在所有模型前面，只需要比昨天的自己多一条可复现的调用链。",
-  "tip": "若今天只记住一件事：关掉信息流，把 12 分钟还给键盘。焦虑常来自“看得太多、跑得太少”；代码一跑通，动力会自己续上。睡前允许自己什么都不学。",
+  "quote": "Agent 不是替代你，而是把你从重复里赎回来；先建好护栏，再谈速度。",
+  "tip": "如果今天只完成一个微交付，就关掉信息流。把未读收藏留到明天，散步 10 分钟；架构能力来自连续的小闭环，不来自刷完所有新闻。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-04 22:27:20 +08:00",
+  "updated_at_bjt": "2026-12-04 22:40:27 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "langchain-ai/langchain (★150387): The agent engineering platform.",
+      "title": "langchain-ai/langchain (★150386): The agent engineering platform.",
       "url": "https://github.com/langchain-ai/langchain"
     },
     {
       "type": "前沿产品",
-      "title": "paperclipai/paperclip (★119411): The open-source app everyone uses to manage agents at work",
+      "title": "paperclipai/paperclip (★119414): The open-source app everyone uses to manage agents at work",
       "url": "https://github.com/paperclipai/paperclip"
     },
     {
       "type": "商业落地",
-      "title": "PagerDuty Lifts FY27 Guidance as ARR Hits $504M and Paige AI Agent Ships - MLQ.ai",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQeWV5Q0dzc1JBVTdWbHZTWXdJT2RhNGVyZVlYY2dSdU5MX0I0UnYzU0NVVFlfUzNEdnd5YUwwVlJYVE40cjIyaHRTeWhuTzE4cFpqN1RWOUZfbkJSSEpnM0xKRXNnRkZBS21yWXNwNnFJem53RVA4SFBLNFFJUUZ0TUl5TVpIN2hjYkIxLWZKcXdMYzhTQVJZ?oc=5"
+      "title": "Google Cloud latest news and announcements - Google Cloud",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNREwxdGg2aXlreXo5blo4WENaSFZEV2NGckE3MzBTbk1WeDQ5eVJsMkdjdlNnVUx5R1QxbHJSMmVRUmRHbkZWeV9PY2ExYXhxZ19tQnpjTFlPTWtPZy1VWmdxUFBKV2dFZmt2WHR0NmQtUlR6bzRVUVZpcHpVOGVuYnR5UHBUdw?oc=5"
     },
     {
       "type": "商业落地",
-      "title": "8 Financial Companies That Put AI Agents on Their 2026 Earnings Agenda - AIM Media House",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcXhfbEhDN3JsSmNNeXRteU04cHcyS3loeXZZMzdQakhqemZpVjVuZGJSNE8zSTlvQTdMdllmQzNuSFJSRVdrWDNyanhRck5hQjVESE1KWkJrV1h2NHRhYXhPMXMtUzBSdGlDUzJhOXltS0NBUXFqV1FQd21PdXJBQ0x4aGM5RkNveGVHX1JpTGQtand0T1RLbmJ1eUt0bEdTZGVrZmlOVQ?oc=5"
+      "title": "The Enterprise Guide to MCP Gateways: Governing the Next Generation of AI Agents - Snowflake",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNU1UM0xEdUcwaWFjMHRYR2FYeVBmWlBhNl9zQXhkbndLdmdRX2RyR2F4TEhqT2lhdUdUVUQydmxrR3lnUHNQV0lMbFNUN1ppM3NWdjQ3eGt4SnI2SURJLUJBYjlQWmZSaDVFX0x2eG51VldCMkRuXzNJbFlRMHdTZGpWanBIZmM0c3c4VTQwY21LWVE?oc=5"
     },
     {
       "type": "学术论文",
