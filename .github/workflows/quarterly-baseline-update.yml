@@ -1,0 +1,61 @@
+name: Quarterly Baseline Update (每季度首日 22:00 BJT)
+
+on:
+  schedule:
+    # 每年 1/4/7/10 月 1 日 UTC 14:00 = 北京时间 22:00 自动刷新中长期产业/产品/薪资/名校基线
+    - cron: '0 14 1 1,4,7,10 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-quarterly-baseline"
+  cancel-in-progress: false
+
+jobs:
+  update-baseline-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Refresh quarterly baseline via Qwen / LLM API
+        env:
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          DASHSCOPE_BASE_URL: ${{ secrets.DASHSCOPE_BASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python3 scripts/update_quarterly_baseline.py
+
+      - name: Commit updated baseline.json & research_context
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/baseline.json data/baseline_archive/ data/research_context_2026.json
+          git diff --staged --quiet || git commit -m "chore: quarterly baseline update ($(TZ=Asia/Shanghai date +%Y-%m-%d))"
+          git push
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
