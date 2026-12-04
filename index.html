@@ -150,6 +150,9 @@
             <span id="liveSourceBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               基线数据已就绪
             </span>
+            <span id="baselineQuarterBadge" class="px-2.5 py-1 rounded-lg surface-soft text-muted-custom font-medium">
+              季度基线：2026-Q4
+            </span>
             <button id="toggleFavoriteEditionBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg surface-soft hover:border-amber-600/50 text-xs font-semibold cursor-pointer">
               <i data-lucide="star" class="w-3.5 h-3.5 accent-bronze"></i>
               <span id="toggleFavLabel">永久收藏本期</span>
@@ -550,7 +553,7 @@ permissions:
         <p><strong>三步上线：</strong></p>
         <p>1. 解压配套的 <code>frontier-daily-github-pages.zip</code> 并推送到你的 GitHub 公开仓库（如 <code>frontier-daily</code>）。</p>
         <p>2. 在仓库 <strong>Settings → Pages</strong> 中将 Source 设为 <strong>GitHub Actions</strong>（或 Branch <code>main</code> / root）。</p>
-        <p>3. 在 <strong>Actions</strong> 标签页手动运行一次 <code>Daily Frontier Brief Update</code> 验证，之后每晚 22:45 自动更新。</p>
+        <p>3. 在 <strong>Actions</strong> 标签页分别可手动触发 <code>Daily Frontier Brief Update</code>（每晚 22:45 日更）与 <code>Quarterly Baseline Update</code>（每季度首日自动刷新产业/产品/薪资/名校中长期基线）。</p>
       </div>
     </div>
   </div>
@@ -706,7 +709,7 @@ permissions:
     // =========================================================================
     // 1. GROUNDED 2026 RESEARCH DATABASE (From Uploaded Zip & Verified Sources)
     // =========================================================================
-    const TRACKS = [
+    let TRACKS = [
       {
         id: '1A',
         short: 'AI内存系统',
@@ -821,7 +824,7 @@ permissions:
       }
     ];
 
-    const SALARY_DATA = {
+    let SALARY_DATA = {
       memory: {
         label: 'AI 内存与推理系统（万美元/年）',
         us: [20.0, 33.0, 58.0],
@@ -874,7 +877,7 @@ permissions:
       }
     };
 
-    const GLOBAL_LABS = [
+    let GLOBAL_LABS = [
       {
         region: 'US',
         regionLabel: '美国',
@@ -1098,7 +1101,7 @@ permissions:
       { level: 'L6', title: '顶会复现、开源 PR 与毕设升维', budget: '实验室/实习 · 大四', stack: 'CoRL / ICRA / 开源仓库 PR', metric: '至少 1 个知名仓库 Merged PR + 顶刊/顶会' }
     ];
 
-    const FRONTIER_PRODUCTS = [
+    let FRONTIER_PRODUCTS = [
       {
         cat: 'memory',
         catLabel: '芯片与内存',
@@ -2495,6 +2498,21 @@ print("最终闭环状态:", state["summary"])`,
             if (live && live.date && live.headline && live.microWin) {
               applyLiveEdition(live, `GitHub 22:45 自动更新 · ${live.date}`);
             }
+          }
+          const baseResp = await fetch('./data/baseline.json', { cache: 'no-store' });
+          if (baseResp.ok) {
+            const baseData = await baseResp.json();
+            if (Array.isArray(baseData.tracks) && baseData.tracks.length >= 5) TRACKS = baseData.tracks;
+            if (baseData.salary_data && baseData.salary_data.memory) SALARY_DATA = baseData.salary_data;
+            if (Array.isArray(baseData.frontier_products) && baseData.frontier_products.length >= 3) FRONTIER_PRODUCTS = baseData.frontier_products;
+            if (Array.isArray(baseData.global_labs) && baseData.global_labs.length >= 6) GLOBAL_LABS = baseData.global_labs;
+            const qb = document.getElementById('baselineQuarterBadge');
+            if (qb && baseData.quarter) qb.textContent = `季度基线：${baseData.quarter}`;
+            renderTrackSection();
+            renderProductsSection();
+            renderTamChart();
+            renderSalarySection();
+            renderLabsSection();
           }
           const idxResp = await fetch('./data/archive_index.json', { cache: 'no-store' });
           if (idxResp.ok) {
