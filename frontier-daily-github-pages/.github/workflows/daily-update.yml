@@ -1,0 +1,64 @@
+name: Daily Frontier Brief Update (22:45 BJT)
+
+on:
+  schedule:
+    # UTC 14:45 = 北京时间 (UTC+8) 22:45 每日自动触发
+    - cron: '45 14 * * *'
+  workflow_dispatch:
+    inputs:
+      topic_focus:
+        description: '可选：指定本期聚焦方向（留空则按日期自动轮换）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-daily-update"
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Call LLM API to generate tonight's 36-min edition
+        env:
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          DASHSCOPE_BASE_URL: ${{ secrets.DASHSCOPE_BASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          TOPIC_FOCUS: ${{ github.event.inputs.topic_focus }}
+        run: python3 scripts/generate_daily_edition.py
+
+      - name: Commit updated daily_edition.json & archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily_edition.json data/archive_index.json data/archive/
+          git diff --staged --quiet || git commit -m "chore: daily AI edition ($(TZ=Asia/Shanghai date +%Y-%m-%d) 22:45 BJT)"
+          git push
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
