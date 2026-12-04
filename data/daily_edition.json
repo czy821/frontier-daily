@@ -2,51 +2,51 @@
   "date": "2026-12-04",
   "issue": "第 338 期",
   "focus": "多智能体研发协作与 Agent Infra · 36 分钟预算",
-  "headline": "多智能体协作与 Agent Infra：百万年薪架构岗",
-  "subtitle": "LangChain 与 Paperclip 把多 Agent 协作做成基础设施，PagerDuty 的 Paige 已进入收入报表；架构岗溢价正在形成，但不必追每个新框架，今晚用 20 行 Python 看清协作闭环。",
+  "headline": "Agent Infra 上桌：多智能体从演示走向产线",
+  "subtitle": "LangChain 与 paperclip 把 Agent 管进工作流，PagerDuty 用 Paige 推高 ARR；MCP 沙箱让多智能体可计量。今晚 12 分钟纯 Python 跑通工具路由，先长能力。",
   "defaultTrack": "3A",
   "defaultSalary": "agent_infra",
   "signals": [
     {
-      "label": "3A 市场 TAM",
-      "value": "$7.8B",
-      "sub": "2035 预计 $294.7B，CAGR 43.6%"
+      "label": "Agent Infra TAM",
+      "value": "$7.8B→$294.7B",
+      "sub": "2026→2035，CAGR 43.6%"
     },
     {
-      "label": "企业实验率",
-      "value": "65–72%",
-      "sub": "规模化多 Agent 生产仅 18–25%"
-    },
-    {
-      "label": "LangChain 星标",
-      "value": "15.0 万+",
-      "sub": "Agent engineering platform"
+      "label": "企业规模化",
+      "value": "18–25%",
+      "sub": "多智能体进入生产；65–72% 仍在试点"
     },
     {
       "label": "PagerDuty ARR",
-      "value": "$504M",
-      "sub": "Paige AI Agent 已出货"
+      "value": "$5.04亿",
+      "sub": "Paige AI Agent 商业化交付"
+    },
+    {
+      "label": "头部社区热度",
+      "value": "15.0万★",
+      "sub": "LangChain 成 Agent 工程平台"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "产品层正从“单 Agent 框架”转向“Agent 工作台 + 运行时”。LangChain 以 15 万星构建编排、评测与部署闭环；Paperclip 以 11.9 万星切入“管理同事型 Agent”的控制台。商业侧，PagerDuty FY27 指引上调、ARR 达 5.04 亿美元，Paige AI Agent 进入真实工单流；8 家金融公司把 Agent 列入 2026 财报议程。可复制场景是客服、运维、金融合规与研发流水线，按席位+调用+成功率计费，ROI 取决于人工工单替代率与沙箱运维成本。",
-    "techSummary": "技术拐点不在“更长的 Prompt”，而在协议与运行时：MCP 把工具与数据源标准化，A2A 解决 Agent 间发现与委派，云原生沙箱提供权限、审计与回滚。FireAnt 展示端侧 Agent 的手机控制效率，Agentic Geometric Perception 把几何感知接入决策链。产业链价值从模型 API 向编排、可观测性、评测、密钥与沙箱迁移，3A 的护城河来自协议适配广度、企业级权限与失败恢复，而非单点模型分数。",
-    "roleInsight": "高附加值岗位分三层：Agent 编排工程师月薪 2.5–4 万元、Infra/平台工程师 4–7 万元、多智能体架构师/Lead 8–15 万元+，年包百万起。美国应届 12–18 万美元、资深 20–35 万、Lead 40–60 万；韩国应届 5–7 千万韩元、资深 1–1.5 亿；中国按 PPP 折算已接近美国 60–75%。壁垒不是会调 LangGraph，而是能设计权限模型、MCP 工具网关、评测集与成本/延迟预算，并对失败回滚负责。",
-    "labSpotlight": "高校切入点：美国 CMU RI/PDL 的 Agent 系统、UC Berkeley SkyLab 的 vLLM 服务栈、MIT CSAIL 的韩松/Sze 高效系统；韩国 KAIST CAMELab 与 SNU 做内存/CXL，可迁移到 Agent 记忆层；ETH SAFARI 的内存系统、EPFL 郑晓晨组的 AI4MBSE 与 GraphRAG 适合做“Agent+工业本体”；新加坡 NUS HELIX、NTU MMLab 有端侧与企业实验室。套磁先复现其开源，再提一个可测的失败恢复问题。",
-    "beginnerPath": "今晚零门槛路径：读 MCP 官方文档的 tools/resources 两章；用 Python 标准库写一个 JSON-RPC 风格的工具注册表；跑 LangGraph 最小三节点图（规划-执行-复核）；把 trace 存成 JSONL，统计每步延迟。免费资源：MIT Missing Semester 补命令行、d2l.ai 补基础、LangGraph 教程与 MCP 文档。不要先买课，先把一个真实小任务跑通并留下可复现日志。",
-    "studentStrategy": "避开“追框架、卷微调”的低端内卷，把算力预算压到零：用标准库模拟 Agent 协议、用公开 API 做评测、用 CSV/JSONL 建失败案例库。每两周交付一个可复现的小系统，积累协议适配、可观测性与成本表——这三样在面试中比模型名词更有复利。"
+    "productAndCommercial": "产品层已从“聊天框”转向“Agent 工作台”：LangChain 以 15 万星做编排、评测与观测，paperclip 以近 12 万星切“上班管 Agent”的控制面；PagerDuty 的 Paige 把事件响应 Agent 写进 ARR 5.04 亿美元，8 家金融公司把 Agent 列入 2026 财报议程。商业化关键不是模型参数，而是权限、审计、SLA 与按坐席/工单计费，ROI 由 MTTR 下降和人力替代共同证明。",
+    "techSummary": "技术拐点在“协议+沙箱+可观测”：MCP 统一工具/数据接入，A2A 负责 Agent 间委派，云原生沙箱隔离代码执行，LangGraph 类状态机保证可恢复。产业从单 Agent Demo 走向多角色流水线，市场由 2026 年 78 亿美元向 2035 年 2947 亿美元扩张，CAGR 43.6%；瓶颈转向权限模型、长任务记忆、成本路由与评估集。",
+    "roleInsight": "高附加值岗位不是“会调 Prompt”，而是 Agent Infra 架构师/平台工程师：设计 MCP 网关、租户隔离、工具权限、轨迹回放、成本与延迟路由。中国一线应届 25–40 万、资深 60–100 万、Lead 120–200 万人民币；美国应届 12–18 万美元、资深 20–35 万、Lead 40 万+；韩国应届 4500–6500 万韩元、资深 8000 万–1.2 亿。PPP 下中国资深购买力不弱，壁垒在分布式系统、评测与安全合规。",
+    "labSpotlight": "按“系统+Agent”选实验室：美国看 Berkeley SkyLab/vLLM、CMU PDL、MIT CSAIL、Stanford SAIL；韩国 KAIST CAMELab、SNU 的 HBM/CXL 可转 Agent 内存；欧洲 ETH SAFARI/RSL、EPFL ICT4SM/LASA、MPI-IS；新加坡 NUS HELIX/ARC、NTU MMLab；国内南科大 AIM 郑晓晨组低显卡焦虑，清华 MADSys 强推理系统。套磁附可复现 MCP 小项目最有效。",
+    "beginnerPath": "今晚零门槛：读 MCP 官方文档的 Tools/Resources 两节，用 Python 标准库写一个 JSON-RPC 风格工具注册表；再跟 LangGraph 教程做“规划-执行-复核”三节点；把 paperclip 当产品案例拆权限与审计；最后用 LangChain 的 tracing 看一次调用链。全程无需 GPU，MCP 文档、LangGraph 教程、MIT Missing Semester 均免费。",
+    "studentStrategy": "别卷“万能 Agent” demo，选一个可计量场景：工单分派、日志排障或课程项目评审。用最小算力做工具权限、失败重试、成本台账三件事，形成可展示的评测报告；每学期复用到新模型，积累的是系统判断力而非框架熟练度。"
   },
   "microWin": {
-    "title": "15 行 Python 跑通多 Agent 协作闭环",
+    "title": "零依赖实现 MCP 风格工具路由与双 Agent 交接",
     "duration": "约 12 分钟 · ¥0 预算",
-    "desc": "这个练习把多 Agent 协作压缩成 15 行纯 Python：规划、执行、复核三轮消息都留下 trace。你会立刻看到“Agent Infra”最小闭环，而不是被框架安装劝退。",
-    "code": "# 零依赖多智能体协作闭环\nimport json, random\nrandom.seed(7)\n\ndef planner(task):\n    return {'task': task, 'steps': ['检索', '草拟', '复核']}\n\ndef executor(plan):\n    return {'draft': '完成：' + plan['task'] + '｜' + '→'.join(plan['steps'])}\n\ndef reviewer(draft):\n    return {'score': random.choice([0.86, 0.91, 0.95]), 'final': draft['draft'] + ' ✓ 已复核'}\n\ntask = '用MCP封装一个天气查询工具'\ntrace = [('Planner', planner(task))]\ntrace.append(('Executor', executor(trace[0][1])))\ntrace.append(('Reviewer', reviewer(trace[1][1])))\nprint(json.dumps({'task': task, 'trace': trace, 'final': trace[2][1]['final'], 'score': trace[2][1]['score']}, ensure_ascii=False, indent=2))\nassert trace[2][1]['score'] >= 0.8 and '已复核' in trace[2][1]['final']",
-    "verify": "运行后看到 Planner、Executor、Reviewer 三轮 trace，score≥0.8，且 final 字段含“已复核”。"
+    "desc": "用标准库模拟 planner→executor、工具白名单、风险记录与审计轨迹，立刻看到多智能体协作的最小骨架。",
+    "code": "import json\nTOOLS={'search':{'risk':1,'run':lambda q:f'找到3条关于{q}的资料'},'write':{'risk':2,'run':lambda t:f'已生成草稿:{t[:20]}'}}\nALLOW={'search','write'}\ndef call(name,arg,trace):\n    if name not in ALLOW: raise PermissionError(name)\n    trace.append({'tool':name,'risk':TOOLS[name]['risk'],'arg':arg})\n    return TOOLS[name]['run'](arg)\ndef planner(goal):\n    return [('search',goal),('write',goal)]\ndef executor(goal):\n    trace=[]; obs=[]\n    for name,arg in planner(goal):\n        obs.append(call(name,arg,trace))\n    return {'goal':goal,'handoff':'planner->executor','obs':obs,'trace':trace}\nprint(json.dumps(executor('多智能体研发协作 MCP 权限'),ensure_ascii=False,indent=2))",
+    "verify": "运行后终端打印 goal、planner->executor、两条观测与含 risk 的 trace，即验收通过。"
   },
-  "quote": "工具会换，协议会演进；你能带走的不是某个框架，而是把复杂系统拆成可验证小步的能力。",
-  "tip": "读到卡住就停 5 分钟，离开屏幕喝水；今天只需跑通一个最小闭环。把“没看完”视为正常，而不是落后——信息是海，注意力是船。",
+  "quote": "把 Agent 当同事之前，先把自己当系统设计者；每天一个小闭环，比追完所有热点更快抵达。",
+  "tip": "设 36 分钟倒计时，读完只做微交付；若心跳加快就关掉信息流，散步 10 分钟。技术路线会变，你的睡眠、判断力和可复现作品不会背叛你。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-04 21:51:12 +08:00",
+  "updated_at_bjt": "2026-12-04 21:59:10 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
@@ -56,7 +56,7 @@
     },
     {
       "type": "前沿产品",
-      "title": "paperclipai/paperclip (★119398): The open-source app everyone uses to manage agents at work",
+      "title": "paperclipai/paperclip (★119400): The open-source app everyone uses to manage agents at work",
       "url": "https://github.com/paperclipai/paperclip"
     },
     {
