@@ -2,61 +2,61 @@
   "date": "2026-12-05",
   "issue": "第 339 期",
   "focus": "AI4MBSE 与认知数字孪生 · 36 分钟预算",
-  "headline": "低空商业落地，先造认知数字孪生",
-  "subtitle": "Graphify 与 Understand-Anything 让代码/文档变知识图谱；AI4MBSE 正走向低空与航空验证闭环。本期 36 分钟拆商业、岗位与零显卡路径，帮你在不追热搜中积累复利。",
+  "headline": "代码变图谱：AI4MBSE 的低显卡落点",
+  "subtitle": "Graphify 把代码库变成可查询知识图谱，正映射到低空/航空的 SysML v2 追溯与数字孪生运维；岗位拼建模与验证，不拼显卡。36 分钟，读薄产品、薪资、实验室与零依赖练习。",
   "defaultTrack": "4",
   "defaultSalary": "embodied_fleet",
   "signals": [
     {
       "label": "AI4MBSE 市场",
       "value": "$18.5B→$165B",
-      "sub": "2026→2035，CAGR 26–38%，航空/低空验证是首批场景"
+      "sub": "2026→2035，低空/航空系统知识层"
+    },
+    {
+      "label": "长期增速",
+      "value": "26–38%",
+      "sub": "CAGR，高于多数工业软件存量市场"
     },
     {
       "label": "认知数字孪生壁垒",
       "value": "93.5/100",
-      "sub": "本体+验证+行业流程，非单纯模型参数"
+      "sub": "本体+追溯+验证构成复合护城河"
     },
     {
-      "label": "开源知识图谱热度",
-      "value": "★25.3万",
-      "sub": "Graphify 15.7万 + Understand-Anything 9.5万，代码/文档变图"
-    },
-    {
-      "label": "零显卡入场",
-      "value": "CPU + Python",
-      "sub": "需求追溯、GraphRAG 原型可今晚跑通"
+      "label": "今日产品热度",
+      "value": "15.7万★",
+      "sub": "Graphify 代码库转知识图谱"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "Graphify（★15.7万）与Understand-Anything（★9.5万）把代码、文档、SQL、配置和PDF转成可查询知识图谱，产品形态已从搜索框走向“可追溯的工程记忆”。在低空/航空，需求-接口-测试-适航证据的闭环最适合先商业化：减少评审返工、缩短取证审计时间。项目可用开源图数据库+CPU服务器起量，部署成本远低于重型PLM定制；但收入仍取决于行业模板与数据治理，而非模型参数。",
-    "techSummary": "拐点在“图+本体+仿真”的缝合：SysML v2提供模型骨架，BFO/IOF-Core约束工业语义，GraphRAG把散落PDF和设计变更接进认知数字孪生；MINDI提醒视觉基础模型缺实例维度，孪生不能只靠“看图”，还要实例级对齐。USC AIHub则显示高校算力正公共化，产业链价值转向数据治理、本体工程、验证与适航服务，CPU侧图计算更稀缺。",
-    "roleInsight": "高附加值岗位是MBSE系统工程师、本体/知识图谱工程师、数字孪生验证与适航证据工程师。中国应届18–30万元，资深45–80万元，Lead 90–150万元；美国应届$10–14万、资深$16–23万、Lead $25万+；韩国应届4500–6500万韩元、资深8000–12000万、Lead 1.4亿+。按PPP看中国资深不弱，壁垒在SysML v2、图查询、航空流程与可复现交付。",
-    "labSpotlight": "优先看EPFL ICT4SM郑晓晨组（AI4DESE母港）、南科大AIM郑晓晨课题组、ETH SAFARI/RSL、KAIST、NUS/NTU与CMU RI。套磁别只发简历：附SysML v2需求片段、GraphRAG小原型和README，证明你能把“文档→图→验证”跑通。EPFL直系推荐与JCR Q1是长期信号，零显卡项目也能展示工程品味。",
-    "beginnerPath": "今晚就做三件事：用Python把10条需求与测试写成CSV，画成节点图；读SysML v2官方示例，抄一个需求图；把结果发GitHub并写200字复盘。免费资源：MIT Missing Semester补齐命令行/Git，d2l.ai补基础，GraphRAG与MCP官方文档，鱼香ROS 2练工程。全程CPU即可，不需要显卡。",
-    "studentStrategy": "别挤“只会调参/标数据”的短跑赛道。用CPU图算法+公开航空文档做一个小而完整的追溯Demo，持续迭代本体模板和测试报告；每学期产出一个可审计工件。它不依赖算力，却能在保研、实习和面试中形成复利。"
+    "productAndCommercial": "今日 Graphify 把代码库、文档、SQL、配置与 PDF 变成可查询知识图谱，Understand-Anything 把代码变成交互式教学图谱。落到低空/航空，产品不是聊天框，而是把 SysML v2 需求、仿真模型、试验报告与适航条款连成追溯图：eVTOL 改一个参数，能定位受影响的需求、测试与工单。落地先从工程知识检索、变更影响分析、数字孪生运维切入，按席位+项目收费；试点 ROI 多来自追溯工时与返工下降。开源压低 POC 成本，行业本体与验证数据仍是收费点。",
+    "techSummary": "拐点在“图结构约束生成”：GraphRAG、工业本体 BFO/IOF-Core 与 SysML v2 标准化，让 LLM 从自由作答转向可审计检索；知识图谱成为 Agent 的长期记忆，数字孪生从可视化走向可推理。产业链上，价值从建模工具 license 移向知识层、图数据库、仿真验证与运维数据服务。关键利好是负载以解析、图算法、小嵌入和规则校验为主，CPU 即可完成大部分原型，低显卡焦虑成立。",
+    "roleInsight": "高附加值岗位：MBSE/系统工程、数字孪生知识工程、AI4SE 应用科学、V&V 验证。中国应届约 25–40 万元，资深 60–100 万，Lead 100–150 万；美国应届 $12–16 万，资深 $18–26 万，Lead $28–40 万；韩国应届 5000–7000 万韩元，资深 9000 万–1.3 亿，Lead 1.5 亿+。按 PPP，美国名义高但房租税负重，韩国全奖与住房支持友好，深圳机会密度高。壁垒是 SysML v2/BFO 建模、图查询、领域验证与证据链写作。",
+    "labSpotlight": "EPFL ICT4SM 郑晓晨组是直系母港，南科大 AIM AI4DESE 可校内切入；ETH SAFARI 偏内存系统，KAIST CAMELab 偏 HBM-PIM，NUS HELIX 偏端侧存算，NTU MARS 偏机器人。套磁切口不是“我会 Python”，而是把 Graphify 复现到 SysML v2 小图谱，附一页追溯报告与可复现代码；同时查全奖截止、暑研名额和组内近期论文。先做作品，再发邮件。",
+    "beginnerPath": "今晚就能做：跑通 Graphify 或 Understand-Anything 的 demo，观察它如何切分文档与建边；用 Python 标准库写邻接表，把课程项目里的需求-模块-测试连起来；读 SysML v2 公开示例与 MCP 文档，理解工具如何接本地文件；补 MIT Missing Semester 的 shell/git。全程 CPU，无需显卡。",
+    "studentStrategy": "别卷大模型训练。用“领域本体+图追溯+小模型”做可展示作品：每周一次 12 分钟微交付，把课程设计改成带证据链的案例；优先英语规范与开源 issue，而不是收藏工具。算力为零也能积累复利，半年后你有一组可审计的工程故事。"
   },
   "microWin": {
-    "title": "12 分钟搭一个需求-测试追溯图",
+    "title": "12 分钟造一个需求-测试追溯图",
     "duration": "约 12 分钟 · ¥0 预算",
-    "desc": "用纯标准库把需求—测试关系建成有向图，立刻看到孤儿需求与变更影响面；这是MBSE追溯性的最小闭环，跑通即有正反馈。",
-    "code": "req = {\n    'R1': ['T1'],\n    'R2': ['T1', 'T2'],\n    'R3': [],\n    'R4': ['T3'],\n}\n\ndef reach(start):\n    seen, stack = set(), [start]\n    while stack:\n        x = stack.pop()\n        if x in seen:\n            continue\n        seen.add(x)\n        stack += req.get(x, [])\n    return seen\n\norphans = [r for r, ts in req.items() if not ts]\nimpact = reach('R2')\nprint('孤儿需求:', orphans)\nprint('R2 影响测试:', sorted(x for x in impact if x.startswith('T')))\nprint('覆盖率:', f'{(len(req)-len(orphans))/len(req):.0%}')",
-    "verify": "运行后应输出孤儿需求 ['R3']、R2 影响测试 ['T1', 'T2']、覆盖率 75%。"
+    "desc": "只用 Python 标准库建一张小型系统追溯图，再做影响分析。你会立刻看到“改一个需求会波及哪些测试与运维节点”，这正是 AI4MBSE 的日常最小闭环。",
+    "code": "from collections import deque\n\ng = {\n    'REQ_刹车': ['MOD_制动', 'TEST_滑跑'],\n    'MOD_制动': ['TEST_滑跑', 'WARN_过热'],\n    'TEST_滑跑': ['CERT_适航'],\n    'WARN_过热': ['OPS_维护'],\n    'CERT_适航': [],\n    'OPS_维护': []\n}\n\ndef impact(start):\n    seen, q = {start}, deque([start])\n    while q:\n        for nxt in g.get(q.popleft(), []):\n            if nxt not in seen:\n                seen.add(nxt)\n                q.append(nxt)\n    return sorted(seen - {start})\n\nfor node in ['REQ_刹车', 'MOD_制动']:\n    print(node, '→', ' / '.join(impact(node)))",
+    "verify": "运行后能输出从需求或模型节点出发的受影响测试、适航与运维节点，且结果无重复。"
   },
-  "quote": "真正的护城河，不是抢到最多算力，而是把复杂系统讲清楚、可追溯、可验证。",
-  "tip": "读到此处先停30秒，做三次慢呼吸。今天只保留一个动作：跑通微交付并写下三行复盘；其余收藏夹可以明天再看，信息不会因为你休息而消失。",
+  "quote": "你不需要一块 H100，才能让系统变得可追溯；今晚的一张图，就是明天的证据链。",
+  "tip": "如果注意力散了，先关掉信息流，做 4–6 次慢呼吸；只保留一个 12 分钟练习，完成后休息 10 分钟。焦虑不是进度，睡眠和复盘才是。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-05 06:10:54 +08:00",
+  "updated_at_bjt": "2026-12-05 22:40:24 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "Graphify-Labs/graphify (★157085): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowled",
+      "title": "Graphify-Labs/graphify (★157296): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowled",
       "url": "https://github.com/Graphify-Labs/graphify"
     },
     {
       "type": "前沿产品",
-      "title": "Egonex-AI/Understand-Anything (★95476): Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph",
+      "title": "Egonex-AI/Understand-Anything (★95525): Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph",
       "url": "https://github.com/Egonex-AI/Understand-Anything"
     },
     {
