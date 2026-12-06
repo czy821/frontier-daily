@@ -185,14 +185,13 @@
         <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 lg:w-72">
           <div class="surface-soft rounded-xl p-3.5 space-y-2">
             <div class="flex items-center justify-between text-xs text-muted-custom">
-              <span>切换每日轮换专刊</span>
+              <span>便携切换最近 3 天内容</span>
               <span class="font-medium accent-bronze">30–40 min/期</span>
             </div>
             <select id="editionSelector" class="w-full px-3 py-2 rounded-lg surface-card text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-600/40 cursor-pointer">
-              <option value="0">12-04 今日刊：四大产业域全景精读</option>
-              <option value="1">12-03 往期：AI内存系统与存算一体</option>
-              <option value="2">12-02 往期：物理AI、世界模型与特种闭环</option>
-              <option value="3">12-01 往期：多智能体集群与认知数字孪生</option>
+              <option value="2026-12-04">12-04 最新刊：四大产业域全景精读</option>
+              <option value="2026-12-03">12-03 昨日刊：AI内存系统与存算一体</option>
+              <option value="2026-12-02">12-02 前日刊：物理AI、世界模型与特种闭环</option>
             </select>
           </div>
           <div class="grid grid-cols-3 gap-2 text-center">
@@ -2824,6 +2823,50 @@ print("最终闭环状态:", state["summary"])`,
       }
     }
 
+    function rebuildRecent3Selector(activeDate) {
+      const sel = document.getElementById('editionSelector');
+      if (!sel) return;
+      const merged = {};
+      // Prefer real remote GitHub Pages archive entries + live cached/archive40d entries
+      const hasRemote = Array.isArray(remoteArchiveIndex) && remoteArchiveIndex.length > 0;
+      if (hasRemote) {
+        remoteArchiveIndex.forEach((m) => {
+          if (m && m.date) merged[m.date] = m;
+        });
+      }
+      Object.values(archive40d).forEach((a) => {
+        if (!a || !a.date) return;
+        // If deployed with real remote archives, ignore built-in demo dates older than remote unless actually archived remotely
+        if (hasRemote && !merged[a.date] && ['2026-12-01', '2026-12-02', '2026-12-03'].includes(a.date)) return;
+        merged[a.date] = { ...merged[a.date], ...a };
+      });
+      const cur = getCurrentEdition();
+      if (cur && cur.date) {
+        merged[cur.date] = { ...merged[cur.date], ...cur };
+      }
+      const sorted = Object.values(merged).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const recent3 = sorted.slice(0, 3);
+      const dayLabels = ['最新刊', '昨日刊', '前日刊'];
+      const opts = recent3.map((item, idx) => {
+        const mmdd = (item.date || '').slice(5);
+        const shortFocus = (item.focus || item.headline || '每日深读').split('·')[0].trim();
+        return `<option value="${item.date}">${mmdd} ${dayLabels[idx] || '近期'}：${shortFocus}</option>`;
+      });
+
+      const targetDate = activeDate || (cur && cur.date) || (recent3[0] && recent3[0].date) || '';
+      if (targetDate && !recent3.some((x) => x.date === targetDate)) {
+        const extra = permanentFavs[targetDate] || archive40d[targetDate] || cur;
+        const mmdd = targetDate.slice(5);
+        const sf = ((extra && (extra.focus || extra.headline)) || '历史存档').split('·')[0].trim();
+        opts.unshift(`<option value="${targetDate}">${mmdd} 存档：${sf}</option>`);
+      }
+
+      if (opts.length > 0) {
+        sel.innerHTML = opts.join('');
+        if (targetDate) sel.value = targetDate;
+      }
+    }
+
     async function openVaultEdition(dateKey) {
       let target = permanentFavs[dateKey] || archive40d[dateKey];
       // If hosted on GitHub Pages and only metadata is in remoteArchiveIndex, fetch full JSON
@@ -3241,11 +3284,6 @@ print("最终闭环状态:", state["summary"])`,
       if (!live || !live.headline || !live.microWin) return;
       EDITIONS[0] = { ...EDITIONS[0], ...live };
       state.editionIdx = 0;
-      const sel = document.getElementById('editionSelector');
-      if (sel) {
-        sel.value = '0';
-        sel.options[0].textContent = `${EDITIONS[0].date.slice(5)} 今日刊：${EDITIONS[0].focus.split('·')[0].trim()}`;
-      }
       if (live.defaultTrack) state.selectedTrackId = live.defaultTrack;
       if (live.defaultSalary) {
         state.selectedSalaryKey = live.defaultSalary;
@@ -3263,6 +3301,7 @@ print("最终闭环状态:", state["summary"])`,
       renderReadingProgress();
       upsertTo40DayArchive(EDITIONS[0]);
       updateFavoriteUI();
+      rebuildRecent3Selector(EDITIONS[0].date);
       if (window.lucide) lucide.createIcons();
     }
 
@@ -3309,6 +3348,7 @@ print("最终闭环状态:", state["summary"])`,
             if (Array.isArray(idxData.editions)) {
               remoteArchiveIndex = idxData.editions;
               updateFavoriteUI();
+              rebuildRecent3Selector(getCurrentEdition()?.date);
             }
           }
         }
@@ -3497,20 +3537,15 @@ print("最终闭环状态:", state["summary"])`,
     // =========================================================================
     function bindEvents() {
       document.getElementById('editionSelector').addEventListener('change', (e) => {
-        state.editionIdx = Number(e.target.value);
-        const ed = getCurrentEdition();
-        state.selectedTrackId = ed.defaultTrack;
-        state.selectedSalaryKey = ed.defaultSalary;
-        document.getElementById('salaryTrackSelect').value = state.selectedSalaryKey;
-        saveState();
-        renderEditionHeader();
-        renderLiveDeepDive(getCurrentEdition());
-        renderTrackSection();
-        renderTamChart();
-        renderSalarySection();
-        renderFeedbackWorkshop();
-        renderReadingProgress();
-        updateFavoriteUI();
+        const dateKey = e.target.value;
+        if (!dateKey) return;
+        // If matching built-in EDITIONS directly while offline/Canvas, load it; otherwise load full archive by date
+        const localEd = archive40d[dateKey] || permanentFavs[dateKey] || EDITIONS.find((x) => x.date === dateKey);
+        if (localEd && localEd.microWin && !remoteArchiveIndex.some((r) => r.date === dateKey && !archive40d[dateKey]?.aiDeepDive)) {
+          applyLiveEdition(localEd, `${dateKey === getBeijingTodayDate() ? '今日刊' : '近3日存档'} · ${dateKey}`);
+        } else {
+          openVaultEdition(dateKey);
+        }
       });
 
       document.getElementById('salaryTrackSelect').addEventListener('change', (e) => {
@@ -3821,6 +3856,7 @@ print("最终闭环状态:", state["summary"])`,
       renderTutorialAndResources();
       renderFeedbackWorkshop();
       renderReadingProgress();
+      rebuildRecent3Selector(getCurrentEdition()?.date);
       applyTheme();
       updateBeijingClock();
       setInterval(updateBeijingClock, 1000);
