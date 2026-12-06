@@ -1,13 +1,13 @@
 {
   "retention_days": 40,
-  "updated_at_bjt": "2026-12-07 01:29:12 +08:00",
+  "updated_at_bjt": "2026-12-07 02:21:51 +08:00",
   "editions": [
     {
       "date": "2026-12-07",
       "issue": "第 341 期",
       "focus": "物理AI与世界模型 · 36 分钟预算",
-      "headline": "物理AI落地年：世界模型从仿真走向产线",
-      "subtitle": "今日拆解Figure AI 390亿美元估值背后的量产账本、人形机器人行业落地ROI，以及VLA算法岗中美韩薪资；并带你用MJCF XML在MuJoCo里搭出第一个物理AI仿真场景。",
+      "headline": "物理AI落地年：从仿真到量产，岗位薪资与零基础起手",
+      "subtitle": "今日拆解Figure AI 390亿美元估值与Genesis仿真平台，对比中美韩物理AI算法岗薪资，并为零基础同学设计终端与Git的35分钟上手微课。不追热点，只建体系。",
       "file": "data/archive/2026-12-07.json"
     },
     {

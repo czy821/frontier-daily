@@ -2,77 +2,91 @@
   "date": "2026-12-07",
   "issue": "第 341 期",
   "focus": "物理AI与世界模型 · 36 分钟预算",
-  "headline": "物理AI落地年：世界模型从仿真走向产线",
-  "subtitle": "今日拆解Figure AI 390亿美元估值背后的量产账本、人形机器人行业落地ROI，以及VLA算法岗中美韩薪资；并带你用MJCF XML在MuJoCo里搭出第一个物理AI仿真场景。",
+  "headline": "物理AI落地年：从仿真到量产，岗位薪资与零基础起手",
+  "subtitle": "今日拆解Figure AI 390亿美元估值与Genesis仿真平台，对比中美韩物理AI算法岗薪资，并为零基础同学设计终端与Git的35分钟上手微课。不追热点，只建体系。",
   "defaultTrack": "2A",
   "defaultSalary": "world_model",
   "signals": [
     {
-      "label": "物理AI市场",
-      "value": "476亿美元",
-      "sub": "2026年TAM，2035年预计5220亿，CAGR 21-40%"
+      "label": "Figure AI估值",
+      "value": "$39B",
+      "sub": "人形机器人头部企业，2026年量产爬坡"
     },
     {
-      "label": "Figure AI估值",
-      "value": "390亿美元",
-      "sub": "人形机器人头部企业，量产爬坡中"
+      "label": "物理AI TAM",
+      "value": "$47.6B",
+      "sub": "2026年全球市场，2035年预计$522B"
+    },
+    {
+      "label": "Genesis星标",
+      "value": "30.4k",
+      "sub": "开源物理仿真平台，零算力门槛上手"
     },
     {
       "label": "人形机器人均价",
-      "value": "2.96万美元",
-      "sub": "2026年全球均价，较2024年下降约40%"
-    },
-    {
-      "label": "中国机器人产值",
-      "value": "2400亿元",
-      "sub": "深圳2026年机器人产业规模，工业与特种场景为主"
+      "value": "$29.6K",
+      "sub": "2026年全球均价，成本快速下探"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "Figure AI以390亿美元估值推进人形机器人量产，Physical Intelligence估值200亿美元聚焦通用机器人基础模型；NVIDIA Physical AI年化营收达250亿美元。商业化落地集中在汽车总装、仓储物流与矿山防爆巡检，后者ROI约10-18个月。人形机器人全球均价降至2.96万美元，2026上半年智元出货8600台占39.5%、宇树5600台、优必选1800台，量产成本仍受多指触觉灵巧手占BOM 20-30%的制约，但规模效应已开始摊薄单价。",
-    "techSummary": "世界模型与VLA（视觉-语言-动作）模型成为物理AI的算法拐点：Genesis、Isaac Lab、MuJoCo MJX等仿真平台大幅降低数据采集成本，合成数据+真实微调成为主流范式。产业链上游的触觉传感器、灵巧手与边缘推理芯片需求激增，中游仿真与数据平台竞争加剧，下游工业与特种场景闭环全栈方案毛利率更高。模型侧从单一任务策略向通用世界模型演进，但长尾场景仍是落地瓶颈。",
-    "roleInsight": "高附加值岗位集中在VLA算法工程师、世界模型研究员、机器人仿真与Sim2Real工程师、灵巧手控制算法岗。美国应届VLA算法岗年薪约14-18万美元，资深22-30万，Lead 35万+；中国应届30-50万人民币，资深80-120万，Lead 150万+；韩国KAIST等顶尖实验室博士起薪约6000-8000万韩元（约合4.5-6万美元），资深可达1.2亿韩元。核心壁垒是物理仿真经验+多模态模型微调+真实机器人调试能力，纯调参岗正被自动化工具替代。",
-    "labSpotlight": "美国CMU RI机器人研究所、MIT CSAIL（Tedrake组）与UC Berkeley BAIR是物理AI传统强校；韩国KAIST的HUBO人形机器人与CAMELab提供全奖免学费；欧洲ETH RSL的ANYmal四足与EPFL LASA的灵巧操作实验室接受CSC或直博申请；新加坡NUS ARC认知机器人实验室与NTU MARS Lab（NVIDIA Grant）对国际生友好。套磁切入点：提前复现其开源仿真环境中的一项任务，附上MJCF/Isaac Lab修改记录，比空泛简历有效。",
-    "beginnerPath": "今晚即可用MuJoCo官方免费Playground在线运行一个机械臂抓取示例，理解MJCF文件如何描述关节、几何与执行器。随后在本地安装MuJoCo（pip install mujoco），用Python加载官方humanoid.xml观察仿真步进。进阶可跑Genesis开源仿真平台中的示例场景，配合Hugging Face LeRobot的教程理解真实机器人数据格式。全程无需GPU，笔记本即可完成。",
-    "studentStrategy": "避开纯模型调参内卷，用最小算力成本建立“仿真环境搭建+真实机器人部署”的复合能力。每周精读一篇VLA或世界模型论文并复现其仿真实验，积累MJCF/URDF建模与Sim2Real调试经验。参与开源机器人仿真项目贡献文档或场景，比刷LeetCode更能在物理AI岗位建立长期复利。"
+    "productAndCommercial": "Figure AI以$39B估值领跑人形机器人赛道，2026年进入量产爬坡，目标成本降至$30K以内；Physical Intelligence融资$20B专注通用VLA模型。商业落地聚焦汽车制造、仓储物流与特种巡检，矿山防爆巡检ROI已压缩至10-18个月。国内智元、宇树2026上半年出货分别达8600与5600台，全球均价降至$29.6K，灵巧手占BOM 20-30%，成为降本关键。",
+    "techSummary": "物理AI底层拐点在于仿真到现实的迁移效率：Genesis、Isaac Lab、MuJoCo MJX三大平台将训练周期从月级压缩至天级，VLA模型结合内省特征实现故障预判（arXiv:2612.06308），LoopDrive用循环Transformer降低端到端驾驶算力需求。产业链上，触觉传感器与灵巧手成为价值高地，深圳机器人产值突破2400亿元，形成“仿真-数据-部署”闭环。",
+    "roleInsight": "高附加值岗位集中在VLA算法工程师、世界模型研究员与仿真系统架构师。美国应届$140-180K、资深$220-300K、Lead$350K+；中国应届¥40-60万、资深¥80-120万、Lead¥150万+；韩国KAIST/SNU博士起薪₩7000-9000万（约$52-67K），资深₩1.2-1.5亿。核心壁垒是仿真环境搭建与真实机器人调试经验，PPP调整后中国资深购买力接近美国。",
+    "labSpotlight": "美国CMU RI机器人所与MIT CSAIL Tedrake组聚焦足式机器人；韩国KAIST CAMELab提供HBM-PIM全奖，HUBO人形平台开放；欧洲ETH RSL的ANYmal与EPFL LASA的触觉学习方向对国际生友好；新加坡NUS ARC认知机器人实验室与NTU MARS Lab（NVIDIA Grant）提供全额奖学金，套磁时强调仿真与真机迁移经验即可。",
+    "beginnerPath": "今晚即可用Genesis开源仿真平台在Colab跑通一个倒立摆控制demo（零本地算力），配合哈佛CS249r《Machine Learning Systems》第四卷Physical AI章节建立系统观。Git入门用GitHub Skills交互式课程，30分钟完成首个仓库提交。Hugging Face LeRobot提供预训练VLA模型，可直接在仿真中推理。",
+    "studentStrategy": "避开纯调参内卷，用“仿真+真机”最小闭环建立复利：在Genesis中复现经典控制任务，记录参数与结果形成个人数据集，逐步迁移到LeRobot微调。每周投入5小时，半年可积累可展示的物理AI项目集，成本仅需一台笔记本。"
   },
   "sprint": {
-    "typeLabel": "顶流开源多语言解剖 · 5 天连载",
-    "lang": "MJCF XML · MuJoCo",
-    "seriesTitle": "源码拆解：Triton GPU 算子 × vLLM 分页内存 × LeRobot × Rust Firecracker 沙箱",
-    "day": 2,
-    "totalDays": 5,
-    "finalGoal": "跨越 4 个不同技术栈看懂顶流开源项目的底层护城河，产出架构拆解笔记",
-    "connectionHint": "Day 1 我们拆解了Triton GPU算子的并行计算护城河；今天转向物理AI的仿真描述层——MJCF XML如何用声明式语言定义机器人物理属性，为Day 3的LeRobot真实数据接口铺路。",
-    "title": "Day 2：用MJCF XML描述一个可仿真的二连杆机械臂",
-    "duration": "约 15 分钟 · 体系化连载",
-    "desc": "零基础看懂MJCF如何用XML标签定义刚体、关节、几何与执行器，并手写一个二连杆机械臂模型在MuJoCo中成功加载与可视化。",
-    "theory": "MJCF就像给机器人写一份“乐高说明书”：每个刚体是一块积木，关节是积木间的铰链，几何体是积木的外形，执行器是推着积木动的马达。MuJoCo读取这份说明书后，用物理引擎计算重力、碰撞与力矩，让机器人在虚拟世界动起来。产业价值在于：任何物理AI模型训练前，都得先有一份精确的MJCF/URDF描述，它是仿真与真实机器人之间的通用语言。",
-    "usageGuide": "打开MuJoCo官方Playground网页（免费无需安装），点击“Model Editor”在线编辑；或本地安装mujoco后，用文本编辑器新建robot.xml，粘贴下方代码，保存后在终端运行python -m mujoco.viewer robot.xml。成功标志：弹出可视化窗口，看到两个连杆在重力下自然下垂，拖动时间轴可观察关节角度变化。",
-    "steps": [
-      "新建robot.xml文件，先写<mujoco>根标签和<worldbody>，添加一个地板几何体。",
-      "在<worldbody>内依次添加两个<body>刚体，用<joint>定义铰链关节，<geom>定义胶囊外形。",
-      "在<actuator>中添加两个motor执行器，保存后用MuJoCo viewer加载，观察重力下的摆动。"
+    "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
+    "lang": "Shell / Git",
+    "seriesTitle": "自动化小白启蒙：工程基建 × 物理直觉 × 跨产业多语言初探",
+    "day": 1,
+    "totalDays": 10,
+    "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
+    "connectionHint": "本阶段起点：从终端与版本控制建立工程习惯，明日进入闭环反馈与PID物理手感。",
+    "title": "Day 1：终端导航与 Git 版本控制起手式 (Terminal & Git Basics)（中英双语标题）",
+    "duration": "约 35–40 分钟 · 中英双语体系",
+    "desc": "从零开始熟悉终端（Terminal）导航与Git版本控制，用生活类比理解文件系统与提交（commit），完成首个本地仓库并推送到GitHub，为明日PID控制实验打下工程基础。",
+    "terms": [
+      {
+        "en": "Terminal / Shell",
+        "cn": "终端/壳：用命令行与操作系统交互的界面，像给电脑下指令的“遥控器”。"
+      },
+      {
+        "en": "Git Repository",
+        "cn": "Git仓库：记录文件每次变化的“时光机”，可回退到任意历史版本。"
+      },
+      {
+        "en": "Commit",
+        "cn": "提交：把当前文件状态拍一张“快照”存入仓库，附带说明信息。"
+      }
     ],
-    "code": "<mujoco>\n  <worldbody>\n    <geom name=\"floor\" type=\"plane\" size=\"5 5 0.1\" rgba=\"0.5 0.5 0.5 1\"/>\n    <body name=\"link1\" pos=\"0 0 0.5\">\n      <joint name=\"joint1\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom name=\"geom1\" type=\"capsule\" fromto=\"0 0 0 0 0 0.4\" size=\"0.05\"/>\n      <body name=\"link2\" pos=\"0 0 0.4\">\n        <joint name=\"joint2\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom name=\"geom2\" type=\"capsule\" fromto=\"0 0 0 0 0 0.3\" size=\"0.04\"/>\n      </body>\n    </body>\n  </worldbody>\n  <actuator>\n    <motor joint=\"joint1\" gear=\"10\"/>\n    <motor joint=\"joint2\" gear=\"10\"/>\n  </actuator>\n</mujoco>",
-    "verify": "在MuJoCo viewer中成功加载robot.xml，看到二连杆机械臂在重力下自然下垂，且拖动时间轴时关节角度连续变化。"
+    "theory": "终端就像你家的门厅：pwd告诉你现在在哪个房间（目录），ls列出房间里有什么，cd切换房间。Git则像游戏存档：git init创建存档点，git add把要保存的物品放进背包，git commit写存档说明。每次commit都是一个可回退的节点，git log查看存档列表。理解“工作区→暂存区→仓库”三区模型，就能掌握版本控制的核心。",
+    "usageGuide": "打开浏览器访问GitHub Skills（skills.github.com），选择“Introduction to GitHub”课程，无需本地安装，直接在网页终端操作。或本地安装Git后打开终端，输入git --version确认成功。在GitHub新建仓库，复制HTTPS链接，用git clone <链接>下载到本地，看到文件夹出现即成功。",
+    "steps": [
+      "【10 min】起步实操：打开终端，依次输入pwd、ls、cd ~、mkdir physai_day1、cd physai_day1，理解当前路径与目录创建（英文关键词：pwd, ls, cd, mkdir）。",
+      "【15 min】核心动手：在physai_day1中运行git init，创建README.md文件（用echo \"# Day1\" > README.md），执行git add README.md和git commit -m \"first commit\"，再用git log查看提交记录。",
+      "【10 min】复盘记录：在GitHub新建远程仓库，运行git remote add origin <你的仓库链接>，git push -u origin main，刷新网页看到README.md即完成；最后用git status确认工作区干净。"
+    ],
+    "code": "# 终端导航与Git起手式\npwd                     # 显示当前目录\nls                      # 列出文件\nmkdir physai_day1 && cd physai_day1\ngit init                # 初始化仓库\necho \"# Day1\" > README.md\ngit add README.md\ngit commit -m \"first commit\"\ngit log --oneline       # 查看提交历史\ngit remote add origin <你的GitHub仓库链接>\ngit push -u origin main",
+    "verify": "成功在本地创建Git仓库并推送README.md到GitHub，git log显示至少一条提交记录。"
   },
   "microWin": {
-    "title": "Day 2：用MJCF XML描述一个可仿真的二连杆机械臂",
+    "title": "Day 1：终端导航与 Git 版本控制起手式 (Terminal & Git Basics)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "零基础看懂MJCF如何用XML标签定义刚体、关节、几何与执行器，并手写一个二连杆机械臂模型在MuJoCo中成功加载与可视化。",
-    "code": "<mujoco>\n  <worldbody>\n    <geom name=\"floor\" type=\"plane\" size=\"5 5 0.1\" rgba=\"0.5 0.5 0.5 1\"/>\n    <body name=\"link1\" pos=\"0 0 0.5\">\n      <joint name=\"joint1\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom name=\"geom1\" type=\"capsule\" fromto=\"0 0 0 0 0 0.4\" size=\"0.05\"/>\n      <body name=\"link2\" pos=\"0 0 0.4\">\n        <joint name=\"joint2\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom name=\"geom2\" type=\"capsule\" fromto=\"0 0 0 0 0 0.3\" size=\"0.04\"/>\n      </body>\n    </body>\n  </worldbody>\n  <actuator>\n    <motor joint=\"joint1\" gear=\"10\"/>\n    <motor joint=\"joint2\" gear=\"10\"/>\n  </actuator>\n</mujoco>",
-    "verify": "在MuJoCo viewer中成功加载robot.xml，看到二连杆机械臂在重力下自然下垂，且拖动时间轴时关节角度连续变化。"
+    "desc": "从零开始熟悉终端（Terminal）导航与Git版本控制，用生活类比理解文件系统与提交（commit），完成首个本地仓库并推送到GitHub，为明日PID控制实验打下工程基础。",
+    "code": "# 终端导航与Git起手式\npwd                     # 显示当前目录\nls                      # 列出文件\nmkdir physai_day1 && cd physai_day1\ngit init                # 初始化仓库\necho \"# Day1\" > README.md\ngit add README.md\ngit commit -m \"first commit\"\ngit log --oneline       # 查看提交历史\ngit remote add origin <你的GitHub仓库链接>\ngit push -u origin main",
+    "verify": "成功在本地创建Git仓库并推送README.md到GitHub，git log显示至少一条提交记录。"
   },
-  "quote": "世界模型再大，也是从一个关节的转动开始理解的；你不需要跑赢所有人，只需要让今天的模型比昨天多动一度。",
-  "tip": "如果今天只完成了XML文件保存却没跑通viewer，没关系——保存本身就是有效产出。设一个15分钟闹钟，到点就合上电脑，明天再调。",
+  "quote": "信息是海，你是舟；不必追上每一朵浪，只需掌好自己的舵。",
+  "tip": "如果今天只能完成终端导航，也值得庆祝。设置25分钟计时器，到点即停，起身喝水。焦虑时默念：版本控制的第一步是允许自己commit不完美。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-07 01:29:12 +08:00",
+  "updated_at_bjt": "2026-12-07 02:21:51 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "harvard-edge/cs249r_book (★30399): Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • ",
+      "title": "harvard-edge/cs249r_book (★30401): Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • ",
       "url": "https://github.com/harvard-edge/cs249r_book"
     },
     {
