@@ -487,10 +487,22 @@
         </div>
       </div>
 
-      <!-- L1-L6 Project Ladder Strip -->
-      <div class="mt-6 pt-5 border-t border-[var(--border-soft)]">
-        <h3 class="text-sm font-bold mb-3">L1 → L6 阶梯实战项目验收图谱（从 ¥0 起步直通顶会与名校套磁）</h3>
-        <div id="projectLadderGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <!-- L1-L6 Industry-Specific Rigorous Project Ladder -->
+      <div class="mt-6 pt-5 border-t border-[var(--border-soft)] space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold">四大锚定产业 · L1 → L6 严谨实战与科研突破项目阶梯</h3>
+            <p class="text-xs text-muted-custom mt-0.5">每个产业均从 ¥0 可复现基线起步，明确量化验收指标与消融突破点，点击右上角可勾选个人通关进度</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="ladderIndustryTabs">
+            <button type="button" data-ladder-dom="memory" class="ladder-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0D131D] text-amber-300 dark:bg-amber-600 dark:text-white cursor-pointer">域 I · 内存与存算</button>
+            <button type="button" data-ladder-dom="physical" class="ladder-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium surface-soft cursor-pointer">域 II · 物理AI与世界模型</button>
+            <button type="button" data-ladder-dom="agent" class="ladder-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium surface-soft cursor-pointer">域 III · 多智能体与集群</button>
+            <button type="button" data-ladder-dom="cdt" class="ladder-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium surface-soft cursor-pointer">域 IV · AI4MBSE 孪生</button>
+          </div>
+        </div>
+        <div id="ladderDomainBanner" class="surface-soft rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+        <div id="projectLadderGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
     </section>
 
@@ -616,6 +628,43 @@
             </div>
             <blockquote id="antiAnxietyQuote" class="text-sm font-medium leading-relaxed border-l-3 border-amber-600 pl-3 py-1 bg-amber-50/60 dark:bg-amber-950/20 rounded-r-lg"></blockquote>
             <p id="antiAnxietyTip" class="text-xs text-muted-custom leading-relaxed"></p>
+          </div>
+
+          <!-- Daily Fun Hardcore Science Trivia (Non-repeating daily) -->
+          <div class="surface-card rounded-xl p-4 space-y-2 border-l-3 border-amber-600/70">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold accent-bronze">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                每日趣味硬核科普 · 2 分钟涨姿势
+              </span>
+              <button id="favTriviaBtn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md surface-soft text-[11px] font-semibold hover:border-amber-600/50 cursor-pointer" title="永久收藏此科普">
+                <span id="favTriviaLabel">☆ 收藏</span>
+              </button>
+            </div>
+            <h4 id="dailyTriviaTitle" class="kaiti-reading font-bold text-sm sm:text-[15px] leading-snug"></h4>
+            <p id="dailyTriviaBody" class="kaiti-reading-body text-[13.5px] leading-relaxed"></p>
+          </div>
+
+          <!-- Daily Core Skill Pocket Card + Interactive Mini Brain-Teaser -->
+          <div class="surface-card rounded-xl p-4 space-y-2.5 border-l-3 border-emerald-700/70">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold accent-jade">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                核心技能锦囊 · 每天一招不重样
+              </span>
+              <span id="dailySkillTag" class="px-2 py-0.5 rounded-md bg-emerald-900/10 dark:bg-teal-400/15 accent-jade text-[10px] font-bold">方法论</span>
+            </div>
+            <h4 id="dailySkillTitle" class="kaiti-reading font-bold text-sm sm:text-[15px] leading-snug"></h4>
+            <p id="dailySkillBody" class="kaiti-reading-body text-[13.5px] leading-relaxed"></p>
+            <div class="surface-soft rounded-lg p-3 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-semibold">小自测：<span id="dailyQuizQ" class="font-normal"></span></span>
+                <button id="toggleQuizAnsBtn" type="button" class="shrink-0 px-2 py-0.5 rounded-md surface-card text-[11px] font-semibold accent-bronze cursor-pointer">
+                  看解析
+                </button>
+              </div>
+              <p id="dailyQuizA" class="hidden text-xs text-muted-custom leading-relaxed pt-1 border-t border-[var(--border-soft)]"></p>
+            </div>
           </div>
 
           <!-- 1-Sentence Win Logger -->
@@ -1272,14 +1321,252 @@ permissions:
       { cat: 'agent', name: 'LangGraph 官方教程', tag: '多智能体编排', desc: '用有状态图结构构建可控、可回放、带反思重试机制的 Multi-Agent 工作流。', url: 'https://langchain-ai.github.io/langgraph/' }
     ];
 
-    const PROJECT_LADDER = [
-      { level: 'L1', title: 'MCP 多智能体科研助手', budget: '¥0 · 大二上', stack: 'Python / MCP / LangGraph', metric: '自动抓取 20 篇论文 + 对比总结表开源' },
-      { level: 'L2', title: 'ROS 2 + Nav2 自主移动小车', budget: '¥0–800 · 大二上末', stack: 'ROS 2 / C++17 / SLAM / MPC', metric: '动态避障视频 + MPC vs PID 误差曲线' },
-      { level: 'L3', title: 'LeRobot SO-ARM101 模仿学习', budget: '~¥1,500 · 大二下', stack: 'LeRobot / ACT / Diffusion', metric: '采 50–100 条数据，真机抓取成功率 ≥85%' },
-      { level: 'L4', title: 'Isaac Lab / MuJoCo 强化学习', budget: '校内 GPU · 大三上', stack: 'Isaac Lab / PPO / 域随机化', metric: '4096 并行环境收敛 + 抗外力推搡视频' },
-      { level: 'L5', title: '多智能体编排 × 双臂 VLA 协同', budget: '实验室 · 大三下', stack: 'LangGraph / MCP-to-ROS2 / π0', metric: '长程整理任务一镜到底 + 反思消融报告' },
-      { level: 'L6', title: '顶会复现、开源 PR 与毕设升维', budget: '实验室/实习 · 大四', stack: 'CoRL / ICRA / 开源仓库 PR', metric: '至少 1 个知名仓库 Merged PR + 顶刊/顶会' }
-    ];
+    const INDUSTRY_PROJECT_LADDERS = {
+  "memory": {
+    "name": "域 I · AI 内存系统、推理存储与存算一体（1A / 1B）",
+    "mission": "第一性矛盾：Decode 阶段 70% 受限于访存带宽、冯·诺依曼搬运占 90% 能耗。不卷模型调参，直击算力成本分母。",
+    "targetExit": "目标出口：UIUC / ETH SAFARI / KAIST / 清华 MADSys / NVIDIA & 华为系统架构岗",
+    "steps": [
+      {
+        "id": "mem_l1",
+        "level": "L1 入门复现",
+        "stage": "2–4 周 · ¥0",
+        "title": "HBM4 / CXL 分层 KV 缓存与 Roofline 仿真器",
+        "stack": "Python / DuckDB SQL / Ramulator2",
+        "baseline": "复现 70B 模型在 4K→128K 上下文下的 HBM/CXL/NVMe 四级带宽与尾延迟（TPOT）实测曲线，GitHub 开源可复现。",
+        "breakthrough": "对比不同 GQA/MLA 压缩比与 CXL 池化延迟（170–300ns）的拐点阈值，3 分钟能讲清硬件瓶颈切换点。"
+      },
+      {
+        "id": "mem_l2",
+        "level": "L2 机制改写",
+        "stage": "6–8 周 · ¥0 / 单卡",
+        "title": "脉动阵列 MAC 硬件建模 & Triton Paged KV 算子",
+        "stack": "SystemVerilog / Verilator / Triton DSL",
+        "baseline": "用 Verilator 仿真 8×8 脉动阵列（或 Timeloop 评估 3D-DRAM vs SRAM-CIM 能耗），并手写 1 个 Triton 分块融合算子。",
+        "breakthrough": "对比未融合 PyTorch 基线与融合算子的 HBM 访存字节数（Bytes）降幅，给出 Roofline 实测加速比消融表。"
+      },
+      {
+        "id": "mem_l3",
+        "level": "L3 引擎实战",
+        "stage": "8–12 周 · 校内 GPU",
+        "title": "Micro-vLLM Prefill-Decode 分离与 LMCache 多级卸载",
+        "stack": "vLLM / LMCache / C++20 / CUDA",
+        "baseline": "在单机或双卡环境跑通 Prefill/Decode 分离调度与 CPU/NVMe 多级 KV 卸载，压测多并发 TTFT 与 TPOT。",
+        "breakthrough": "针对长上下文前缀复用场景设计自适应逐出策略（对比 LRU/LFU），将高并发显存 OOM 率与 P99 延迟量化降低。"
+      },
+      {
+        "id": "mem_l4",
+        "level": "L4 硬件/记忆融合",
+        "stage": "3–4 月 · 实验室",
+        "title": "FPGA 端侧存算原型 或 防幻觉时序认知记忆引擎",
+        "stack": "SystemVerilog / FPGA / Graphiti / Neo4j",
+        "baseline": "硬件线：在 FPGA 上完成定点低比特 CIM 推理核验证；软件线：构建带时序冲突消解的 Agent 长期认知记忆库。",
+        "breakthrough": "在长程多轮基准上量化对比“传统向量 RAG vs 时序认知记忆”的检索准确率与延迟开销。"
+      },
+      {
+        "id": "mem_l5",
+        "level": "L5 集群旗舰",
+        "stage": "大三下 · 集群/实习",
+        "title": "io_uring 高速推理存储栈（3FS / Mooncake 级原型）",
+        "stack": "Rust 或 C++20 / io_uring / RDMA / NIXL",
+        "baseline": "实现零拷贝异步 KV 块传输原型，跑出不同块大小（16KB–4MB）下的吞吐与 CPU 占用基准曲线。",
+        "breakthrough": "将 KV 传输延迟隐藏在计算流水线中（Compute-Communication Overlap），产出系统级 Benchmark 报告。"
+      },
+      {
+        "id": "mem_l6",
+        "level": "L6 顶会突破",
+        "stage": "大四 · 顶会/开源 PR",
+        "title": "vLLM / Mooncake 核心 Merged PR 与 ASPLOS/OSDI 投稿",
+        "stack": "ASPLOS / ISCA / OSDI / FAST / Open-Source PR",
+        "baseline": "向 vLLM、LMCache、Mooncake 或 Ramulator2 提交至少 1 个被合并的架构/性能优化 PR。",
+        "breakthrough": "将 L3–L5 的系统创新整理为英文论文投稿顶会，或携硬核系统源码直通美韩欧名校全奖 PhD / AI Infra 核心岗。"
+      }
+    ]
+  },
+  "physical": {
+    "name": "域 II · 物理 AI、世界模型与工业特种闭环（2A / 2B）",
+    "mission": "第一性矛盾：舞台后空翻不是产业；真实高毛利来自 1kHz 力控、2cm 来料扰动恢复、Sim2Real 鲁棒性与长时 MTBF。",
+    "targetExit": "目标出口：CMU RI / Stanford SAIL / ETH RSL / NTU MARS / 深圳具身头部研发岗",
+    "steps": [
+      {
+        "id": "phy_l1",
+        "level": "L1 入门复现",
+        "stage": "3–5 周 · ¥0",
+        "title": "MuJoCo / MJCF 机械臂动力学与 1kHz 阻抗力控仿真",
+        "stack": "MJCF XML / MuJoCo / Python / MATLAB",
+        "baseline": "搭建带力矩传感器的机械臂模型，在外部推搡与接触碰撞下复现 PID 位置控制 vs 阻抗力控的接触力峰值对比曲线。",
+        "breakthrough": "量化验证刚度 K 与阻尼 D 在不同接触面硬度下的稳定性边界，形成可复现控制实验仓库。"
+      },
+      {
+        "id": "phy_l2",
+        "level": "L2 真机触电",
+        "stage": "6–10 周 · ~¥1,500",
+        "title": "LeRobot SO-ARM101 开源机械臂模仿学习闭环",
+        "stack": "LeRobot / SO-ARM101 / Parquet+MP4 / ACT",
+        "baseline": "组队搭建千元开源机械臂（可报大创），采集 50–100 条双视角示教轨迹，训练 ACT / Diffusion Policy 跑通抓取。",
+        "breakthrough": "设置 2cm 来料位置扰动与光照变化测试，真机连续抓取成功率 ≥85% 并附完整失败案例归因视频。"
+      },
+      {
+        "id": "phy_l3",
+        "level": "L3 并行仿真",
+        "stage": "8–12 周 · 校内 GPU",
+        "title": "Isaac Lab / Genesis 4096 并行强化学习与域随机化",
+        "stack": "Isaac Lab / Genesis / PPO / YAML 域随机化",
+        "baseline": "跑通足式或灵巧手任务的 4096 并行环境 PPO 训练收敛，配置摩擦/质量/延迟域随机化参数。",
+        "breakthrough": "开展渐进课程学习（Curriculum）消融实验，输出抗外力推搡与极端地形恢复率量化对比。"
+      },
+      {
+        "id": "phy_l4",
+        "level": "L4 感知融合",
+        "stage": "3–4 月 · 实验室",
+        "title": "视触觉融合精密插拔 或 轻量世界模型状态预测",
+        "stack": "Tactile Sensor / ROS 2 / C++17 / World Model",
+        "baseline": "融合视觉与触觉/力矩反馈完成毫米级精密插拔（或复现小型物理世界模型预测未来接触状态）。",
+        "breakthrough": "解决视觉遮挡与反光场景下的失效率问题，给出“纯视觉 vs 视触觉融合”的严格消融数据。"
+      },
+      {
+        "id": "phy_l5",
+        "level": "L5 工业闭环",
+        "stage": "大三下 · 真机/企业",
+        "title": "上层 VLA (10Hz) × 底层阻抗力控 (1kHz) 双频真机系统",
+        "stack": "OpenVLA / π0 / ROS 2 DDS / 1kHz C++ 控制器",
+        "baseline": "打通视觉语言动作大模型与高频底层力控闭环，完成一镜到底的长程柔性装配或分拣任务。",
+        "breakthrough": "引入异常力矩触发的安全回退与自恢复机制，满足工业产线连续运行稳定性要求。"
+      },
+      {
+        "id": "phy_l6",
+        "level": "L6 顶会突破",
+        "stage": "大四 · CoRL/ICRA/RSS",
+        "title": "顶会一作论文发表 / LeRobot·IsaacLab 开源贡献",
+        "stack": "CoRL / ICRA / RSS / IROS / Open-Source PR",
+        "baseline": "在真机与仿真双平台完成完整消融与泛化评测，产出可复现代码与高质 Demo 视频。",
+        "breakthrough": "冲击 CoRL/ICRA/RSS 顶会或向 LeRobot/Genesis 贡献 Merged PR，直通美欧新顶级机器人实验室与百万年薪具身岗。"
+      }
+    ]
+  },
+  "agent": {
+    "name": "域 III · 多智能体研发协作与物理具身集群（3A / 3B）",
+    "mission": "第一性矛盾：60% 企业 Agent 失败源于缺少状态隔离、标准协议与长程确定性。真正的高溢价在 Harness、沙箱与跨机总线，而非写 Prompt。",
+    "targetExit": "目标出口：CMU LTI / Stanford SISL / Berkeley SkyLab / 头部 Agent Infra 架构岗",
+    "steps": [
+      {
+        "id": "agt_l1",
+        "level": "L1 入门复现",
+        "stage": "2–4 周 · ¥0",
+        "title": "手写异步 MCP Server 与多智能体科研核验助手",
+        "stack": "TypeScript / MCP SDK / JSON Schema / DuckDB",
+        "baseline": "按标准协议实现 3 个异步 MCP 工具，串联“检索→审校→写作”状态机，自动完成 20 篇论文抓取并零幻觉核验链接。",
+        "breakthrough": "内置单次运行 Token 成本、延迟统计与 5 条防幻觉自动化评测断言（Eval Suite），开源至 GitHub。"
+      },
+      {
+        "id": "agt_l2",
+        "level": "L2 沙箱隔离",
+        "stage": "6–8 周 · ¥0 / Linux",
+        "title": "安全代码执行 Harness 与确定性状态回放引擎",
+        "stack": "Rust 或 Go / Docker / Firecracker MicroVM",
+        "baseline": "构建隔离沙箱运行不受信任的 Agent 代码，实现完整工具调用轨迹录制（Trace Recording）与确定性故障回放。",
+        "breakthrough": "对比普通容器与 MicroVM 的冷启动毫秒数与逃逸隔离能力，建立可审计的权限分级护栏。"
+      },
+      {
+        "id": "agt_l3",
+        "level": "L3 协议桥接",
+        "stage": "8–12 周 · 仿真/小车",
+        "title": "MCP-to-ROS2 确定性总线与多车协同导航 (Fleet)",
+        "stack": "MCP / ROS 2 / DDS / Nav2 / MAPF",
+        "baseline": "在 Gazebo/MuJoCo 中实现 3 台移动机器人协同调度，打通自然语言任务规划 → MCP 工具校验 → ROS 2 Action 执行。",
+        "breakthrough": "实现死锁检测与局部路径冲突重规划，给出多机任务完成时间（Makespan）与通信丢包容错评测。"
+      },
+      {
+        "id": "agt_l4",
+        "level": "L4 强化学习",
+        "stage": "3–4 月 · 校内 GPU",
+        "title": "Agentic RL 工具调用后训练与奖励建模 (GRPO/verl)",
+        "stack": "verl / PyTorch / GRPO / 自动化验证环境",
+        "baseline": "在开源小模型（7B/8B）上搭建可验证代码/工具任务环境，复现 GRPO 多轮交互强化学习训练闭环。",
+        "breakthrough": "对比纯 SFT 与 Agentic RL 在多步纠错与未见工具泛化上的 Pass@1 提升幅度。"
+      },
+      {
+        "id": "agt_l5",
+        "level": "L5 群智旗舰",
+        "stage": "大三下 · 实验室",
+        "title": "数字多智能体编排 × 物理双臂长程协同闭环",
+        "stack": "LangGraph / MCP-to-ROS2 / VLA / 共享记忆",
+        "baseline": "结合 System 2（多智能体规划反思）与 System 1（双臂 VLA 执行），一镜到底完成多步骤长程桌面整理任务。",
+        "breakthrough": "加入异常视觉检测触发的反思重试机制，产出“有无反思循环”的成功率消融报告。"
+      },
+      {
+        "id": "agt_l6",
+        "level": "L6 顶会突破",
+        "stage": "大四 · 顶会/开源生态",
+        "title": "知名 Agent 框架 Merged PR / NeurIPS·ICLR·AAMAS 论文",
+        "stack": "NeurIPS / ICLR / AAMAS / LangGraph·MCP PR",
+        "baseline": "发布可复现的多智能体评测基准（Benchmark）或向上游主流开源协议/编排仓库贡献核心 PR。",
+        "breakthrough": "形成“协议标准 + 安全沙箱 + 强化学习评测”全栈作品集，冲刺硅谷/国内顶级 Agent Infra 与研究岗。"
+      }
+    ]
+  },
+  "cdt": {
+    "name": "域 IV · AI4MBSE 与认知数字孪生（郑晓晨 AI4DESE 路线）",
+    "mission": "第一性矛盾：零显卡焦虑切入高端制造数字主线！让“自然语言需求 → 工业本体 → 物理仿真 → 合规验证”全链路可追溯、可审计。",
+    "targetExit": "目标出口：EPFL ICT4SM / ETH / 南科大 AI4DESE / 低空 eVTOL 与国产工业软件架构岗",
+    "steps": [
+      {
+        "id": "cdt_l1",
+        "level": "L1 入门复现",
+        "stage": "2–4 周 · ¥0",
+        "title": "SysML v2 文本模型解析器与工业需求追溯图",
+        "stack": "SysML v2 / Python / Mermaid / JSON",
+        "baseline": "用 SysML v2 文本语法为小型无人机或机械臂建模（需求/结构/端口），编写解析脚本自动生成需求-部件追溯矩阵。",
+        "breakthrough": "自动检测模型中的孤立需求或端口单位不匹配错误，零 GPU 即可展现严谨系统工程功底。"
+      },
+      {
+        "id": "cdt_l2",
+        "level": "L2 本体构建",
+        "stage": "5–8 周 · ¥0",
+        "title": "基于 BFO / IOF-Core 的制造故障工业本体与 SPARQL 推理",
+        "stack": "Protégé / OWL / RDF / SPARQL",
+        "baseline": "参照国际工业本体组织 IOF-Core 规范，建立含 30+ 概念类与约束规则的装备运维本体，跑通逻辑一致性推理。",
+        "breakthrough": "编写 10 条典型工业根因排查 SPARQL 查询，验证其在复杂约束下的 100% 可解释溯源。"
+      },
+      {
+        "id": "cdt_l3",
+        "level": "L3 GraphRAG 闭环",
+        "stage": "8–12 周 · ¥0 / API",
+        "title": "Design-on-Graph：本体约束的制造知识图谱 GraphRAG",
+        "stack": "Neo4j Cypher / GraphRAG / 通义千问 API",
+        "baseline": "将非结构化设备手册与维修记录抽取入 Neo4j 图谱，结合本体约束实现多跳因果问答系统。",
+        "breakthrough": "构建 50 题工业诊断评测集，量化对比“纯向量 RAG vs 本体 GraphRAG”的幻觉率降幅（目标显著压低幻觉）。"
+      },
+      {
+        "id": "cdt_l4",
+        "level": "L4 虚实联动",
+        "stage": "3–4 月 · 实验室",
+        "title": "认知数字孪生（CDT）× 物理仿真双向合规验证（衍生 α）",
+        "stack": "SysML v2 / MuJoCo 或 Isaac Lab / Cypher",
+        "baseline": "将 SysML v2 安全需求与公差约束自动翻译为仿真测试脚本，在物理仿真中验证设计方案并回写孪生体状态。",
+        "breakthrough": "实现“仿真发现超限 → 图谱自动定位薄弱部件 → 建议修改设计参数”的认知演化闭环。"
+      },
+      {
+        "id": "cdt_l5",
+        "level": "L5 顶刊冲刺",
+        "stage": "大三 · 郑晓晨课题组",
+        "title": "低空 eVTOL / 航空装配数字主线顶刊论文实证",
+        "stack": "IJPR / JMS / CAIE / LaTeX / 工业案例数据",
+        "baseline": "在课题组真实航空/制药/低空装备场景中落地 CDT 系统，完成严谨的定性与定量案例评估。",
+        "breakthrough": "以一作或核心作者身份投稿 IJPR / JMS / CAIE 等 JCR Q1 顶刊，积累直通 EPFL/ETH 的高含金量学术背书。"
+      },
+      {
+        "id": "cdt_l6",
+        "level": "L6 跨国升维",
+        "stage": "大四 · EPFL/ETH 暑研或深造",
+        "title": "欧陆顶尖实验室暑研 / IOF 国际标准社区开源贡献",
+        "stack": "EPFL ICT4SM / ETH / IOF Working Group / GitHub",
+        "baseline": "将本体库、SysML v2 工具链与评测基准完整开源，依托课题组学术谱系冲击欧陆顶尖暑研或全奖直博。",
+        "breakthrough": "形成“大模型 GraphRAG + 工业本体 + 物理仿真”稀缺复合壁垒，兼顾顶尖科研与高端工业软件架构出口。"
+      }
+    ]
+  }
+};
 
     let FRONTIER_PRODUCTS = [
       {
@@ -1807,6 +2094,8 @@ print("最终闭环状态:", state["summary"])`,
       selectedStage: 0,
       selectedResourceCat: 'ALL',
       selectedProductCat: 'ALL',
+      selectedLadderDomain: 'memory',
+      completedLadderProjects: {},
       viewingDayNum: null,         // null = today's active locked day; number = reviewing a completed earlier day
       completedSprintDays: {},     // keyed by "p{phase}_d{day}" or editionDate -> true
       darkMode: false,
@@ -2298,19 +2587,152 @@ print("最终闭环状态:", state["summary"])`,
         </a>
       `).join('');
 
-      // Render L1-L6 Ladder
-      document.getElementById('projectLadderGrid').innerHTML = PROJECT_LADDER.map((p) => `
-        <div class="surface-soft rounded-xl p-3.5 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="px-2 py-0.5 rounded-md bg-[#0D131D] text-amber-300 text-xs font-bold">${p.level}</span>
-            <span class="text-[11px] text-muted-custom">${p.budget}</span>
-          </div>
-          <div class="font-bold text-sm">${p.title}</div>
-          <div class="text-[11px] font-mono accent-jade">${p.stack}</div>
-          <div class="text-xs text-muted-custom">验收：${p.metric}</div>
-        </div>
-      `).join('');
+      // Render Industry-Specific Rigorous L1-L6 Ladder
+      renderIndustryLadder();
     }
+
+    function renderIndustryLadder() {
+      const domKey = state.selectedLadderDomain || 'memory';
+      const dom = INDUSTRY_PROJECT_LADDERS[domKey] || INDUSTRY_PROJECT_LADDERS.memory;
+
+      document.querySelectorAll('.ladder-tab-btn').forEach((btn) => {
+        const k = btn.getAttribute('data-ladder-dom');
+        btn.className = k === domKey
+          ? 'ladder-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0D131D] text-amber-300 dark:bg-amber-600 dark:text-white cursor-pointer'
+          : 'ladder-tab-btn px-3 py-1.5 rounded-xl text-xs font-medium surface-soft cursor-pointer';
+      });
+
+      const doneMap = state.completedLadderProjects || {};
+      const doneInDom = dom.steps.filter((s) => doneMap[s.id]).length;
+      const banner = document.getElementById('ladderDomainBanner');
+      if (banner) {
+        banner.innerHTML = `
+          <div class="space-y-0.5 max-w-3xl">
+            <div class="font-bold text-sm accent-jade">${dom.name}</div>
+            <div class="text-muted-custom">${dom.mission}</div>
+          </div>
+          <div class="flex flex-col sm:items-end gap-1 shrink-0">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-600/15 accent-bronze font-bold">本赛道通关：${doneInDom} / 6 阶</span>
+            <span class="text-[11px] text-muted-custom">${dom.targetExit}</span>
+          </div>
+        `;
+      }
+
+      const grid = document.getElementById('projectLadderGrid');
+      if (!grid) return;
+      grid.innerHTML = dom.steps.map((p) => {
+        const isDone = Boolean(doneMap[p.id]);
+        return `
+          <div class="surface-soft rounded-xl p-4 flex flex-col justify-between space-y-2.5 ${isDone ? 'border-emerald-700/50 dark:border-teal-400/50' : ''}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-[#0D131D] text-amber-300 text-xs font-bold">${p.level}</span>
+                  <span class="text-[11px] text-muted-custom">${p.stage}</span>
+                </div>
+                <button type="button" data-ladder-pid="${p.id}" class="ladder-done-btn px-2 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer ${
+                  isDone ? 'bg-[#164E4A] text-white' : 'surface-card text-muted-custom hover:text-emerald-700'
+                }">${isDone ? '已通关 ✓' : '标记完成'}</button>
+              </div>
+              <h4 class="font-bold text-sm sm:text-[15px] leading-snug">${p.title}</h4>
+              <div class="text-[11px] font-mono px-2 py-1 rounded-lg surface-card accent-jade">${p.stack}</div>
+              <div class="space-y-1.5 text-xs leading-relaxed">
+                <p><strong class="text-[var(--text-main)]">复现基线：</strong><span class="text-muted-custom">${p.baseline}</span></p>
+                <p><strong class="accent-bronze">科学突破：</strong><span class="text-muted-custom">${p.breakthrough}</span></p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.ladder-done-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-ladder-pid');
+          if (!state.completedLadderProjects) state.completedLadderProjects = {};
+          state.completedLadderProjects[pid] = !state.completedLadderProjects[pid];
+          saveState();
+          renderIndustryLadder();
+          if (state.completedLadderProjects[pid]) {
+            showToast('硬核实战阶梯 +1！可复现的证据就是最强竞争力。');
+          }
+        });
+      });
+    }
+
+    const DAILY_SPARK_POOL = [
+  {
+    "triviaTitle": "为什么阿波罗登月计算机只有 72KB 内存却能精准登月？",
+    "triviaBody": "1969 年阿波罗 11 号降落前夕雷达数据突然淹没了主机，触发著名的 1202 报警。但软件主管玛格丽特·汉密尔顿提前设计了“优先级抢占调度（Priority Scheduling）”——系统果断丢弃低优先级显示任务，死保姿态控制与点火计算，化险为夷。这正是现代实时操作系统（RTOS）和 1kHz 机器人控制的祖师爷！",
+    "skillTag": "科研习惯",
+    "skillTitle": "三遍读论文法 (Three-Pass Paper Reading)",
+    "skillBody": "小白读英文顶会论文切忌从头逐词翻译。第一遍 5 分钟只看标题、摘要、插图与结论，判断值不值得读；第二遍 15 分钟跳过复杂证明看方法框架与实验对比表；只有确定要复现或引用时才花时间做第三遍细节精读。",
+    "quizQ": "第一遍读论文时，最应该先看哪三个部分？",
+    "quizA": "标题与摘要（定方向）、核心架构图与实验主表（看干货）、结论（看边界）——5 分钟就能筛掉 80% 不相关论文。"
+  },
+  {
+    "triviaTitle": "为什么芯片 PCB 里的铜导线很少拐 90° 直角，总爱走 45° 斜角？",
+    "triviaBody": "在高速高频信号（比如 HBM4 或 CXL 互联）的世界里，导线不再是普通电线，而是电磁波通道。90° 尖角会导致局部线宽突变、特征阻抗骤降，引发信号反射和电磁辐射干扰。改成 45° 折角或圆弧走线，就能让数十 Gbps 的数据流像高铁过缓和曲线一样丝滑通过。",
+    "skillTag": "排错神技",
+    "skillTitle": "用最小复现示例 (MRE) 提速 10 倍 Debug",
+    "skillBody": "代码或仿真报错时，别对着 800 行工程文件干瞪眼。花 5 分钟把报错的那段逻辑抽出来写进一个 15 行的独立小脚本（Minimal Reproducible Example），90% 的 Bug 会在你剥离无关代码的过程中自己浮出水面。",
+    "quizQ": "向导师、学长或 GitHub Issue 求助时，附上什么最容易秒获回复？",
+    "quizA": "附上能稳定复现报错的 10–20 行最小复现代码（MRE）+ 完整报错截图 + 你已经试过的排查步骤。"
+  },
+  {
+    "triviaTitle": "为什么波士顿动力和宇树四足机器人被猛踹一脚却不会摔倒？",
+    "triviaBody": "秘诀在于把机器人抽象成一根“倒立摆（Inverted Pendulum）”：当你向右踹它时，IMU 惯性传感器在 1 毫秒内测出质心速度突变，底层控制器立刻算出下一脚必须往右前方多跨几厘米，让支撑点重新追上倾倒的质心——本质上和人类快摔倒时下意识向前迈一大步完全一样。",
+    "skillTag": "实验思维",
+    "skillTitle": "为什么顶级论文和简历都离不开「消融实验 (Ablation Study)」？",
+    "skillBody": "只说“我的系统准确率达到 90%”没有说服力。消融实验就是像做控制变量法一样，依次拿掉你加的模块 A、模块 B，证明每多加一个设计指标就实打实涨了几个点——这是本科生把课程大作业升级成科研作品的分水岭。",
+    "quizQ": "如果你做了“视觉+触觉”抓取机器人，最核心的一组消融对照应该是什么？",
+    "quizA": "在完全相同的测试物体和扰动下，对比「纯视觉基线」与「视觉+触觉融合」的抓取成功率与接触力峰值。"
+  },
+  {
+    "triviaTitle": "为什么 GPU 原本是用来打游戏画图，却阴差阳错成了 AI 算力霸主？",
+    "triviaBody": "3D 游戏渲染需要同时计算屏幕上几百万个像素的光影变换，本质上是海量简单、互不干扰的矩阵乘法。而神经网络的前向与反向传播恰好也是密集矩阵乘法！CPU 像 8 位全能博士擅长复杂串行逻辑，GPU 则像 10,000 名熟练小学生同时算加减乘除，天然契合 AI 计算范式。",
+    "skillTag": "工程效率",
+    "skillTitle": "用 `git bisect` 二分法 10 秒抓出“罪魁祸首”提交",
+    "skillBody": "一周前代码还能正常跑，今天突然崩了，中间隔了 30 次提交怎么办？不用逐个翻，运行 `git bisect start`，标出坏版本和好版本，Git 会自动帮你做二分查找，最多 5 步（log₂30）精准锁定引入 Bug 的那一行代码。",
+    "quizQ": "如果有 64 次历史提交，用二分法 `git bisect` 最多需要测试几次就能定位问题？",
+    "quizA": "最多只需 6 次（2⁶ = 64），这就是算法思维在日常工程排错里的降维打击。"
+  },
+  {
+    "triviaTitle": "为什么工业机械臂关节偏爱「谐波减速器」而不是普通齿轮箱？",
+    "triviaBody": "普通齿轮想做到 100:1 的大减速比需要好几级庞大齿轮，体积重且有齿隙（Backlash）导致定位发飘。谐波减速器巧妙利用一个可弹性变形的柔轮，通过“内外齿圈只差 2 个齿”的几何魔术，单级就能实现 100:1 超高减速比与近乎零背隙，成为人形与工业臂关节的核心高毛利部件。",
+    "skillTag": "套磁/沟通",
+    "skillTitle": "发给名校教授的「3 秒 Hook」英文套磁信法则",
+    "skillBody": "教授每天收几十封套磁信，只会花 3 秒扫一眼。开头别写“我热爱科学”，直接用 2 句话切入：① 我精读了您去年在 ICRA/OSDI 的某篇论文并复现了其中某模块；② 我附上 GitHub 实测曲线，发现某现象想请教——回复率立刻翻倍。",
+    "quizQ": "套磁邮件正文中，最能替代空洞自我夸奖的硬通货是什么？",
+    "quizA": "1 个可直接点开的 GitHub 可复现项目链接 + 1 张清晰展示基线对比的实验结果图。"
+  },
+  {
+    "triviaTitle": "为什么飞机飞控和自动驾驶芯片往往要放 3 块一模一样的处理器？",
+    "triviaBody": "这叫「三模冗余（Triple Modular Redundancy, TMR）」：高空宇宙射线偶尔会随机翻转芯片里的某个比特（单粒子翻转）。3 块芯片同时算同一套控制律，再用硬件表决器“少数服从多数”，哪怕 1 块芯片瞬间算错，飞机依然稳如泰山——这就是特种物理 AI 的安全哲学。",
+    "skillTag": "数据直觉",
+    "skillTitle": "看懂 P50 vs P99 尾延迟 (Tail Latency)",
+    "skillBody": "做 AI 推理或机器人系统，平均值（Mean）常常骗人：99 次响应 10ms、1 次卡顿 2000ms，平均值看似才 30ms，但机械臂早已撞坏工件！工程师永远重点盯住 **P99（第 99 百分位尾延迟）**，确保最差情况也在安全红线内。",
+    "quizQ": "如果一个 100Hz 控制环周期是 10ms，平均耗时 4ms 但 P99 耗时 45ms，系统安全吗？",
+    "quizA": "不安全！每隔不到 1 秒就会丢帧超时 4 倍以上，必须排查 GC 卡顿、锁竞争或 I/O 阻塞来压低 P99。"
+  },
+  {
+    "triviaTitle": "为什么大模型的上下文窗口拉长到 100K，显存开销却不止翻倍？",
+    "triviaBody": "一方面标准 Self-Attention 计算量随长度平方增长，另一方面每个新 Token 都要把前面所有 Token 的 Key 和 Value 向量存进 HBM 显存（KV Cache）。为了破解这道墙，DeepSeek 提出了 MLA 低秩压缩，清华提出了 Mooncake 分布式池化，硬是用数学与系统工程把成本打了下来。",
+    "skillTag": "写作复利",
+    "skillTitle": "把「学习笔记」变成「可公开技术博客」的最小改动",
+    "skillBody": "私人笔记写完往往吃灰；只要在末尾多花 3 分钟补上「遇到什么坑 → 怎么验证解决 → 1 张对比图」，发到 GitHub / 个人博客，它就会变成 24 小时替你工作的个人名片，秋招与申博时自带信任背书。",
+    "quizQ": "一篇让人愿意收藏转发的短技术笔记，最不可缺少的三个元素是什么？",
+    "quizA": "明确的问题场景、可直接跑通的最小代码/配置、以及前后对比的实测结果。"
+  },
+  {
+    "triviaTitle": "为什么火星车和深海 ROV 不能靠遥控器“实时手操”？",
+    "triviaBody": "地球到火星单程光速通信延迟长达 4–24 分钟，深海海水则几乎完全屏蔽无线电与 GPS 信号。因此特种机器人必须在“通信拒止”下依靠机载端侧算力、惯导/声呐融合与自主状态机独立避障和决策——这也是特种物理 AI 护城河高达 94+ 的根本原因。",
+    "skillTag": "职业规划",
+    "skillTitle": "用「护城河 × 启动门槛」挑选你的细分主攻方向",
+    "skillBody": "不要盲目追当下最吵的热点。聪明的策略是找「启动门槛低（¥0 仿真或开源本体就能入场）、但深水区护城河高（跨控制/硬件/系统，别人懒得啃）」的赛道，用 2 年复利甩开同龄人。",
+    "quizQ": "大二没有 8 卡 H100 时，哪两类切入路径最能避开算力内卷？",
+    "quizA": "① 系统/硬件底层（KV 缓存仿真、Triton/SystemVerilog）；② 零显卡焦虑的 AI4MBSE 本体图谱或 ¥1,500 开源真机闭环。"
+  }
+];
 
     const LEVEL_THRESHOLDS = [
       { code: 'Lv1', badge: '🌱 Lv.1 零基础破冰', minDays: 0,  nextDays: 15, nextCode: 'Lv.2 基础实战' },
@@ -2498,6 +2920,33 @@ print("最终闭环状态:", state["summary"])`,
 
       document.getElementById('antiAnxietyQuote').textContent = ed.quote;
       document.getElementById('antiAnxietyTip').textContent = ed.tip;
+
+      // Render Daily Non-Repeating Fun Science Trivia + Core Skill Pocket Card
+      const dateSeed = String(ed.date || getBeijingTodayDate()).split('-').reduce((a, b) => a * 31 + Number(b || 0), 0);
+      const fallbackSpark = DAILY_SPARK_POOL[Math.abs(dateSeed) % DAILY_SPARK_POOL.length];
+      const sp = (ed.dailySpark && ed.dailySpark.triviaTitle && ed.dailySpark.skillTitle) ? ed.dailySpark : fallbackSpark;
+      const trTitleEl = document.getElementById('dailyTriviaTitle');
+      const trBodyEl = document.getElementById('dailyTriviaBody');
+      const skTagEl = document.getElementById('dailySkillTag');
+      const skTitleEl = document.getElementById('dailySkillTitle');
+      const skBodyEl = document.getElementById('dailySkillBody');
+      const qQEl = document.getElementById('dailyQuizQ');
+      const qAEl = document.getElementById('dailyQuizA');
+      if (trTitleEl) trTitleEl.textContent = sp.triviaTitle;
+      if (trBodyEl) trBodyEl.textContent = sp.triviaBody;
+      if (skTagEl) skTagEl.textContent = sp.skillTag || '核心技能';
+      if (skTitleEl) skTitleEl.textContent = sp.skillTitle;
+      if (skBodyEl) skBodyEl.textContent = sp.skillBody;
+      if (qQEl) qQEl.textContent = sp.quizQ || '';
+      if (qAEl) {
+        qAEl.textContent = sp.quizA || '';
+        qAEl.classList.add('hidden');
+      }
+      const qBtn = document.getElementById('toggleQuizAnsBtn');
+      if (qBtn) qBtn.textContent = '看解析';
+      const trId = makeSnippetId(ed.date, 'trivia', sp.triviaTitle);
+      const trLbl = document.getElementById('favTriviaLabel');
+      if (trLbl) trLbl.textContent = permanentSnippets[trId] ? '★ 已收藏' : '☆ 收藏';
 
       const isDone = Boolean(state.completedSprintDays?.[sv.key]) || (sv.viewDay === sv.activeDayNum && Boolean(state.completedMicroWins[ed.date]));
       const btn = document.getElementById('completeMicroWinBtn');
@@ -3564,6 +4013,14 @@ print("最终闭环状态:", state["summary"])`,
         });
       });
 
+      document.querySelectorAll('.ladder-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedLadderDomain = btn.getAttribute('data-ladder-dom');
+          saveState();
+          renderIndustryLadder();
+        });
+      });
+
       document.querySelectorAll('.stage-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.selectedStage = Number(btn.getAttribute('data-stage'));
@@ -3802,6 +4259,29 @@ print("最终闭环状态:", state["summary"])`,
           title: ed.quote,
           body: ed.tip || ''
         });
+      });
+
+      document.getElementById('favTriviaBtn').addEventListener('click', () => {
+        const ed = getCurrentEdition();
+        const title = document.getElementById('dailyTriviaTitle')?.textContent || '';
+        const body = document.getElementById('dailyTriviaBody')?.textContent || '';
+        if (!title) return;
+        togglePermanentSnippet({
+          id: makeSnippetId(ed.date, 'trivia', title),
+          date: ed.date,
+          category: '深度导读',
+          title: `[趣味科普] ${title}`,
+          body
+        });
+        renderFeedbackWorkshop();
+      });
+
+      document.getElementById('toggleQuizAnsBtn').addEventListener('click', () => {
+        const ans = document.getElementById('dailyQuizA');
+        const btn = document.getElementById('toggleQuizAnsBtn');
+        if (!ans || !btn) return;
+        const hidden = ans.classList.toggle('hidden');
+        btn.textContent = hidden ? '看解析' : '收起';
       });
 
       // Dedicated Reflections Journal Space Modal bindings
