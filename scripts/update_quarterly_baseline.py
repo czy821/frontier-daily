@@ -10,6 +10,7 @@
 """
 
 import json
+import time
 import os
 import urllib.parse
 import urllib.request
@@ -75,18 +76,28 @@ def call_llm(prompt: str) -> tuple[dict, str]:
                 {"role": "user", "content": prompt},
             ],
         }
-        if "qwen" in model.lower():
+        if dashscope_key or ("aliyuncs.com" in base_url.lower()) or ("qwen" in model.lower()):
             body["enable_thinking"] = False
-        req = urllib.request.Request(
-            base_url.rstrip("/") + "/chat/completions",
-            data=json.dumps(body).encode("utf-8"),
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        engine = f"Quarterly Actions · {'通义千问' if dashscope_key else 'OpenAI-API'} ({model})"
-        return extract_json(data["choices"][0]["message"]["content"]), engine
+        payload_bytes = json.dumps(body).encode("utf-8")
+        last_err = None
+        for attempt in range(1, 4):
+            try:
+                req = urllib.request.Request(
+                    base_url.rstrip("/") + "/chat/completions",
+                    data=payload_bytes,
+                    headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                engine = f"Quarterly Actions · {'通义千问' if dashscope_key else 'OpenAI-API'} ({model})"
+                return extract_json(data["choices"][0]["message"]["content"]), engine
+            except Exception as e:
+                last_err = e
+                print(f"[warn] Quarterly API attempt {attempt}/3 failed: {e}")
+                if attempt < 3:
+                    time.sleep(5 * attempt)
+        raise last_err
 
     if gemini_key:
         model = llm_model or "gemini-2.5-flash"

@@ -12,6 +12,7 @@
 """
 
 import json
+import time
 import os
 import urllib.parse
 import urllib.request
@@ -214,7 +215,7 @@ def call_gemini(api_key: str, model: str, prompt: str) -> dict:
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}
     }).encode("utf-8")
     req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=180) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     result = extract_json(data["candidates"][0]["content"]["parts"][0]["text"])
     result["generatedBy"] = f"GitHub Actions · Gemini ({model})"
@@ -231,20 +232,31 @@ def call_openai_compatible(api_key: str, base_url: str, model: str, prompt: str)
             {"role": "user", "content": prompt}
         ]
     }
-    if "qwen" in model.lower():
+    # 阿里云百炼上的 qwen / deepseek 混合思考模型关闭思考模式，避免耗时过长触发超时
+    is_dashscope = ("aliyuncs.com" in base_url.lower()) or ("qwen" in model.lower())
+    if is_dashscope:
         body_obj["enable_thinking"] = False
     payload = json.dumps(body_obj).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    result = extract_json(data["choices"][0]["message"]["content"])
-    result["generatedBy"] = f"GitHub Actions · OpenAI-API ({model})"
-    return result
+    last_err = None
+    for attempt in range(1, 4):
+        try:
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            result = extract_json(data["choices"][0]["message"]["content"])
+            result["generatedBy"] = f"GitHub Actions · OpenAI-API ({model})"
+            return result
+        except Exception as e:
+            last_err = e
+            print(f"[warn] API attempt {attempt}/3 failed: {e}")
+            if attempt < 3:
+                time.sleep(5 * attempt)
+    raise last_err
 
 
 def main():
