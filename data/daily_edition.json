@@ -1,83 +1,104 @@
 {
-  "date": "2026-12-06",
-  "issue": "第 340 期",
-  "focus": "AI内存系统与存算一体 · 36 分钟预算",
-  "headline": "HBM4 与存算一体：内存墙下的新饭碗",
-  "subtitle": "AWS 联手三星 SK 海力士锁定 HBM4，存算一体估值破 20 亿美元；内存栈岗位溢价明显，但零基础也能从 Python 内存模型起步，不焦虑地积累系统直觉。",
-  "defaultTrack": "1A",
-  "defaultSalary": "memory",
+  "date": "2026-12-07",
+  "issue": "第 341 期",
+  "focus": "物理AI与世界模型 · 36 分钟预算",
+  "headline": "物理AI落地加速，世界模型成高薪新入口",
+  "subtitle": "Figure估值390亿美元、深圳机器人产值2400亿，物理AI商业闭环正在形成；高薪算法岗要求从调参转向仿真与部署全栈。今晚用MuJoCo看懂机器人建模，零算力也能上手。",
+  "defaultTrack": "2A",
+  "defaultSalary": "world_model",
   "signals": [
     {
-      "label": "HBM4 单价",
-      "value": "$31.5/GB",
-      "sub": "SK 海力士与三星占 83% 营收，AWS 新合作锁定产能"
+      "label": "物理AI市场",
+      "value": "476亿美元",
+      "sub": "2026年TAM，2035年预计5220亿，CAGR 21-40%"
     },
     {
-      "label": "存算一体估值",
-      "value": "$2B",
-      "sub": "d-Matrix 领跑，PIM 降耗 70-80%、吞吐 2-16 倍"
+      "label": "人形机器人出货",
+      "value": "1.6万台",
+      "sub": "2026 H1全球，智元/宇树/优必选占73%，均价降至2.96万美元"
     },
     {
-      "label": "LLM 解码瓶颈",
-      "value": "70%",
-      "sub": "受限于内存带宽，CXL 池化延迟 170-300ns"
+      "label": "头部估值",
+      "value": "390亿美元",
+      "sub": "Figure AI，Physical Intelligence 200亿美元，NVIDIA物理AI年化250亿"
     },
     {
-      "label": "内存栈岗位溢价",
-      "value": "1.4-1.8x",
-      "sub": "资深系统工程师年薪中位数高于通用后端"
+      "label": "应届算法岗",
+      "value": "18-35万人民币",
+      "sub": "中国物理AI方向，美国8-15万美元，韩国4500-7000万韩元"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "本周 AWS 与三星、SK 海力士达成 HBM4 供应合作，直接为 Trainium 与 Inferentia 推理集群锁定高带宽内存产能；SK 集团与 NVIDIA 扩大合作，覆盖 AI 工厂与下一代 HBM。商业化上，HBM4 以 $31.5/GB 计价，单台 8 卡推理服务器内存成本已占 BOM 的 40% 以上。存算一体侧，d-Matrix 估值达 $2B，其数字存内计算芯片在推荐与 LLM 解码场景实现 5-8 倍能效提升，已有云厂商小规模部署。CXL 内存池化方案在超大规模数据中心进入量产验证，延迟压到 170-300ns，ROI 主要体现在内存利用率从 40% 提升到 75%。",
-    "techSummary": "冯·诺依曼架构下数据搬运占系统能耗 90%，HBM 堆叠与 PIM 是两条并行解。HBM4 将接口位宽翻倍至 2048-bit，单堆栈带宽超 2TB/s；PIM 在 DRAM  bank 内嵌入乘加单元，减少 70-80% 数据搬运能耗。CXL 3.0 池化让内存成为可组合资源，Mooncake 与 3FS 等推理存储栈开始原生支持分层内存。产业链上，韩国主导 HBM 制造，美国主导 CXL 与 PIM 设计，中国在存算一体初创与系统集成上加速。",
-    "roleInsight": "高附加值岗位集中在内存系统工程师、推理性能优化、CXL 固件与 PIM 编译器。美国应届 12-15 万美元、资深 20-28 万、Lead 35 万+；韩国 KAIST 系应届 6-8 万美元（PPP 约 9-11 万）、资深 12-18 万；中国大厂应届 30-50 万人民币、资深 80-120 万。核心壁垒是理解内存层级与带宽瓶颈，能用 vLLM 等工具做端到端调优，而非只会写 CUDA kernel。",
-    "labSpotlight": "美国 UIUC 的 DRAM/CXL 内存组、斯坦福 Horowitz/Kozyrakis 的能效计算组；韩国 KAIST CAMELab 的 HBM-PIM 项目全奖免学费，SNU 的 HBM/CXL 方向；欧洲 ETH SAFARI 组（Onur Mutlu）内存系统全球顶尖；新加坡 NUS HELIX 端侧存算企业实验室提供产业联合培养。套磁切入点：先复现其一篇论文的内存模拟实验，再附上 Python 性能分析报告。",
-    "beginnerPath": "今晚可装 vLLM 并跑一个小模型，用 nvidia-smi 观察显存带宽利用率；然后读 vLLM 的 PagedAttention 论文，用 Python 模拟分页内存分配。免费资源：ETH Onur Mutlu 的 Computer Architecture 公开课、MIT Missing Semester 的 profiling 章节、vLLM 官方文档的 performance tuning 指南。零算力焦虑，本地 CPU 也能跑通内存模拟。",
-    "studentStrategy": "避开只调参的内卷，用最小成本建立系统直觉：每周精读一篇内存系统论文并复现关键图表，用 Python 写内存分配模拟器，把 vLLM 的调度器源码当教材。长期复利在于能说清“为什么慢”和“怎么量化”，这比堆 GPU 更稀缺。"
+    "productAndCommercial": "物理AI正从实验室走向产线：Figure AI以390亿美元估值推进人形机器人量产，Physical Intelligence聚焦通用机器人基础模型；国内智元、宇树、优必选2026上半年合计出货约1.6万台，全球均价降至2.96万美元。商业落地集中在汽车总装、3C装配与仓储物流，矿山防爆巡检ROI已压缩至10-18个月。深圳机器人产值达2400亿元，多指触觉灵巧手占BOM 20-30%，成为成本攻坚核心。",
+    "techSummary": "世界模型与VLA（视觉-语言-动作）模型成为技术拐点：NVIDIA Isaac Lab、Genesis、MuJoCo MJX三大仿真平台降低数据采集成本，合成数据训练占比提升至60%以上。底层算力从云端推理向端侧存算一体迁移，PIM技术降耗70-80%。产业链上游HBM4价格31.5美元/GB，下游灵巧手与触觉传感器国产化率快速提升，形成“仿真训练-合成数据-端侧部署”闭环。",
+    "roleInsight": "高附加值岗位集中在世界模型算法工程师、仿真环境开发、VLA模型部署与灵巧手控制。中国应届算法岗年薪18-35万人民币，资深60-100万，Lead 120-200万；美国应届8-15万美元，资深20-35万，Lead 40-60万；韩国应届4500-7000万韩元（约24-38万人民币），资深1.2-2亿韩元。核心壁垒从调参转向“仿真建模+数据闭环+嵌入式部署”全栈能力，PPP调整后中国岗位实际购买力接近美国中级水平。",
+    "labSpotlight": "美国CMU RI机器人研究所、MIT CSAIL（Tedrake组）聚焦腿足与操控；韩国KAIST CAMELab（HBM-PIM）与HUBO人形机器人全奖免学费；欧洲ETH RSL（ANYmal）与EPFL LASA（郑晓晨母港）提供直系推荐；新加坡NUS ARC认知机器人与NTU MARS Lab（NVIDIA Grant）对国际生友好。国内南方科技大学AIM郑晓晨课题组（AI4DESE）低显卡焦虑，产出JCR Q1顶刊，适合本科生早期套磁。",
+    "beginnerPath": "今晚即可上手：1）安装MuJoCo（pip install mujoco），打开官方XML示例理解机器人建模；2）用Genesis或Isaac Lab免费仿真环境跑通一个机械臂抓取demo；3）跟学Harvard CS249r《机器学习系统》第四卷Physical AI章节。推荐资源：Hugging Face LeRobot教程、鱼香ROS 2入门、MIT Missing Semester补齐工具链。零算力可用Colab免费GPU跑MuJoCo MJX。",
+    "studentStrategy": "避开纯调参内卷，用最小算力建立“仿真-数据-部署”闭环认知：先在MuJoCo中复现一个简单抓取任务，再迁移到LeRobot真实机械臂。优先掌握XML建模与MJX并行仿真，这类技能在面试中差异化明显。每周投入6-8小时，半年可产出可展示的架构拆解笔记，形成长期复利。"
+  },
+  "sprint": {
+    "typeLabel": "顶流开源多语言解剖 · 5 天连载",
+    "lang": "MJCF XML · MuJoCo",
+    "seriesTitle": "源码拆解：Triton GPU 算子 × vLLM 分页内存 × LeRobot × Rust Firecracker 沙箱",
+    "day": 2,
+    "totalDays": 5,
+    "finalGoal": "跨越 4 个不同技术栈看懂顶流开源项目的底层护城河，产出架构拆解笔记",
+    "connectionHint": "Day 1 理解了Triton算子与GPU并行，今天转向物理仿真：用MJCF XML描述机器人身体，为Day 3的LeRobot控制铺垫。",
+    "title": "Day 2：用MJCF XML给机器人搭骨架，MuJoCo里跑起来",
+    "duration": "约 15 分钟 · 体系化连载",
+    "desc": "零基础看懂MJCF建模语言，用MuJoCo免费仿真器加载一个两连杆机械臂，观察它受重力自然摆动。",
+    "theory": "MJCF是MuJoCo的“乐高说明书”：用XML标签定义机器人的身体（body）、关节（joint）、几何形状（geom）和质量。就像搭积木，先有底座，再装手臂，最后设定关节怎么转。MuJoCo负责物理计算——重力、碰撞、摩擦，让模型动起来。产业里，世界模型训练需要海量仿真数据，MJCF就是生成这些数据的起点。",
+    "usageGuide": "打开浏览器访问 mujoco.readthedocs.io 的“Modeling”章节，复制官方两连杆示例XML。本地安装：pip install mujoco，保存为arm.xml，运行python -m mujoco.viewer --mjcf=arm.xml。成功标志：弹出3D窗口，机械臂在重力下自然下垂摆动。",
+    "steps": [
+      "新建arm.xml，粘贴官方两连杆示例，确保<worldbody>内有一个<body>包含两个<joint>和两个<geom>",
+      "终端运行python -m mujoco.viewer --mjcf=arm.xml，观察机械臂受重力摆动",
+      "修改第一个<joint>的axis属性为“0 0 1”，保存重跑，观察摆动平面变化"
+    ],
+    "code": "<mujoco>\n  <worldbody>\n    <body name=\"arm\" pos=\"0 0 1\">\n      <joint name=\"shoulder\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      <body name=\"forearm\" pos=\"0 0 -0.5\">\n        <joint name=\"elbow\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.4\" size=\"0.04\"/>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
+    "verify": "MuJoCo窗口成功加载两连杆机械臂，并因重力产生自然摆动。"
   },
   "microWin": {
-    "title": "用 Python 模拟 PagedAttention 的块分配",
-    "duration": "约 12 分钟 · ¥0 预算",
-    "desc": "通过 30 行代码实现固定大小内存块的分配与回收，直观理解 vLLM 如何用分页减少显存碎片，立刻获得系统级正向反馈。",
-    "code": "class BlockAllocator:\n    def __init__(self, total_blocks):\n        self.free = list(range(total_blocks))\n        self.used = {}\n    def allocate(self, seq_id, num_blocks):\n        if len(self.free) < num_blocks:\n            raise MemoryError('OOM')\n        blocks = [self.free.pop() for _ in range(num_blocks)]\n        self.used[seq_id] = blocks\n        return blocks\n    def free_seq(self, seq_id):\n        self.free.extend(self.used.pop(seq_id))\n\nalloc = BlockAllocator(10)\nprint(alloc.allocate('A', 4))  # [0,1,2,3]\nprint(alloc.allocate('B', 3))  # [4,5,6]\nalloc.free_seq('A')\nprint(alloc.allocate('C', 5))  # 复用 A 的块\nprint('free blocks:', len(alloc.free))",
-    "verify": "运行后输出 free blocks 为 8，且 C 的块列表包含 A 释放的块编号。"
+    "title": "Day 2：用MJCF XML给机器人搭骨架，MuJoCo里跑起来",
+    "duration": "约 15 分钟",
+    "desc": "零基础看懂MJCF建模语言，用MuJoCo免费仿真器加载一个两连杆机械臂，观察它受重力自然摆动。",
+    "code": "<mujoco>\n  <worldbody>\n    <body name=\"arm\" pos=\"0 0 1\">\n      <joint name=\"shoulder\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      <body name=\"forearm\" pos=\"0 0 -0.5\">\n        <joint name=\"elbow\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.4\" size=\"0.04\"/>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
+    "verify": "MuJoCo窗口成功加载两连杆机械臂，并因重力产生自然摆动。"
   },
-  "quote": "内存墙不是你的天花板，而是你理解系统的第一块垫脚石。",
-  "tip": "每读 25 分钟闭眼休息 5 分钟，今天只需弄懂一个内存指标。若感到信息过载，关掉推送，用纸笔画出内存层级图，比刷十条新闻更有用。",
+  "quote": "世界模型再大，也是从一个关节的摆动开始理解的。",
+  "tip": "如果今天只跑通了一个XML文件，已经足够。关掉教程，让机械臂在屏幕里自己晃一会儿，休息眼睛。明天再拆下一个模块。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-06 23:11:10 +08:00",
+  "updated_at_bjt": "2026-12-07 01:02:10 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "Comfy-Org/ComfyUI (★150206): The most powerful and modular diffusion model GUI, api and backend with a graph/nodes inte",
-      "url": "https://github.com/Comfy-Org/ComfyUI"
+      "title": "harvard-edge/cs249r_book (★30400): Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • ",
+      "url": "https://github.com/harvard-edge/cs249r_book"
     },
     {
       "type": "前沿产品",
-      "title": "vllm-project/vllm (★98319): A high-throughput and memory-efficient inference and serving engine for LLMs",
-      "url": "https://github.com/vllm-project/vllm"
+      "title": "Genesis-Embodied-AI/genesis-world (★30366): Simulation platform for general-purpose robotics & embodied AI learning.",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
     },
     {
       "type": "商业落地",
-      "title": "AWS partners with Samsung, SK Hynix for AI chip memory tech - Crypto Briefing",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaktmZDhOcEpLM2RfLXFXTkI0ajZ2WG4tM0RfYmJPejh3ckwyc1QtbmpJRFN2OTF2aUg5TTFZdTA5dkRab0NWSHpNX0dHQ0syNm5YWVhuTkttSnhleVE3UnA5NGUxOXk2RHFfcldMQ3hmbVd3THJ4cnh6ZVNzd1hMZ3cyX0xWZEo4VUpiTlBrQQ?oc=5"
+      "title": "The jagged frontier gets a body - Fortune",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
     },
     {
       "type": "商业落地",
-      "title": "SK Group and NVIDIA Expand Strategic Partnership Across AI Factories and Next-Generation Memory - SK hynix",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
+      "title": "Which Industries Are Adopting Humanoid Robots and Where Are the Biggest Sales Opportunities? - MarketsandMarkets",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSkpzTmV3YW9JY2dBN0lLdEtFR3dmVldGeUFPWlhjSGN0TzdCaFAtRmZTQ3diNkhpb2ZVREx2Z0FfS01TNzhpM3FrdjBsU2VTbkZGcEg4MjFLRGV4dWhDRUdkOFA5RThOQWhFd000NWU4bXplN2k4eWltakFoTFBWRGQ1b19TLTlpbXN6OG9ZOA?oc=5"
     },
     {
       "type": "学术论文",
-      "title": "Celeritas: Architecture-Aware FHE Kernel Generation Across Diverse GPUs",
-      "url": "http://arxiv.org/abs/2612.06132v1"
+      "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+      "url": "http://arxiv.org/abs/2612.06316v1"
     },
     {
       "type": "学术论文",
-      "title": "Arrayset Revisited",
-      "url": "http://arxiv.org/abs/2612.05746v1"
+      "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+      "url": "http://arxiv.org/abs/2612.06308v1"
     }
   ]
 }

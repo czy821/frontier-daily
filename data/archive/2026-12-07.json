@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-07",
+  "issue": "第 341 期",
+  "focus": "物理AI与世界模型 · 36 分钟预算",
+  "headline": "物理AI落地加速，世界模型成高薪新入口",
+  "subtitle": "Figure估值390亿美元、深圳机器人产值2400亿，物理AI商业闭环正在形成；高薪算法岗要求从调参转向仿真与部署全栈。今晚用MuJoCo看懂机器人建模，零算力也能上手。",
+  "defaultTrack": "2A",
+  "defaultSalary": "world_model",
+  "signals": [
+    {
+      "label": "物理AI市场",
+      "value": "476亿美元",
+      "sub": "2026年TAM，2035年预计5220亿，CAGR 21-40%"
+    },
+    {
+      "label": "人形机器人出货",
+      "value": "1.6万台",
+      "sub": "2026 H1全球，智元/宇树/优必选占73%，均价降至2.96万美元"
+    },
+    {
+      "label": "头部估值",
+      "value": "390亿美元",
+      "sub": "Figure AI，Physical Intelligence 200亿美元，NVIDIA物理AI年化250亿"
+    },
+    {
+      "label": "应届算法岗",
+      "value": "18-35万人民币",
+      "sub": "中国物理AI方向，美国8-15万美元，韩国4500-7000万韩元"
+    }
+  ],
+  "aiDeepDive": {
+    "productAndCommercial": "物理AI正从实验室走向产线：Figure AI以390亿美元估值推进人形机器人量产，Physical Intelligence聚焦通用机器人基础模型；国内智元、宇树、优必选2026上半年合计出货约1.6万台，全球均价降至2.96万美元。商业落地集中在汽车总装、3C装配与仓储物流，矿山防爆巡检ROI已压缩至10-18个月。深圳机器人产值达2400亿元，多指触觉灵巧手占BOM 20-30%，成为成本攻坚核心。",
+    "techSummary": "世界模型与VLA（视觉-语言-动作）模型成为技术拐点：NVIDIA Isaac Lab、Genesis、MuJoCo MJX三大仿真平台降低数据采集成本，合成数据训练占比提升至60%以上。底层算力从云端推理向端侧存算一体迁移，PIM技术降耗70-80%。产业链上游HBM4价格31.5美元/GB，下游灵巧手与触觉传感器国产化率快速提升，形成“仿真训练-合成数据-端侧部署”闭环。",
+    "roleInsight": "高附加值岗位集中在世界模型算法工程师、仿真环境开发、VLA模型部署与灵巧手控制。中国应届算法岗年薪18-35万人民币，资深60-100万，Lead 120-200万；美国应届8-15万美元，资深20-35万，Lead 40-60万；韩国应届4500-7000万韩元（约24-38万人民币），资深1.2-2亿韩元。核心壁垒从调参转向“仿真建模+数据闭环+嵌入式部署”全栈能力，PPP调整后中国岗位实际购买力接近美国中级水平。",
+    "labSpotlight": "美国CMU RI机器人研究所、MIT CSAIL（Tedrake组）聚焦腿足与操控；韩国KAIST CAMELab（HBM-PIM）与HUBO人形机器人全奖免学费；欧洲ETH RSL（ANYmal）与EPFL LASA（郑晓晨母港）提供直系推荐；新加坡NUS ARC认知机器人与NTU MARS Lab（NVIDIA Grant）对国际生友好。国内南方科技大学AIM郑晓晨课题组（AI4DESE）低显卡焦虑，产出JCR Q1顶刊，适合本科生早期套磁。",
+    "beginnerPath": "今晚即可上手：1）安装MuJoCo（pip install mujoco），打开官方XML示例理解机器人建模；2）用Genesis或Isaac Lab免费仿真环境跑通一个机械臂抓取demo；3）跟学Harvard CS249r《机器学习系统》第四卷Physical AI章节。推荐资源：Hugging Face LeRobot教程、鱼香ROS 2入门、MIT Missing Semester补齐工具链。零算力可用Colab免费GPU跑MuJoCo MJX。",
+    "studentStrategy": "避开纯调参内卷，用最小算力建立“仿真-数据-部署”闭环认知：先在MuJoCo中复现一个简单抓取任务，再迁移到LeRobot真实机械臂。优先掌握XML建模与MJX并行仿真，这类技能在面试中差异化明显。每周投入6-8小时，半年可产出可展示的架构拆解笔记，形成长期复利。"
+  },
+  "sprint": {
+    "typeLabel": "顶流开源多语言解剖 · 5 天连载",
+    "lang": "MJCF XML · MuJoCo",
+    "seriesTitle": "源码拆解：Triton GPU 算子 × vLLM 分页内存 × LeRobot × Rust Firecracker 沙箱",
+    "day": 2,
+    "totalDays": 5,
+    "finalGoal": "跨越 4 个不同技术栈看懂顶流开源项目的底层护城河，产出架构拆解笔记",
+    "connectionHint": "Day 1 理解了Triton算子与GPU并行，今天转向物理仿真：用MJCF XML描述机器人身体，为Day 3的LeRobot控制铺垫。",
+    "title": "Day 2：用MJCF XML给机器人搭骨架，MuJoCo里跑起来",
+    "duration": "约 15 分钟 · 体系化连载",
+    "desc": "零基础看懂MJCF建模语言，用MuJoCo免费仿真器加载一个两连杆机械臂，观察它受重力自然摆动。",
+    "theory": "MJCF是MuJoCo的“乐高说明书”：用XML标签定义机器人的身体（body）、关节（joint）、几何形状（geom）和质量。就像搭积木，先有底座，再装手臂，最后设定关节怎么转。MuJoCo负责物理计算——重力、碰撞、摩擦，让模型动起来。产业里，世界模型训练需要海量仿真数据，MJCF就是生成这些数据的起点。",
+    "usageGuide": "打开浏览器访问 mujoco.readthedocs.io 的“Modeling”章节，复制官方两连杆示例XML。本地安装：pip install mujoco，保存为arm.xml，运行python -m mujoco.viewer --mjcf=arm.xml。成功标志：弹出3D窗口，机械臂在重力下自然下垂摆动。",
+    "steps": [
+      "新建arm.xml，粘贴官方两连杆示例，确保<worldbody>内有一个<body>包含两个<joint>和两个<geom>",
+      "终端运行python -m mujoco.viewer --mjcf=arm.xml，观察机械臂受重力摆动",
+      "修改第一个<joint>的axis属性为“0 0 1”，保存重跑，观察摆动平面变化"
+    ],
+    "code": "<mujoco>\n  <worldbody>\n    <body name=\"arm\" pos=\"0 0 1\">\n      <joint name=\"shoulder\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      <body name=\"forearm\" pos=\"0 0 -0.5\">\n        <joint name=\"elbow\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.4\" size=\"0.04\"/>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
+    "verify": "MuJoCo窗口成功加载两连杆机械臂，并因重力产生自然摆动。"
+  },
+  "microWin": {
+    "title": "Day 2：用MJCF XML给机器人搭骨架，MuJoCo里跑起来",
+    "duration": "约 15 分钟",
+    "desc": "零基础看懂MJCF建模语言，用MuJoCo免费仿真器加载一个两连杆机械臂，观察它受重力自然摆动。",
+    "code": "<mujoco>\n  <worldbody>\n    <body name=\"arm\" pos=\"0 0 1\">\n      <joint name=\"shoulder\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      <body name=\"forearm\" pos=\"0 0 -0.5\">\n        <joint name=\"elbow\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.4\" size=\"0.04\"/>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
+    "verify": "MuJoCo窗口成功加载两连杆机械臂，并因重力产生自然摆动。"
+  },
+  "quote": "世界模型再大，也是从一个关节的摆动开始理解的。",
+  "tip": "如果今天只跑通了一个XML文件，已经足够。关掉教程，让机械臂在屏幕里自己晃一会儿，休息眼睛。明天再拆下一个模块。",
+  "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
+  "updated_at_bjt": "2026-12-07 01:02:10 +08:00",
+  "reading_budget_minutes": 36,
+  "liveSignals": [
+    {
+      "type": "前沿产品",
+      "title": "harvard-edge/cs249r_book (★30400): Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • ",
+      "url": "https://github.com/harvard-edge/cs249r_book"
+    },
+    {
+      "type": "前沿产品",
+      "title": "Genesis-Embodied-AI/genesis-world (★30366): Simulation platform for general-purpose robotics & embodied AI learning.",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
+    },
+    {
+      "type": "商业落地",
+      "title": "The jagged frontier gets a body - Fortune",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
+    },
+    {
+      "type": "商业落地",
+      "title": "Which Industries Are Adopting Humanoid Robots and Where Are the Biggest Sales Opportunities? - MarketsandMarkets",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSkpzTmV3YW9JY2dBN0lLdEtFR3dmVldGeUFPWlhjSGN0TzdCaFAtRmZTQ3diNkhpb2ZVREx2Z0FfS01TNzhpM3FrdjBsU2VTbkZGcEg4MjFLRGV4dWhDRUdkOFA5RThOQWhFd000NWU4bXplN2k4eWltakFoTFBWRGQ1b19TLTlpbXN6OG9ZOA?oc=5"
+    },
+    {
+      "type": "学术论文",
+      "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+      "url": "http://arxiv.org/abs/2612.06316v1"
+    },
+    {
+      "type": "学术论文",
+      "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+      "url": "http://arxiv.org/abs/2612.06308v1"
+    }
+  ]
+}
