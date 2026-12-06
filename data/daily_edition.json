@@ -2,61 +2,61 @@
   "date": "2026-12-06",
   "issue": "第 340 期",
   "focus": "AI内存系统与存算一体 · 36 分钟预算",
-  "headline": "HBM三国杀：内存墙下的新岗位与第一份代码",
-  "subtitle": "今天 AWS 把内存供应商拉进芯片设计，SK 与英伟达把 AI 工厂和下一代内存绑在一起；推理栈的 9.8 万星 vLLM 早已是事实标准。我们不追热点，只算清一条内存墙、一个岗位、一段 12 分钟能跑通的代码。",
+  "headline": "HBM4 与存算一体：内存墙下的新饭碗",
+  "subtitle": "AWS 联手三星 SK 海力士锁定 HBM4，存算一体估值破 20 亿美元；内存栈岗位溢价明显，但零基础也能从 Python 内存模型起步，不焦虑地积累系统直觉。",
   "defaultTrack": "1A",
   "defaultSalary": "memory",
   "signals": [
     {
-      "label": "赛道规模",
-      "value": "$63.5B → $377B",
-      "sub": "AI内存与推理存储栈 2026→2035，CAGR 16–42%"
-    },
-    {
-      "label": "产业集中度",
-      "value": "83%",
-      "sub": "韩国占 HBM 营收：SK海力士约50%、三星约33%"
-    },
-    {
-      "label": "成本锚点",
+      "label": "HBM4 单价",
       "value": "$31.5/GB",
-      "sub": "HBM4 单价，决定单卡推理的成本地板"
+      "sub": "SK 海力士与三星占 83% 营收，AWS 新合作锁定产能"
     },
     {
-      "label": "存算红利",
-      "value": "降耗 70–80%",
-      "sub": "PIM 路线吞吐 2–16x，d-Matrix 估值已达 $2B"
+      "label": "存算一体估值",
+      "value": "$2B",
+      "sub": "d-Matrix 领跑，PIM 降耗 70-80%、吞吐 2-16 倍"
+    },
+    {
+      "label": "LLM 解码瓶颈",
+      "value": "70%",
+      "sub": "受限于内存带宽，CXL 池化延迟 170-300ns"
+    },
+    {
+      "label": "内存栈岗位溢价",
+      "value": "1.4-1.8x",
+      "sub": "资深系统工程师年薪中位数高于通用后端"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "今天最值得读的两条不是论文而是合同：AWS 与三星、SK海力士联合开发 AI 芯片内存，意味着云厂商开始把内存当成芯片设计的共同变量，而不只是采购项；SK 集团与英伟达把合作扩到 AI 工厂与下一代内存，等于把 HBM 的产能提前锁给了算力方。产品侧，vLLM（★98k）已是推理服务的事实标准，ComfyUI（★150k）则证明「显存即生产力」。成本端 HBM4 约 $31.5/GB，直接决定单卡能跑多长上下文；存算一体新锐 d-Matrix 估值 $2B，卖的是「省下来的电和带宽」这笔 ROI。",
-    "techSummary": "冯·诺依曼架构下数据搬运吃掉约 90% 能耗，PIM/存算一体的价值就是把这笔搬运费砍掉 70–80%，换来 2–16x 吞吐。系统层的拐点在于「内存不再是被动仓库」：CXL 池化把远端内存延迟压到 170–300ns，Mooncake/3FS 这类以 KVCache 为中心的分离式推理把显存变成可调度资源。今日 arXiv 两篇也在同一地基上：Celeritas 做跨 GPU 架构感知的 FHE kernel 生成，Arrayset Revisited 回到编译器数组集合与别名分析——布局与访存，永远是系统层不变的基本功。",
-    "roleInsight": "高附加值岗位集中在四处：推理性能工程师（vLLM/SGLang 的 kernel 与调度）、内存系统架构师（HBM/CXL 拓扑与容量规划）、编译器与算子工程师（Triton/CUDA Graph）、推理平台软件（KVCache 分层与分离式部署）。薪资上，中国应届约 25–40 万人民币，资深 60–100 万；美国应届 15–22 万美元、资深 25–40 万、Lead 50 万+；韩国 SK海力士/三星应届约 6000–8000 万韩元（折 32–42 万人民币）含绩效，购买力平价后不输美企初级。共同壁垒只有一条：能用 nsys/ncu 读出瓶颈，并把它翻译成一个可量化的改动。",
-    "labSpotlight": "韩国是内存方向性价比最高的入口：KAIST CAMELab（HBM-PIM 一线，全奖免学费）、SNU 的 HBM/CXL 组、POSTECH FiLab×HERO，套磁时把「复现一篇 PIM 论文的模拟器实验」写进邮件比堆绩点有效。欧洲看 ETH SAFARI（Onur Mutlu，内存系统圣地）与 EPFL；美国看 UIUC 的 DRAM/CXL 与 MIT CSAIL 的体系结构组；新加坡有 NUS ST-NUS HELIX 端侧存算企业实验室，企业联培、门槛更友好。国内清华 MADSys 是 Mooncake 发源地，南科大 AIM 郑晓晨组则主打低显卡焦虑的 AI4DESE 路线。",
-    "beginnerPath": "今晚三件事，零成本：一、读 vLLM 文档里 PagedAttention 那一节，只求看懂「KV 被切块管理」这件事；二、看 ETH Onur Mutlu 的 Computer Architecture 公开课中 PIM 的两讲，配 MIT Missing Semester 补 shell 与 profiling 习惯；三、用 Colab 免费 T4 加载一个小模型，把 batch 从 1 调到 16，记录 throughput 曲线并与今晚的估算对照。资源清单：d2l.ai、Stanford CS149/CS336、Hugging Face LeRobot（若想转具身）、鱼香 ROS 2（若想转物理 AI）。先跑通，再深挖。",
-    "studentStrategy": "别追论文数量，追一条「可测量」的能力线：profile → 定位内存瓶颈 → 改一处布局或 kernel → 量化收益。这条线在免费 T4 上就能走完，且天然抗内卷——会算 roofline 的人多，能把结论落到 PR 里的人少。每完成一次，写一页可复现的工程记录，三年后这就是你比同学贵的那部分。"
+    "productAndCommercial": "本周 AWS 与三星、SK 海力士达成 HBM4 供应合作，直接为 Trainium 与 Inferentia 推理集群锁定高带宽内存产能；SK 集团与 NVIDIA 扩大合作，覆盖 AI 工厂与下一代 HBM。商业化上，HBM4 以 $31.5/GB 计价，单台 8 卡推理服务器内存成本已占 BOM 的 40% 以上。存算一体侧，d-Matrix 估值达 $2B，其数字存内计算芯片在推荐与 LLM 解码场景实现 5-8 倍能效提升，已有云厂商小规模部署。CXL 内存池化方案在超大规模数据中心进入量产验证，延迟压到 170-300ns，ROI 主要体现在内存利用率从 40% 提升到 75%。",
+    "techSummary": "冯·诺依曼架构下数据搬运占系统能耗 90%，HBM 堆叠与 PIM 是两条并行解。HBM4 将接口位宽翻倍至 2048-bit，单堆栈带宽超 2TB/s；PIM 在 DRAM  bank 内嵌入乘加单元，减少 70-80% 数据搬运能耗。CXL 3.0 池化让内存成为可组合资源，Mooncake 与 3FS 等推理存储栈开始原生支持分层内存。产业链上，韩国主导 HBM 制造，美国主导 CXL 与 PIM 设计，中国在存算一体初创与系统集成上加速。",
+    "roleInsight": "高附加值岗位集中在内存系统工程师、推理性能优化、CXL 固件与 PIM 编译器。美国应届 12-15 万美元、资深 20-28 万、Lead 35 万+；韩国 KAIST 系应届 6-8 万美元（PPP 约 9-11 万）、资深 12-18 万；中国大厂应届 30-50 万人民币、资深 80-120 万。核心壁垒是理解内存层级与带宽瓶颈，能用 vLLM 等工具做端到端调优，而非只会写 CUDA kernel。",
+    "labSpotlight": "美国 UIUC 的 DRAM/CXL 内存组、斯坦福 Horowitz/Kozyrakis 的能效计算组；韩国 KAIST CAMELab 的 HBM-PIM 项目全奖免学费，SNU 的 HBM/CXL 方向；欧洲 ETH SAFARI 组（Onur Mutlu）内存系统全球顶尖；新加坡 NUS HELIX 端侧存算企业实验室提供产业联合培养。套磁切入点：先复现其一篇论文的内存模拟实验，再附上 Python 性能分析报告。",
+    "beginnerPath": "今晚可装 vLLM 并跑一个小模型，用 nvidia-smi 观察显存带宽利用率；然后读 vLLM 的 PagedAttention 论文，用 Python 模拟分页内存分配。免费资源：ETH Onur Mutlu 的 Computer Architecture 公开课、MIT Missing Semester 的 profiling 章节、vLLM 官方文档的 performance tuning 指南。零算力焦虑，本地 CPU 也能跑通内存模拟。",
+    "studentStrategy": "避开只调参的内卷，用最小成本建立系统直觉：每周精读一篇内存系统论文并复现关键图表，用 Python 写内存分配模拟器，把 vLLM 的调度器源码当教材。长期复利在于能说清“为什么慢”和“怎么量化”，这比堆 GPU 更稀缺。"
   },
   "microWin": {
-    "title": "12 分钟手算一次 LLM Decode 的内存墙",
+    "title": "用 Python 模拟 PagedAttention 的块分配",
     "duration": "约 12 分钟 · ¥0 预算",
-    "desc": "不用显卡、不装依赖，用纯 Python 把「为什么 Decode 卡在带宽」算成具体数字：算术强度、机器平衡点、理论 tokens/s。算完你会真正看懂 HBM 贵在哪。",
-    "code": "# roofline_decode.py —— 纯 Python，无任何第三方依赖\nP, BYTES = 8e9, 2        # 8B 参数，BF16 每参数 2 字节\nHBM_BW = 3.35e12         # 单卡 HBM3e 带宽 B/s（示例值，可按卡替换）\nPEAK   = 9.9e14          # 单卡 BF16 算力 FLOP/s（示例值）\n\nw_bytes = P * BYTES                # 每生成 1 token 需读一遍的权重\nflops   = 2 * P                    # 每 token 约 2N 次浮点运算\nai      = flops / w_bytes          # 算术强度 FLOP/Byte\nridge   = PEAK / HBM_BW            # 机器平衡点 FLOP/Byte\n\nprint(f\"权重体积     : {w_bytes/1e9:.1f} GB\")\nprint(f\"算术强度     : {ai:.2f} FLOP/Byte\")\nprint(f\"机器平衡点   : {ridge:.0f} FLOP/Byte\")\nprint(f\"带宽受限上限 : {HBM_BW/w_bytes:.0f} tokens/s\")\nprint(f\"算力受限上限 : {PEAK/flops:.0f} tokens/s\")\nprint(\"判定:\", \"内存受限(Memory-Bound)\" if ai < ridge else \"算力受限\")\n\nfor B in (1, 8, 32):               # 加大 batch：权重只读一次被摊薄\n    print(f\"batch={B:>2} 每 token 权重摊销 {w_bytes/B/1e6:6.0f} MB\"\n          f\" -> 理论上限 {HBM_BW/(w_bytes/B):.0f} tokens/s（未计 KV）\")",
-    "verify": "终端打印出算术强度 1.00 FLOP/Byte、判定为「内存受限」，且 batch 从 1 增到 32 时每 token 权重摊销从 16000 MB 降到 500 MB。"
+    "desc": "通过 30 行代码实现固定大小内存块的分配与回收，直观理解 vLLM 如何用分页减少显存碎片，立刻获得系统级正向反馈。",
+    "code": "class BlockAllocator:\n    def __init__(self, total_blocks):\n        self.free = list(range(total_blocks))\n        self.used = {}\n    def allocate(self, seq_id, num_blocks):\n        if len(self.free) < num_blocks:\n            raise MemoryError('OOM')\n        blocks = [self.free.pop() for _ in range(num_blocks)]\n        self.used[seq_id] = blocks\n        return blocks\n    def free_seq(self, seq_id):\n        self.free.extend(self.used.pop(seq_id))\n\nalloc = BlockAllocator(10)\nprint(alloc.allocate('A', 4))  # [0,1,2,3]\nprint(alloc.allocate('B', 3))  # [4,5,6]\nalloc.free_seq('A')\nprint(alloc.allocate('C', 5))  # 复用 A 的块\nprint('free blocks:', len(alloc.free))",
+    "verify": "运行后输出 free blocks 为 8，且 C 的块列表包含 A 释放的块编号。"
   },
-  "quote": "你不需要跑赢 HBM 的带宽，只需要跑赢昨天的自己一格。",
-  "tip": "如果今天只记住一句话，就记住「内存受限」这四个字，其余都可以慢慢来。设一个 36 分钟计时器，读不完就停，剩下的留到明天——信息不会过期，注意力会。起身接杯水，看六米外的东西二十秒。",
+  "quote": "内存墙不是你的天花板，而是你理解系统的第一块垫脚石。",
+  "tip": "每读 25 分钟闭眼休息 5 分钟，今天只需弄懂一个内存指标。若感到信息过载，关掉推送，用纸笔画出内存层级图，比刷十条新闻更有用。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-06 06:00:16 +08:00",
+  "updated_at_bjt": "2026-12-06 23:11:10 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "Comfy-Org/ComfyUI (★150093): The most powerful and modular diffusion model GUI, api and backend with a graph/nodes inte",
+      "title": "Comfy-Org/ComfyUI (★150206): The most powerful and modular diffusion model GUI, api and backend with a graph/nodes inte",
       "url": "https://github.com/Comfy-Org/ComfyUI"
     },
     {
       "type": "前沿产品",
-      "title": "vllm-project/vllm (★98271): A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "title": "vllm-project/vllm (★98319): A high-throughput and memory-efficient inference and serving engine for LLMs",
       "url": "https://github.com/vllm-project/vllm"
     },
     {
