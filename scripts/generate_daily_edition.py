@@ -70,53 +70,149 @@ ROTATION_TOPICS = [
     },
 ]
 
-# 25-day coherent multi-track learning cycle (5d Tool -> 10d Mini-Project -> 5d Open-Source Anatomy -> 5d Core Industry Skill)
-SPRINT_SCHEDULE = [
-    ("跨产业实用工具 · 5 天连载", "四大产业硬核工具链：SystemVerilog × MJCF XML × TypeScript MCP × SysML v2/Cypher × DuckDB SQL", 5, "亲手摸透 5 种不同细分产业的主流工程语言与工具，跳出单一脚本视野"),
-    ("多语言微项目复现 · 10 天连载", "从零搭建「工业机器人 × 多智能体」数字孪生监控原型（MJCF + SQL + Cypher + TS + Rust）", 10, "沉淀 1 个融合仿真建模、图谱溯源、MCP 网关与 Rust 安全护栏的简历级作品"),
-    ("顶流开源多语言解剖 · 5 天连载", "源码拆解：Triton GPU 算子 × vLLM 分页内存 × LeRobot × Rust Firecracker 沙箱", 5, "跨越 4 个不同技术栈看懂顶流开源项目的底层护城河，产出架构拆解笔记"),
-    ("专业 × 产业核心技能 · 5 天课", "自动化 1kHz 力控 × Roofline 内存墙 × YAML 域随机化 × OWL/SPARQL 工业本体", 5, "打通专业底座与前沿产业，形成 60 秒高辨识度面试/套磁话术"),
+# Sequential, non-jumping 4-Phase Curriculum (Auto-levels up only after completing prior phases!)
+SEQUENTIAL_PHASES = [
+    {
+        "phase_code": "Phase 1 · Lv.1 零基础起步体系",
+        "level": "Lv1",
+        "level_desc": "Lv.1 零基础破冰（初入专业小白：通俗生活类比 + 零门槛手把手工具教学，难度平缓、中英双语）",
+        "series_title": "自动化小白启蒙：工程基建 × 物理直觉 × 跨产业多语言初探",
+        "total_days": 10,
+        "final_goal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
+        "day_plan": [
+            ("Shell / Git", "终端导航与 Git 版本控制起手式 (Terminal & Git Basics)"),
+            ("Python / PID", "闭环反馈与 PID 物理手感 (Closed-Loop Feedback & PID)"),
+            ("MJCF XML · MuJoCo", "物理仿真建模语言 MJCF 与运动学树 (Kinematic Tree)"),
+            ("SQL · DuckDB", "用 DuckDB SQL 秒查机器人 Parquet 传感日志 (Columnar Analytics)"),
+            ("SystemVerilog · Verilator", "AI 芯片时钟上升沿与乘加单元启蒙 (Clock & MAC Unit)"),
+            ("Roofline · AI Memory", "用小学算术读懂 HBM 内存墙与 KV Cache (Memory-Bound Intuition)"),
+            ("TypeScript · MCP", "用 TypeScript 定义防幻觉工具接口契约 (Typed Tool Contract)"),
+            ("SysML v2 & Cypher", "零显卡焦虑科研：工业本体与因果图谱初探 (Ontology & Graph)"),
+            ("Rust · Safety Basics", "认识新一代系统语言 Rust 与编译期安全护栏 (Memory Safety)"),
+            ("Phase 1 Review", "Phase 1 收官复盘：串联你的四大产业跨界能力地图 (Phase 1 Graduation)"),
+        ],
+    },
+    {
+        "phase_code": "Phase 2 · Lv.2 基础实战体系",
+        "level": "Lv2",
+        "level_desc": "Lv.2 基础实战（具备入门基础，顺次完成首个跨语言工业数字孪生与多智能体完整微项目，中英双语）",
+        "series_title": "微项目实战：从零搭建「工业机器人 × 多智能体」数字孪生监控原型",
+        "total_days": 10,
+        "final_goal": "独立跑通并开源 1 个融合仿真建模、SQL 分析、图谱溯源、MCP 网关与 Rust 安全护栏的简历级项目",
+        "day_plan": [
+            ("Mermaid · Architecture", "四层解耦架构设计 (4-Layer Decoupled System Architecture)"),
+            ("MJCF XML · Sensors", "为机械臂添加力矩传感器与执行器 (Actuators & Torque Sensors)"),
+            ("JSON Schema", "跨语言遥测数据契约定义 (Cross-Language Telemetry Schema)"),
+            ("SQL · DuckDB Window", "窗口函数 LAG() 实时检测力矩碰撞尖峰 (Spike Detection)"),
+            ("Cypher · Neo4j", "构建 5 节点工业故障因果知识图谱 (Fault Causal Graph)"),
+            ("TypeScript · MCP Server", "编写标准 MCP Tool 暴露诊断接口 (MCP Tool Server)"),
+            ("Rust · Guardrail", "零 GC 抖动安全力控护栏过滤器 (Real-Time Safety Filter)"),
+            ("YAML · GitHub Actions", "搭建自动化 CI 质量门禁 (Automated CI Quality Gate)"),
+            ("Markdown · Portfolio", "编写技术选型对比表与架构 README (Engineering Documentation)"),
+            ("Git Release · v1.0", "打标开源发布 v1.0 与项目复盘 (Phase 2 Graduation)"),
+        ],
+    },
+    {
+        "phase_code": "Phase 3 · Lv.3 系统进阶体系",
+        "level": "Lv3",
+        "level_desc": "Lv.3 系统进阶（深入顶流开源内核、延迟与内存瓶颈评测、Sim2Real 工程调优，中英双语）",
+        "series_title": "顶流开源内核与产业系统进阶（vLLM × Triton × LeRobot × Firecracker）",
+        "total_days": 10,
+        "final_goal": "吃透四大前沿产业代表性开源项目核心源码，具备提交高质量开源 PR 与工程调优能力",
+        "day_plan": [
+            ("Triton DSL", "GPU 算子融合与片上 SRAM 利用 (Kernel Fusion & SRAM)"),
+            ("vLLM · PagedAttention", "虚拟内存分页消除 KV Cache 碎片 (PagedAttention)"),
+            ("CXL / KV Storage", "分离式推理存储与 Mooncake 架构剖析 (Disaggregated KV Cache)"),
+            ("LeRobot · Parquet/MP4", "具身多模态数据集时间对齐机制 (Delta Timestamps)"),
+            ("LeRobot · ACT Policy", "动作块预测与时间集成消除抖动 (Action Chunking)"),
+            ("YAML · Sim2Real", "域随机化与课程学习缩小虚实鸿沟 (Domain Randomization)"),
+            ("MATLAB / Julia · Force", "1kHz 阻抗力控与临界阻尼调参 (Impedance Force Control)"),
+            ("Rust · Firecracker", "125ms MicroVM 多智能体安全沙箱剖析 (MicroVM Isolation)"),
+            ("OWL / SPARQL", "IOF-Core 工业本体逻辑推理与防幻觉 (Semantic Reasoning)"),
+            ("Open-Source PR", "定位 Good First Issue 并产出深度源码笔记 (Phase 3 Graduation)"),
+        ],
+    },
+    {
+        "phase_code": "Phase 4 · Lv.4 顶级精通体系",
+        "level": "Lv4",
+        "level_desc": "Lv.4 顶级精通（对标顶会论文、美韩欧新顶级实验室架构权衡与科研/高薪岗冲刺，中英双语）",
+        "series_title": "前沿架构攻坚与顶级科研/高附加值岗位闭环冲刺",
+        "total_days": 10,
+        "final_goal": "形成独立复现前沿工作、撰写英文技术报告与高含金量套磁/面试的核心竞争力",
+        "day_plan": [
+            ("CUDA / Triton", "自定义融合算子带宽基准压测 (Bandwidth Benchmarking)"),
+            ("SystemVerilog · CIM", "存算一体流水线时序与能耗权衡 (PIM Energy-Latency Tradeoff)"),
+            ("Isaac Lab / MJX", "GPU 大规模并行强化学习收敛分析 (Massively Parallel RL)"),
+            ("VLA / World Model", "通用具身策略评测与失败归因 (VLA Failure Diagnosis)"),
+            ("Agentic RL · Eval", "多智能体长程任务评测集与奖励设计 (Agentic Eval Suite)"),
+            ("SysML v2 · Digital Thread", "复杂装备全生命周期数字主线设计 (End-to-End Digital Thread)"),
+            ("English Paper Reading", "精读 CoRL/OSDI/ASPLOS 顶会论文方法与消融实验 (Ablation Study)"),
+            ("System Design", "白板推演高并发 AI 系统架构权衡 (System Design Tradeoffs)"),
+            ("Cold Email · 3s Hook", "打磨美/韩/欧/新加坡顶级实验室英文套磁信 (Academic Outreach)"),
+            ("Capstone · Mastery", "阶段总复盘与下一轮定制长期目标规划 (Phase 4 Graduation)"),
+        ],
+    },
 ]
 
-DAILY_TOOL_LANG_POOL = [
-    "SystemVerilog · Verilator",
-    "MJCF XML · MuJoCo",
-    "TypeScript · MCP SDK",
-    "SysML v2 & Neo4j Cypher",
-    "SQL · DuckDB (Parquet)",
-    "Rust · 实时安全护栏/沙箱",
-    "Triton DSL · GPU 算子融合",
-    "OWL / SPARQL · 工业本体",
-    "MATLAB / Julia · 阻抗力控",
-    "Go / YAML · 云原生编排与 CI",
-]
 
+def load_and_advance_curriculum(today_bjt: str) -> dict:
+    """
+    严格按北京时间日期推进体系化学习进度：
+    - 同一北京时间日期内（无论手动触发多少次工作流），绝不跳天（idempotent）！
+    - 仅当进入新的北京时间日期时，才顺次推进到下一天；走完当前体系后自动平滑衔接下一阶段并晋级。
+    """
+    state_path = os.path.join(BASE_DIR, "data", "curriculum_state.json")
+    if os.path.exists(state_path):
+        with open(state_path, "r", encoding="utf-8") as f:
+            st = json.load(f)
+    else:
+        st = {
+            "current_phase_index": 0,
+            "current_day": 1,
+            "total_days_in_phase": 10,
+            "completed_days_total": 0,
+            "level": "Lv1",
+            "last_advanced_bjt_date": "",
+        }
 
-def get_sprint_slot(day_of_year: int) -> dict:
-    cycle_len = sum(s[2] for s in SPRINT_SCHEDULE)
-    pos = day_of_year % cycle_len
-    acc = 0
-    for type_label, series_title, total_days, final_goal in SPRINT_SCHEDULE:
-        if pos < acc + total_days:
-            day_num = pos - acc + 1
-            lvl = os.environ.get("DIFFICULTY_LEVEL", "Lv1").strip() or "Lv1"
-            lvl_map = {
-                "Lv1": "Lv.1 小白入门（零门槛大白话原理 + 手把手基础使用，绝不堆砌高深公式）",
-                "Lv2": "Lv.2 基础实战（独立改参数跑通基础功能，衔接专业课）",
-                "Lv3": "Lv.3 系统进阶（关注边界异常、延迟与工程评测）",
-                "Lv4": "Lv.4 顶级精通（对照顶会论文与开源内核做架构优化）",
-            }
-            return {
-                "typeLabel": type_label,
-                "lang": DAILY_TOOL_LANG_POOL[day_of_year % len(DAILY_TOOL_LANG_POOL)],
-                "levelDesc": lvl_map.get(lvl, lvl_map["Lv1"]),
-                "seriesTitle": series_title,
-                "day": day_num,
-                "totalDays": total_days,
-                "finalGoal": final_goal,
-            }
-        acc += total_days
-    return {"typeLabel": SPRINT_SCHEDULE[0][0], "lang": DAILY_TOOL_LANG_POOL[0], "levelDesc": "Lv.1 小白入门（零门槛大白话原理 + 手把手基础使用）", "seriesTitle": SPRINT_SCHEDULE[0][1], "day": 1, "totalDays": 5, "finalGoal": SPRINT_SCHEDULE[0][3]}
+    last_date = (st.get("last_advanced_bjt_date") or "").strip()
+    if not last_date:
+        st["last_advanced_bjt_date"] = today_bjt
+    elif today_bjt > last_date:
+        st["completed_days_total"] = int(st.get("completed_days_total", 0)) + 1
+        st["current_day"] = int(st.get("current_day", 1)) + 1
+        phase = SEQUENTIAL_PHASES[st["current_phase_index"] % len(SEQUENTIAL_PHASES)]
+        if st["current_day"] > phase["total_days"]:
+            st["current_phase_index"] = min(len(SEQUENTIAL_PHASES) - 1, st["current_phase_index"] + 1)
+            st["current_day"] = 1
+        new_phase = SEQUENTIAL_PHASES[st["current_phase_index"]]
+        st["total_days_in_phase"] = new_phase["total_days"]
+        st["level"] = new_phase["level"]
+        st["last_advanced_bjt_date"] = today_bjt
+    else:
+        print(f"[lock] Same BJT date ({today_bjt}): keeping Phase {st['current_phase_index'] + 1} Day {st['current_day']} unchanged.")
+
+    with open(state_path, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False, indent=2)
+
+    phase = SEQUENTIAL_PHASES[st["current_phase_index"] % len(SEQUENTIAL_PHASES)]
+    day_num = max(1, min(st["current_day"], phase["total_days"]))
+    lang, day_focus = phase["day_plan"][day_num - 1]
+    prev_focus = phase["day_plan"][day_num - 2][1] if day_num > 1 else "本阶段起点"
+    next_focus = phase["day_plan"][day_num][1] if day_num < phase["total_days"] else "完成后自动平滑解锁下一阶段体系"
+
+    return {
+        "typeLabel": phase["phase_code"],
+        "lang": lang,
+        "levelDesc": phase["level_desc"],
+        "seriesTitle": phase["series_title"],
+        "day": day_num,
+        "totalDays": phase["total_days"],
+        "finalGoal": phase["final_goal"],
+        "dayFocus": day_focus,
+        "prevFocus": prev_focus,
+        "nextFocus": next_focus,
+    }
 
 
 def http_get(url: str, timeout: int = 12):
@@ -208,7 +304,7 @@ def build_prompt(today_str: str, issue_no: int, cfg: dict, sprint_slot: dict, co
 【硬性要求】
 1. 视野必须跳出纯论文，重头拆解**前沿产品发布与商业落地（量产、成本、ROI、估值）**、**高附加值岗位与中美韩薪资分析**、**美/韩/欧/新加坡顶级高校项目**以及**小白可落地的上手教程与免费资源**。
 2. 阅读时长严格控制在 30–40 分钟（总预算 36 分钟），信息高密度但不制造焦虑。
-3. 模块五面向**初入专业与产业的小白（当前阶段：{sprint_slot['levelDesc']}）**，难度务必克制、循序渐进，告别碎片化单段代码！请严格按今日连载进度【{sprint_slot['typeLabel']}：《{sprint_slot['seriesTitle']}》第 {sprint_slot['day']}/{sprint_slot['totalDays']} 天，指定工具/语言：{sprint_slot['lang']}，终极成果：{sprint_slot['finalGoal']}】设计 12–15 分钟体系化微课：必须包含**大白话理论原理补充（3分钟读懂）**、**手把手零门槛工具使用教学（5分钟照着就能用）**、3 步轻量实操清单与精简示例片段，同时给出一句温暖克制的反焦虑心理锚点。
+3. 模块五面向【{sprint_slot['levelDesc']}】，必须严格顺次推进、不跳跃！请围绕今日固定课时【{sprint_slot['typeLabel']}：《{sprint_slot['seriesTitle']}》第 {sprint_slot['day']}/{sprint_slot['totalDays']} 天｜今日主题：{sprint_slot['dayFocus']}｜承接昨日：{sprint_slot['prevFocus']}｜铺垫明日：{sprint_slot['nextFocus']}｜指定工具/语言：{sprint_slot['lang']}】设计 **30–45 分钟（建议 35–40 分钟）中英双语结合** 的扎实体系化微课：包含 3 个中英双语核心术语（terms）、10 分钟大白话双语理论精讲（theory）、10 分钟零门槛手把手工具教学（usageGuide）、15 分钟 3 步实操任务（steps）与精简代码/建模片段（code），以及 5 分钟验收自测（verify），外加一句反焦虑心理锚点。
 4. 仅输出合法 JSON（不要附加任何多余文字），格式严格如下：
 {{
   "date": "{today_str}",
@@ -240,12 +336,17 @@ def build_prompt(today_str: str, issue_no: int, cfg: dict, sprint_slot: dict, co
     "totalDays": {sprint_slot['totalDays']},
     "finalGoal": "{sprint_slot['finalGoal']}",
     "connectionHint": "简短说明今日如何承接 Day {max(1, sprint_slot['day'] - 1)} 并为下一天铺路",
-    "title": "Day {sprint_slot['day']}：今日 12-15 分钟聚焦标题",
-    "duration": "约 15 分钟 · 体系化连载",
-    "desc": "50-80字概括今日入门目标（难度平缓，保证小白零压力看懂）",
-    "theory": "90-130字大白话理论原理补充：用生活类比讲清核心底层原理与产业价值，消除术语恐惧",
-    "usageGuide": "90-130字手把手基础使用教学：说明免费在线工具或极简本地打开方式、具体操作路径及成功标志",
-    "steps": ["极简起步步骤 1", "基础实操步骤 2", "轻量巩固步骤 3"],
+    "title": "Day {sprint_slot['day']}：{sprint_slot['dayFocus']}（中英双语标题）",
+    "duration": "约 35–40 分钟 · 中英双语体系",
+    "desc": "60-90字中英结合概括今日学习目标，点明与昨日的顺次衔接",
+    "terms": [
+      {{"en": "English Core Term 1", "cn": "中文解释1"}},
+      {{"en": "English Core Term 2", "cn": "中文解释2"}},
+      {{"en": "English Core Term 3", "cn": "中文解释3"}}
+    ],
+    "theory": "110-150字中英结合大白话理论精讲（约10分钟）：用生活类比讲清核心底层原理并自然嵌入英文专业术语",
+    "usageGuide": "110-150字手把手基础使用教学（约10分钟）：给出免费在线演练场或1行本地启动方式、具体点击/操作路径及成功画面",
+    "steps": ["【10 min】起步实操步骤 1（含中英关键词）", "【15 min】核心动手步骤 2", "【10 min】复盘记录与双语自测步骤 3"],
     "code": "严格采用今日指定工具/语言【{sprint_slot['lang']}】编写 6-16 行关键代码、建模语句、查询或架构片段（禁止千篇一律回退到普通 Python/C++）",
     "verify": "清晰的一句话今日验收产出"
   }},
@@ -346,7 +447,7 @@ def main():
     live_signals.extend(fetch_latest_arxiv(cfg["arxiv_q"]))
     live_signals = live_signals[:6]
 
-    sprint_slot = get_sprint_slot(day_idx)
+    sprint_slot = load_and_advance_curriculum(today_str)
     prompt = build_prompt(today_str, day_idx, cfg, sprint_slot, context, live_signals)
 
     dashscope_key = os.environ.get("DASHSCOPE_API_KEY", "").strip()
