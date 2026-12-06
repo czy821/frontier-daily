@@ -70,6 +70,54 @@ ROTATION_TOPICS = [
     },
 ]
 
+# 25-day coherent multi-track learning cycle (5d Tool -> 10d Mini-Project -> 5d Open-Source Anatomy -> 5d Core Industry Skill)
+SPRINT_SCHEDULE = [
+    ("跨产业实用工具 · 5 天连载", "四大产业硬核工具链：SystemVerilog × MJCF XML × TypeScript MCP × SysML v2/Cypher × DuckDB SQL", 5, "亲手摸透 5 种不同细分产业的主流工程语言与工具，跳出单一脚本视野"),
+    ("多语言微项目复现 · 10 天连载", "从零搭建「工业机器人 × 多智能体」数字孪生监控原型（MJCF + SQL + Cypher + TS + Rust）", 10, "沉淀 1 个融合仿真建模、图谱溯源、MCP 网关与 Rust 安全护栏的简历级作品"),
+    ("顶流开源多语言解剖 · 5 天连载", "源码拆解：Triton GPU 算子 × vLLM 分页内存 × LeRobot × Rust Firecracker 沙箱", 5, "跨越 4 个不同技术栈看懂顶流开源项目的底层护城河，产出架构拆解笔记"),
+    ("专业 × 产业核心技能 · 5 天课", "自动化 1kHz 力控 × Roofline 内存墙 × YAML 域随机化 × OWL/SPARQL 工业本体", 5, "打通专业底座与前沿产业，形成 60 秒高辨识度面试/套磁话术"),
+]
+
+DAILY_TOOL_LANG_POOL = [
+    "SystemVerilog · Verilator",
+    "MJCF XML · MuJoCo",
+    "TypeScript · MCP SDK",
+    "SysML v2 & Neo4j Cypher",
+    "SQL · DuckDB (Parquet)",
+    "Rust · 实时安全护栏/沙箱",
+    "Triton DSL · GPU 算子融合",
+    "OWL / SPARQL · 工业本体",
+    "MATLAB / Julia · 阻抗力控",
+    "Go / YAML · 云原生编排与 CI",
+]
+
+
+def get_sprint_slot(day_of_year: int) -> dict:
+    cycle_len = sum(s[2] for s in SPRINT_SCHEDULE)
+    pos = day_of_year % cycle_len
+    acc = 0
+    for type_label, series_title, total_days, final_goal in SPRINT_SCHEDULE:
+        if pos < acc + total_days:
+            day_num = pos - acc + 1
+            lvl = os.environ.get("DIFFICULTY_LEVEL", "Lv1").strip() or "Lv1"
+            lvl_map = {
+                "Lv1": "Lv.1 小白入门（零门槛大白话原理 + 手把手基础使用，绝不堆砌高深公式）",
+                "Lv2": "Lv.2 基础实战（独立改参数跑通基础功能，衔接专业课）",
+                "Lv3": "Lv.3 系统进阶（关注边界异常、延迟与工程评测）",
+                "Lv4": "Lv.4 顶级精通（对照顶会论文与开源内核做架构优化）",
+            }
+            return {
+                "typeLabel": type_label,
+                "lang": DAILY_TOOL_LANG_POOL[day_of_year % len(DAILY_TOOL_LANG_POOL)],
+                "levelDesc": lvl_map.get(lvl, lvl_map["Lv1"]),
+                "seriesTitle": series_title,
+                "day": day_num,
+                "totalDays": total_days,
+                "finalGoal": final_goal,
+            }
+        acc += total_days
+    return {"typeLabel": SPRINT_SCHEDULE[0][0], "lang": DAILY_TOOL_LANG_POOL[0], "levelDesc": "Lv.1 小白入门（零门槛大白话原理 + 手把手基础使用）", "seriesTitle": SPRINT_SCHEDULE[0][1], "day": 1, "totalDays": 5, "finalGoal": SPRINT_SCHEDULE[0][3]}
+
 
 def http_get(url: str, timeout: int = 12):
     req = urllib.request.Request(url, headers={"User-Agent": "FrontierDailyBot/3.0"})
@@ -146,7 +194,7 @@ def fetch_latest_arxiv(query: str):
     return items
 
 
-def build_prompt(today_str: str, issue_no: int, cfg: dict, context: dict, live_signals: list) -> str:
+def build_prompt(today_str: str, issue_no: int, cfg: dict, sprint_slot: dict, context: dict, live_signals: list) -> str:
     sig_text = "\n".join([f"- [{s['type']}] {s['title']} ({s['url']})" for s in live_signals]) or "（以 2026 产业调研基线为主）"
     return f"""你是「夜航灯 · Frontier Daily」的总编辑，服务对象是自动化与 AI 方向本科生（零基础友好、拒绝信息焦虑）。
 请综合以下【2026 全景产业/薪资/名校调研基线】与【今日多源实时情报（覆盖前沿产品、商业落地、社区趋势、学术论文）】，围绕主题【{cfg['topic']}】，撰写 {today_str}（第 {issue_no:03d} 期）的每日 36 分钟静心深读刊。
@@ -160,7 +208,7 @@ def build_prompt(today_str: str, issue_no: int, cfg: dict, context: dict, live_s
 【硬性要求】
 1. 视野必须跳出纯论文，重头拆解**前沿产品发布与商业落地（量产、成本、ROI、估值）**、**高附加值岗位与中美韩薪资分析**、**美/韩/欧/新加坡顶级高校项目**以及**小白可落地的上手教程与免费资源**。
 2. 阅读时长严格控制在 30–40 分钟（总预算 36 分钟），信息高密度但不制造焦虑。
-3. 必须提供一个 10–15 分钟、零成本、纯 Python 即可跑通的「今日技术微交付」代码练习 + 一段温暖克制的反焦虑心理锚点。
+3. 模块五面向**初入专业与产业的小白（当前阶段：{sprint_slot['levelDesc']}）**，难度务必克制、循序渐进，告别碎片化单段代码！请严格按今日连载进度【{sprint_slot['typeLabel']}：《{sprint_slot['seriesTitle']}》第 {sprint_slot['day']}/{sprint_slot['totalDays']} 天，指定工具/语言：{sprint_slot['lang']}，终极成果：{sprint_slot['finalGoal']}】设计 12–15 分钟体系化微课：必须包含**大白话理论原理补充（3分钟读懂）**、**手把手零门槛工具使用教学（5分钟照着就能用）**、3 步轻量实操清单与精简示例片段，同时给出一句温暖克制的反焦虑心理锚点。
 4. 仅输出合法 JSON（不要附加任何多余文字），格式严格如下：
 {{
   "date": "{today_str}",
@@ -184,12 +232,29 @@ def build_prompt(today_str: str, issue_no: int, cfg: dict, context: dict, live_s
     "beginnerPath": "110-150字：学生或小白今晚就能开始的零门槛上手步骤与优质开源/公开课资源",
     "studentStrategy": "80-120字：避开低端内卷、用最小算力成本建立长期复利的务实策略"
   }},
+  "sprint": {{
+    "typeLabel": "{sprint_slot['typeLabel']}",
+    "lang": "{sprint_slot['lang']}",
+    "seriesTitle": "{sprint_slot['seriesTitle']}",
+    "day": {sprint_slot['day']},
+    "totalDays": {sprint_slot['totalDays']},
+    "finalGoal": "{sprint_slot['finalGoal']}",
+    "connectionHint": "简短说明今日如何承接 Day {max(1, sprint_slot['day'] - 1)} 并为下一天铺路",
+    "title": "Day {sprint_slot['day']}：今日 12-15 分钟聚焦标题",
+    "duration": "约 15 分钟 · 体系化连载",
+    "desc": "50-80字概括今日入门目标（难度平缓，保证小白零压力看懂）",
+    "theory": "90-130字大白话理论原理补充：用生活类比讲清核心底层原理与产业价值，消除术语恐惧",
+    "usageGuide": "90-130字手把手基础使用教学：说明免费在线工具或极简本地打开方式、具体操作路径及成功标志",
+    "steps": ["极简起步步骤 1", "基础实操步骤 2", "轻量巩固步骤 3"],
+    "code": "严格采用今日指定工具/语言【{sprint_slot['lang']}】编写 6-16 行关键代码、建模语句、查询或架构片段（禁止千篇一律回退到普通 Python/C++）",
+    "verify": "清晰的一句话今日验收产出"
+  }},
   "microWin": {{
-    "title": "10-15 分钟可执行微交付标题",
-    "duration": "约 12 分钟 · ¥0 预算",
-    "desc": "50-80字说明为何该练习能立刻带来技术正向反馈",
-    "code": "12-22 行可直接运行的纯 Python 代码",
-    "verify": "清晰的一句话验收标准"
+    "title": "与 sprint.title 一致",
+    "duration": "约 15 分钟",
+    "desc": "与 sprint.desc 一致",
+    "code": "与 sprint.code 一致",
+    "verify": "与 sprint.verify 一致"
   }},
   "quote": "一句温暖克制的反信息焦虑金句",
   "tip": "60-90字心理减压与止损休息建议"
@@ -281,7 +346,8 @@ def main():
     live_signals.extend(fetch_latest_arxiv(cfg["arxiv_q"]))
     live_signals = live_signals[:6]
 
-    prompt = build_prompt(today_str, day_idx, cfg, context, live_signals)
+    sprint_slot = get_sprint_slot(day_idx)
+    prompt = build_prompt(today_str, day_idx, cfg, sprint_slot, context, live_signals)
 
     dashscope_key = os.environ.get("DASHSCOPE_API_KEY", "").strip()
     dashscope_base = os.environ.get("DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1").strip() or "https://dashscope.aliyuncs.com/compatible-mode/v1"
