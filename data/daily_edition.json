@@ -2,39 +2,39 @@
   "date": "2026-12-07",
   "issue": "第 341 期",
   "focus": "物理AI与世界模型 · 36 分钟预算",
-  "headline": "物理AI落地年：世界模型从仿真走进车间",
-  "subtitle": "Figure估值390亿美元、人形机器人均价降至2.96万美元，物理AI正从论文走向产线。今日拆解商业闭环、高薪岗位与零基础起手式，不焦虑，只行动。",
+  "headline": "物理AI：世界模型落地与高薪岗",
+  "subtitle": "今日拆解Figure/π估值与人形机器人量产成本，对比中美韩物理AI算法岗薪资，附零基础Shell/Git起手式，36分钟稳扎稳打不焦虑。",
   "defaultTrack": "2A",
   "defaultSalary": "world_model",
   "signals": [
     {
-      "label": "物理AI市场",
-      "value": "$47.6B → $522B",
-      "sub": "2026→2035，CAGR 21-40%"
+      "label": "物理AI TAM 2026",
+      "value": "$47.6B",
+      "sub": "CAGR 21-40%，2035达$522B"
     },
     {
       "label": "Figure AI估值",
       "value": "$39B",
-      "sub": "人形机器人头部溢价"
+      "sub": "人形机器人头部，量产爬坡中"
     },
     {
-      "label": "人形机器人均价",
+      "label": "全球人形均价",
       "value": "$29.6K",
-      "sub": "2026年全球均价下探"
+      "sub": "2026 H1出货智元/宇树/优必选前三"
     },
     {
-      "label": "中国机器人产值",
-      "value": "¥2400亿",
-      "sub": "深圳单城贡献，产业链闭环"
+      "label": "物理AI算法岗",
+      "value": "¥60-120万",
+      "sub": "国内应届总包，资深翻倍"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "物理AI产品正从演示走向量产：Figure AI以$39B估值领跑人形赛道，Physical Intelligence聚焦通用VLA模型，NVIDIA物理AI年化营收达$25B。商业落地集中在汽车装配、仓储物流与矿山巡检，其中防爆巡检ROI已压缩至10-18个月。成本端，多指触觉灵巧手占BOM 20-30%，但全球人形机器人均价降至$29.6K，推动中小制造企业试水。2026上半年智元出货8600台（39.5%）、宇树5600台（25.7%），规模化拐点已现。",
-    "techSummary": "底层技术拐点在于世界模型与仿真平台的融合：Genesis、Isaac Lab、MuJoCo MJX让机器人策略在虚拟环境中完成百万次试错，再零样本迁移到真机。VLA（视觉-语言-动作）模型将大语言模型的语义理解与物理控制打通，使机器人能听懂“把红色积木放到蓝色盒子”这类指令。同时，哈佛CS249r课程将物理AI纳入教材体系，标志着知识栈标准化，人才供给将加速。",
-    "roleInsight": "高附加值岗位集中在世界模型算法工程师、VLA训练工程师与仿真系统架构师。美国应届生年薪$130K-$160K，资深$200K-$280K，Lead超$350K；韩国KAIST/SNU博士起薪₩70M-₩90M（约$52K-$67K），但购买力平价后接近美国中位；中国头部企业应届¥40W-¥60W，资深¥80W-¥150W。核心壁垒不是调参，而是对物理仿真、触觉反馈与多模态对齐的深度理解，以及从仿真到实机的迁移工程能力。",
-    "labSpotlight": "美国CMU RI机器人所、MIT CSAIL（Tedrake组）持续领跑；韩国KAIST CAMELab与HUBO人形项目提供全奖免学费，SNU触觉实验室与三星合作紧密；欧洲ETH RSL的ANYmal四足与MPI-IS Tübingen的世界模型组是物理AI圣地；新加坡NUS ARC认知机器人实验室与NTU MARS Lab（NVIDIA Grant）对国际生友好。国内南科大AIM郑晓晨组（AI4MBSE）低显卡焦虑，EPFL直系推荐信与JCR Q1产出是套磁亮点。",
-    "beginnerPath": "今晚就能上手：①在GitHub Codespaces打开harvard-edge/cs249r_book，免费读物理AI卷；②用Genesis仿真平台跑官方“Hello Robot”示例，零算力门槛；③跟Hugging Face LeRobot教程用笔记本摄像头采集简单动作数据。公开课推荐MIT Missing Semester（Shell/Git速成）与d2l.ai动手学深度学习。所有资源免费，无需显卡。",
-    "studentStrategy": "避开纯调参内卷，用最小算力建立“仿真-控制-部署”全栈手感：从Genesis或MuJoCo MJX跑通一个抓取任务，记录仿真到实机的误差来源，写成技术博客。长期复利在于掌握物理直觉与工程排错能力，而非追逐最新模型。每周投入5小时，一学期即可形成差异化作品集。"
+    "productAndCommercial": "物理AI产品正从Demo走向量产：Figure AI估值$39B、Physical Intelligence $20B，NVIDIA Physical AI年化$25B。商业落地聚焦工业巡检、物流分拣与家庭服务，人形机器人全球均价降至$29.6K，2026 H1智元出货8600台（39.5%）、宇树5600台（25.7%）。ROI关键在灵巧手占BOM 20-30%与矿山防爆巡检10-18个月回本。",
+    "techSummary": "世界模型与VLA（视觉-语言-动作）模型成为拐点：Isaac Lab、Genesis、MuJoCo MJX降低仿真到现实迁移成本；LoopDrive用循环Transformer压缩端到端自动驾驶算力；VLA失败预测提升可靠性。产业链上，仿真平台与数据闭环工具链价值凸显，云边协同推理需求上升。",
+    "roleInsight": "高附加值岗位：世界模型算法工程师、VLA研究员、仿真系统工程师。美国应届$150-200K、资深$250-400K；韩国KAIST/SNU博士起薪₩70-100M（约$55-75K），大厂资深₩150M+；中国应届总包¥60-120万，资深¥150-300万，Lead¥300万+。核心壁垒：物理直觉+大规模仿真+真机部署闭环经验。",
+    "labSpotlight": "美国CMU RI（机器人第一）、MIT CSAIL（Tedrake）、Stanford SAIL；韩国KAIST（HUBO全奖免学费）、SNU；欧洲ETH RSL（ANYmal）、EPFL LASA、MPI-IS；新加坡NUS ARC、NTU MARS Lab（NVIDIA Grant）。套磁切入点：仿真环境贡献、VLA微调复现、开源社区活跃记录。",
+    "beginnerPath": "今晚可做：Hugging Face LeRobot跑通仿真demo；鱼香ROS 2学基础节点；CS249r_book读Physical AI卷；Genesis-world克隆体验。零算力可用Colab免费GPU。先掌握Shell/Git，再逐步深入。",
+    "studentStrategy": "避开纯调参内卷，用最小算力建立复利：深耕一个仿真平台（如Isaac Lab），复现一篇VLA论文并开源，积累真机或高保真仿真数据闭环经验。参与开源社区，用Git规范协作，长期价值远超短期刷榜。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
@@ -43,98 +43,98 @@
     "day": 1,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "今日从零建立终端导航与Git版本控制，为明日闭环反馈与PID物理手感打下工程操作基础。",
+    "connectionHint": "本阶段起点，从终端与Git建立工程习惯，为明日闭环反馈与PID物理手感铺路。",
     "title": "Day 1：终端导航与 Git 版本控制起手式 (Terminal & Git Basics)（中英双语标题）",
     "duration": "约 35–40 分钟 · 中英双语体系",
-    "desc": "从零开始熟悉终端导航与Git版本控制，用生活类比理解文件系统与版本快照，手把手完成首次代码提交，为明日PID闭环反馈铺路。",
+    "desc": "从零开始熟悉Shell终端导航与Git版本控制，建立工程化协作习惯，为后续PID仿真与代码管理打下基础。",
     "terms": [
       {
-        "en": "Terminal (终端)",
-        "cn": "与计算机对话的命令行窗口，像给机器人下指令的遥控器"
+        "en": "Terminal / Shell",
+        "cn": "终端/壳层：用命令行与操作系统交互的界面，是工程师的“驾驶舱”。"
       },
       {
-        "en": "Repository (仓库)",
-        "cn": "Git管理的项目文件夹，自动记录每次修改的历史快照"
+        "en": "Git Repository",
+        "cn": "Git仓库：记录文件每次变化的数据库，像游戏的“存档点”。"
       },
       {
-        "en": "Commit (提交)",
-        "cn": "一次版本快照，相当于游戏存档，可随时回退"
+        "en": "Commit",
+        "cn": "提交：把当前改动打包成一个带说明的快照，是版本控制的基本单元。"
       }
     ],
-    "theory": "终端就像你家的对讲机：你输入命令（如ls），系统回答当前目录有什么文件。路径是地址，/是根目录，~是家目录。Git则是“时光机”：它把每次修改打包成commit快照，存进repository。工作区（working directory）是你正在编辑的文件，暂存区（staging area）是准备存档的缓冲区，本地仓库（local repository）是最终存档柜。理解这三个区域，你就掌握了Git的核心心智模型。",
-    "usageGuide": "打开浏览器访问github.com/codespaces，点击“New codespace”选择空白模板，30秒获得免费Linux终端。在下方终端输入pwd回车，看到/home/...即成功。再输入ls -la，会列出隐藏文件。成功画面：终端显示当前路径与文件列表，无报错。这就是你的零门槛演练场，无需安装任何软件。",
+    "theory": "把终端想象成汽车的方向盘和仪表盘：你用命令（如cd、ls）告诉系统去哪里、看什么。Git则像游戏存档：每次commit保存当前进度，随时可回滚。核心流程：工作区→暂存区（git add）→本地仓库（git commit）→远程（git push）。理解这三个区域，就能避免“改乱了找不回”的焦虑。",
+    "usageGuide": "打开免费在线终端（如replit.com或GitHub Codespaces），或本地打开Terminal。输入pwd显示当前路径，ls列出文件，cd Desktop进入桌面。然后git init创建仓库，echo \"hello\" > test.txt创建文件，git add test.txt暂存，git commit -m \"first commit\"提交。成功画面：终端显示提交记录。",
     "steps": [
-      "【10 min】起步实操：在Codespaces终端依次运行pwd、ls、cd /tmp、mkdir my_first_repo、cd my_first_repo，理解路径切换与目录创建。",
-      "【15 min】核心动手：运行git init初始化仓库，echo \"# My First Repo\" > README.md创建文件，git add README.md暂存，git commit -m \"first commit\"提交，git log查看历史。",
-      "【10 min】复盘记录：运行git status确认工作区干净，用git diff HEAD~1查看上次修改，将命令记录到笔记，并用英文复述“working directory, staging area, repository”三区模型。"
+      "【10 min】起步实操：在终端用pwd、ls、cd、mkdir demo && cd demo熟悉导航，再用git init初始化仓库。",
+      "【15 min】核心动手：创建README.md，用git add .和git commit -m \"init\"完成首次提交；修改文件后git diff查看变化，再提交第二次。",
+      "【10 min】复盘记录：用git log --oneline查看历史，将命令与输出截图保存到笔记，并用英文写下三条关键命令解释。"
     ],
-    "code": "pwd\nls -la\ncd /tmp\nmkdir my_first_repo\ncd my_first_repo\ngit init\necho \"# My First Repo\" > README.md\ngit add README.md\ngit commit -m \"first commit\"\ngit log --oneline\ngit status",
-    "verify": "终端中成功创建my_first_repo仓库，完成一次commit，git log显示提交记录，git status提示working tree clean。"
+    "code": "#!/bin/bash\n# Day1: Terminal & Git Basics\npwd\nls -la\nmkdir -p ~/auto_ws/day1 && cd ~/auto_ws/day1\ngit init\necho \"# My First Repo\" > README.md\ngit add README.md\ngit commit -m \"Initial commit: add README\"\necho \"New line\" >> README.md\ngit diff\ngit add README.md\ngit commit -m \"Update README with new line\"\ngit log --oneline",
+    "verify": "成功在终端完成一次文件创建、两次Git提交，并能用git log看到两条提交记录。"
   },
   "microWin": {
     "title": "Day 1：终端导航与 Git 版本控制起手式 (Terminal & Git Basics)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "从零开始熟悉终端导航与Git版本控制，用生活类比理解文件系统与版本快照，手把手完成首次代码提交，为明日PID闭环反馈铺路。",
-    "code": "pwd\nls -la\ncd /tmp\nmkdir my_first_repo\ncd my_first_repo\ngit init\necho \"# My First Repo\" > README.md\ngit add README.md\ngit commit -m \"first commit\"\ngit log --oneline\ngit status",
-    "verify": "终端中成功创建my_first_repo仓库，完成一次commit，git log显示提交记录，git status提示working tree clean。"
+    "desc": "从零开始熟悉Shell终端导航与Git版本控制，建立工程化协作习惯，为后续PID仿真与代码管理打下基础。",
+    "code": "#!/bin/bash\n# Day1: Terminal & Git Basics\npwd\nls -la\nmkdir -p ~/auto_ws/day1 && cd ~/auto_ws/day1\ngit init\necho \"# My First Repo\" > README.md\ngit add README.md\ngit commit -m \"Initial commit: add README\"\necho \"New line\" >> README.md\ngit diff\ngit add README.md\ngit commit -m \"Update README with new line\"\ngit log --oneline",
+    "verify": "成功在终端完成一次文件创建、两次Git提交，并能用git log看到两条提交记录。"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
-      "shortTitle": "哈佛CS249r开源教材覆盖物理AI",
-      "summary": "哈佛Edge团队开源《机器学习系统》四卷本，新增Agentic AI与Physical AI卷，系统梳理仿真、部署与 scaling 法则，GitHub星标破3万，成为物理AI入门标准教材。",
-      "takeaway": "免费系统教材，物理AI知识栈标准化",
+      "shortTitle": "哈佛CS249r开源机器学习系统教材",
+      "summary": "哈佛Edge团队开源《Machine Learning Systems》四卷本，覆盖基础、扩展、Agentic AI与Physical AI，3万星，系统化学习物理AI工程栈。",
+      "takeaway": "免费系统教材，物理AI必读",
       "url": "https://github.com/harvard-edge/cs249r_book"
     },
     {
       "type": "商业落地",
-      "shortTitle": "Genesis开源仿真平台星标破3万",
-      "summary": "Genesis发布通用机器人仿真平台，支持刚体、流体与触觉渲染，零成本在笔记本运行百万次并行仿真，大幅降低物理AI策略训练门槛，社区贡献者超500人。",
-      "takeaway": "仿真平民化，策略训练成本骤降",
-      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
-    },
-    {
-      "type": "商业与社区",
-      "shortTitle": "物理AI的锯齿前沿长出身体",
-      "summary": "Fortune报道物理AI正复制语言模型的“锯齿前沿”路径：能力突进与落地瓶颈并存，仓储与制造成为首批规模化场景，但泛化能力仍是商业化的最大变量。",
-      "takeaway": "能力跃迁与落地瓶颈并存，场景为王",
+      "shortTitle": "锯齿前沿长出身体：物理AI商业化",
+      "summary": "Fortune报道物理AI正跨越“锯齿前沿”，从数字世界进入实体机器人，工业与物流场景率先规模化，但可靠性仍是落地瓶颈。",
+      "takeaway": "物理AI落地加速，可靠性是关键",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
     },
     {
-      "type": "岗位薪资",
-      "shortTitle": "人形机器人行业采用与销售机会图谱",
-      "summary": "MarketsandMarkets报告指出汽车、电子、物流为人形机器人前三大采用行业，2026年全球销售额预计破$120亿，系统集成与运维岗位需求年增45%，薪资溢价显著。",
-      "takeaway": "集成与运维岗需求激增，薪资溢价",
+      "type": "商业与社区",
+      "shortTitle": "人形机器人行业采用与销售机会",
+      "summary": "MarketsandMarkets分析人形机器人采用行业：汽车、电子、物流为早期买家，销售机会集中在灵巧操作与高危巡检，成本下降推动渗透。",
+      "takeaway": "汽车电子物流先行，灵巧手价值高",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSkpzTmV3YW9JY2dBN0lLdEtFR3dmVldGeUFPWlhjSGN0TzdCaFAtRmZTQ3diNkhpb2ZVREx2Z0FfS01TNzhpM3FrdjBsU2VTbkZGcEg4MjFLRGV4dWhDRUdkOFA5RThOQWhFd000NWU4bXplN2k4eWltakFoTFBWRGQ1b19TLTlpbXN6OG9ZOA?oc=5"
     },
     {
+      "type": "岗位薪资",
+      "shortTitle": "物理AI算法岗中美韩薪资对比",
+      "summary": "美国应届$150-200K、资深$250-400K；韩国KAIST博士起薪$55-75K；中国应届¥60-120万，资深¥150-300万。核心壁垒：仿真+真机闭环经验。",
+      "takeaway": "中美薪资领先，仿真闭环经验最值钱",
+      "url": "https://github.com/harvard-edge/cs249r_book"
+    },
+    {
       "type": "学术论文",
-      "shortTitle": "LoopDrive：选择性循环Transformer端到端自动驾驶",
-      "summary": "LoopDrive提出选择性循环Transformer架构，在端到端自动驾驶中动态复用计算层，以更少参数实现感知-决策联合优化，为物理AI实时推理提供轻量化新思路。",
-      "takeaway": "动态循环复用，端到端驾驶更轻量",
+      "shortTitle": "LoopDrive：循环Transformer端到端自动驾驶",
+      "summary": "LoopDrive用选择性循环Transformer压缩端到端自动驾驶模型，在有限算力下提升感知-规划闭环性能，为物理AI轻量化提供新思路。",
+      "takeaway": "循环结构降算力，端到端更高效",
       "url": "http://arxiv.org/abs/2612.06316v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "VLA模型内省特征预测失败",
-      "summary": "论文提出内省特征（Introspective Features）用于视觉-语言-动作模型的失败预测，在机器人抓取任务中提前0.5秒预警失败，准确率提升18%，增强物理AI安全部署能力。",
-      "takeaway": "内省特征让VLA模型学会“知错”",
-      "url": "http://arxiv.org/abs/2612.06308v1"
+      "shortTitle": "Genesis：通用机器人仿真平台开源",
+      "summary": "Genesis-world开源仿真平台，支持通用机器人学习与具身AI，3万星，降低仿真到现实迁移门槛，生态快速扩张。",
+      "takeaway": "开源仿真降低门槛，生态加速",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "为什么机器人走路像喝醉？PID的百年纠偏史",
-    "triviaBody": "1922年，一艘美国军舰因舵手反应滞后而偏航，工程师将“比例-积分-微分”思想引入舵机控制，让船自动纠偏。PID三个字母分别对应：P看当前误差，I累积历史误差，D预测未来趋势。今天你的人形机器人保持平衡，底层仍是这套百年前的反馈魔法，只是采样率从秒级提到了毫秒级。",
-    "skillTag": "工程思维",
-    "skillTitle": "用终端别名（alias）把重复命令压缩成两个字母",
-    "skillBody": "在~/.bashrc末尾添加alias gs='git status'和alias gc='git commit -m'，运行source ~/.bashrc生效。以后查状态敲gs，提交敲gc \"msg\"，每天省下上百次击键。工程效率藏在细节里，从第一天就养成自动化习惯。",
-    "quizQ": "Git中暂存区（staging area）的作用是什么？",
-    "quizA": "暂存区是工作区与仓库之间的缓冲区，让你选择性地把修改打包进下一次commit，相当于存档前先挑拣要保存的物品。"
+    "triviaTitle": "为什么机器人走路像喝醉？PID的百年乌龙",
+    "triviaBody": "1922年，美国海军工程师Minorsky观察舵手修正航向，发现人总在偏差出现后才动作，于是提出比例控制。但纯比例会震荡，加入微分（预测趋势）和积分（消除累积误差）才稳。今天机器人步态控制仍用PID，只是参数调校像调酒——多一分抖，少一分倒。",
+    "skillTag": "科研习惯",
+    "skillTitle": "用Git分支做实验隔离（Branch for Experiments）",
+    "skillBody": "每次尝试新想法前，用git checkout -b exp/xxx创建独立分支，失败可一键丢弃，成功再合并。保持主分支干净，实验记录清晰，避免“改崩了回不去”的焦虑。",
+    "quizQ": "Git中哪个命令可以查看当前分支的提交历史？",
+    "quizA": "git log --oneline --graph 可图形化查看当前分支历史，加--all看所有分支。"
   },
-  "quote": "物理AI的浪潮不需要你一夜学会游泳，先学会在终端里站稳，再让版本控制记住你每一步的成长。",
-  "tip": "如果今天只完成了终端导航，也值得给自己一个赞。Git的commit可以回退，学习节奏也可以——累了就合上电脑，明天PID的反馈魔法还在等你。",
+  "quote": "真正的工程能力，是在混乱中建立秩序，而不是等待完美条件。",
+  "tip": "每学习25分钟，起身远眺5分钟。今日目标不是记住所有命令，而是建立“终端+Git”的肌肉记忆。完不成全部步骤？只做第一步也算胜利。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-07 03:14:13 +08:00",
+  "updated_at_bjt": "2026-12-07 06:04:11 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
