@@ -37,6 +37,7 @@ jobs:
 
       - name: Call LLM API to generate tonight's 36-min edition
         env:
+          # 推荐：在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中配置通义千问 DASHSCOPE_API_KEY
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           DASHSCOPE_BASE_URL: ${{ secrets.DASHSCOPE_BASE_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -44,6 +45,7 @@ jobs:
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           TOPIC_FOCUS: ${{ github.event.inputs.topic_focus }}
+          DIFFICULTY_LEVEL: ${{ vars.DIFFICULTY_LEVEL || 'Lv1' }}
         run: python3 scripts/generate_daily_edition.py
 
       - name: Commit updated daily_edition.json & archive
@@ -64,4 +66,4 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4  
+        uses: actions/deploy-pages@v4
