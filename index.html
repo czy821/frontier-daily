@@ -35,8 +35,21 @@
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      letter-spacing: 0.015em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0.025em;
+    }
+    pre, code, .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
+      letter-spacing: 0;
     }
     .surface-card {
       background-color: var(--bg-card);
@@ -73,18 +86,75 @@
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .kaiti-reading {
-      font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "BiauKai", Georgia, serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
       letter-spacing: 0.02em;
     }
     .kaiti-reading-body {
-      font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "BiauKai", Georgia, serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
       font-size: 15.5px;
-      line-height: 1.9;
-      letter-spacing: 0.025em;
-      color: #1F2937;
+      line-height: 1.88;
+      letter-spacing: 0.02em;
+      color: #1A202C;
     }
     html.dark .kaiti-reading-body {
       color: #E2E8F0;
+    }
+    /* Liquid Glass Shimmer Effect for 6 Distilled Intelligence Tiles */
+    @keyframes glassShimmer {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .glass-shimmer-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.78), rgba(248,246,240,0.58));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(197, 143, 75, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 6px 20px -10px rgba(13, 19, 29, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    html.dark .glass-shimmer-card {
+      background: linear-gradient(135deg, rgba(27,39,58,0.76), rgba(15,23,42,0.58));
+      border: 1px solid rgba(212, 161, 94, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+    }
+    .glass-shimmer-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      border-radius: inherit;
+      background: linear-gradient(120deg, rgba(22,78,74,0.15), rgba(197,143,75,0.65), rgba(45,212,191,0.55), rgba(197,143,75,0.2));
+      background-size: 240% 240%;
+      animation: glassShimmer 6s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-shimmer-card:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 12px 28px -10px rgba(22, 78, 74, 0.28);
+    }
+    .glass-icon-orb {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.65), 0 4px 12px -2px rgba(13,19,29,0.22);
+    }
+    .glass-icon-orb::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -40%;
+      width: 180%;
+      height: 180%;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
+      transform: rotate(25deg);
+      animation: glassShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -3112,27 +3182,62 @@ print("最终闭环状态:", state["summary"])`,
           });
         });
 
-        const signals = Array.isArray(ed.liveSignals) && ed.liveSignals.length > 0
-          ? ed.liveSignals
-          : (ed.latestArxiv && ed.latestArxiv.title ? [{ type: '学术论文', title: ed.latestArxiv.title, url: ed.latestArxiv.url }] : []);
+        const rawSignals = (Array.isArray(ed.distilledSignals) && ed.distilledSignals.length > 0)
+          ? ed.distilledSignals
+          : (Array.isArray(ed.liveSignals) && ed.liveSignals.length > 0
+            ? ed.liveSignals
+            : (ed.latestArxiv && ed.latestArxiv.title ? [{ type: '学术论文', title: ed.latestArxiv.title, url: ed.latestArxiv.url }] : []));
+
+        const signals = rawSignals.slice(0, 6);
+
+        const glassThemeForType = (t) => {
+          const s = String(t || '');
+          if (s.includes('产品')) return { icon: 'cpu', orb: 'from-emerald-600/90 to-teal-500/80 text-white' };
+          if (s.includes('商业') || s.includes('落地')) return { icon: 'trending-up', orb: 'from-amber-600/90 to-orange-500/80 text-white' };
+          if (s.includes('岗位') || s.includes('薪资')) return { icon: 'briefcase', orb: 'from-blue-600/90 to-indigo-500/80 text-white' };
+          if (s.includes('论文') || s.includes('学术')) return { icon: 'book-open', orb: 'from-violet-600/90 to-purple-500/80 text-white' };
+          if (s.includes('高校') || s.includes('实验室')) return { icon: 'graduation-cap', orb: 'from-cyan-600/90 to-teal-600/80 text-white' };
+          return { icon: 'sparkles', orb: 'from-slate-700/90 to-amber-600/80 text-white' };
+        };
 
         if (signals.length > 0) {
           papersRow.classList.remove('hidden');
           papersRow.innerHTML = `
-            <div class="text-xs font-bold accent-bronze">多源实时情报速递（前沿产品 · 商业落地 · 岗位薪资 · 学术论文）：</div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold accent-bronze">六大流光情报精粹（AI 已剔除噪音、直出核心干货，无需逐个点开网页）：</div>
+              <span class="text-[11px] text-muted-custom">点击 ☆ 可永久收藏单条精粹</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               ${signals.map((s, idx) => {
-                const sid = makeSnippetId(ed.date, 'liveSignal', `${idx}_${s.title}`);
+                const sid = makeSnippetId(ed.date, 'liveSignal', `${idx}_${s.shortTitle || s.title}`);
                 const saved = Boolean(permanentSnippets[sid]);
+                const theme = glassThemeForType(s.type);
+                const headline = s.shortTitle || s.title || '前沿情报精粹';
+                const summary = s.summary || (s.title && s.shortTitle ? s.title : '点击右下角溯源查看原始条目，或结合上方六维深读卡片吸收核心要点。');
+                const takeaway = s.takeaway || '';
                 return `
-                  <div class="flex items-start justify-between gap-2 p-2 rounded-lg surface-soft hover:border-amber-600/50 text-xs transition-colors">
-                    <a href="${s.url || '#'}" target="_blank" rel="noopener noreferrer" class="flex items-start gap-2 min-w-0 flex-1">
-                      <span class="px-1.5 py-0.5 rounded bg-[#0D131D] text-amber-300 text-[10px] font-bold shrink-0">${s.type || '资讯'}</span>
-                      <span class="leading-snug underline decoration-dotted">${s.title}</span>
-                    </a>
-                    <button type="button" data-ls-idx="${idx}" class="ls-fav-btn px-1.5 py-0.5 rounded text-[11px] font-semibold shrink-0 cursor-pointer ${
-                      saved ? 'bg-amber-600/20 accent-bronze' : 'surface-card text-muted-custom hover:text-amber-600'
-                    }" title="${saved ? '已永久收藏' : '永久收藏此情报'}">${saved ? '★' : '☆'}</button>
+                  <div class="glass-shimmer-card rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
+                    <div class="space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <div class="glass-icon-orb w-9 h-9 rounded-xl bg-gradient-to-br ${theme.orb} flex items-center justify-center shrink-0">
+                            <i data-lucide="${theme.icon}" class="w-4 h-4"></i>
+                          </div>
+                          <div class="min-w-0">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-[#0D131D]/85 text-amber-300 text-[10px] font-bold">${s.type || '情报'}</span>
+                            <h4 class="kaiti-reading font-bold text-sm leading-snug mt-0.5 line-clamp-2">${headline}</h4>
+                          </div>
+                        </div>
+                        <button type="button" data-ls-idx="${idx}" class="ls-fav-btn px-1.5 py-0.5 rounded text-[11px] font-semibold shrink-0 cursor-pointer ${
+                          saved ? 'bg-amber-600/20 accent-bronze' : 'surface-card text-muted-custom hover:text-amber-600'
+                        }" title="${saved ? '已永久收藏' : '永久收藏此精粹'}">${saved ? '★' : '☆'}</button>
+                      </div>
+                      <p class="kaiti-reading-body text-[13.5px] leading-relaxed">${summary}</p>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--border-soft)] flex items-center justify-between gap-2 text-[11px]">
+                      <span class="accent-jade font-medium truncate">${takeaway || '已提炼核心要点'}</span>
+                      ${s.url ? `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-muted-custom hover:underline">溯源 ↗</a>` : ''}
+                    </div>
                   </div>
                 `;
               }).join('')}
@@ -3140,19 +3245,22 @@ print("最终闭环状态:", state["summary"])`,
           `;
           papersRow.querySelectorAll('.ls-fav-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const s = signals[Number(btn.getAttribute('data-ls-idx'))];
+              const idx = Number(btn.getAttribute('data-ls-idx'));
+              const s = signals[idx];
               if (!s) return;
+              const headline = s.shortTitle || s.title || '前沿情报精粹';
               togglePermanentSnippet({
-                id: makeSnippetId(ed.date, 'liveSignal', `${btn.getAttribute('data-ls-idx')}_${s.title}`),
+                id: makeSnippetId(ed.date, 'liveSignal', `${idx}_${headline}`),
                 date: ed.date,
                 category: '实时情报',
-                title: `[${s.type || '资讯'}] ${s.title}`,
-                body: `来源日期：${ed.date} ${ed.issue || ''}`,
+                title: `[${s.type || '情报'}] ${headline}`,
+                body: `${s.summary || ''}${s.takeaway ? '\n核心价值：' + s.takeaway : ''}`,
                 url: s.url || ''
               });
               renderLiveDeepDive(ed);
             });
           });
+          if (window.lucide) lucide.createIcons();
         } else {
           papersRow.classList.add('hidden');
         }
@@ -3298,6 +3406,14 @@ print("最终闭环状态:", state["summary"])`,
     "code": "与 sprint.code 保持一致",
     "verify": "与 sprint.verify 保持一致"
   },
+  "distilledSignals": [
+    {"type": "前沿产品", "shortTitle": "10-16字中文精炼标题", "summary": "40-60字直接概括核心干货，无需点链接即可吸收", "takeaway": "15字核心结论", "url": ""},
+    {"type": "商业落地", "shortTitle": "10-16字中文精炼标题", "summary": "40-60字直接概括商业化/ROI核心信息", "takeaway": "15字核心结论", "url": ""},
+    {"type": "岗位薪资", "shortTitle": "10-16字中文精炼标题", "summary": "40-60字直接概括高附加值岗位与技能趋势", "takeaway": "15字核心结论", "url": ""},
+    {"type": "高校前沿", "shortTitle": "10-16字中文精炼标题", "summary": "40-60字直接概括美/韩/欧/新顶级实验室动态", "takeaway": "15字核心结论", "url": ""},
+    {"type": "学术论文", "shortTitle": "10-16字中文精炼标题", "summary": "40-60字用大白话概括最新论文核心创新", "takeaway": "15字核心结论", "url": ""},
+    {"type": "生态标准", "shortTitle": "10-16字中文精炼标题", "summary": "40-60字概括开源框架或协议标准更新", "takeaway": "15字核心结论", "url": ""}
+  ],
   "quote": "一句温暖有力的反信息焦虑金句",
   "tip": "60-90 字的心理减压与止损休息提示"
 }`;
@@ -3718,6 +3834,10 @@ print("最终闭环状态:", state["summary"])`,
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      if (typeof Chart !== 'undefined') {
+        Chart.defaults.font.family = '"Inter", -apple-system, "Segoe UI", "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", serif';
+        Chart.defaults.font.size = 13;
+      }
       loadState();
       loadApiConfig();
       loadVaultStorage();
