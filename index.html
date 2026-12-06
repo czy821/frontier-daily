@@ -439,28 +439,75 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Technical Positive Feedback: 15-min Micro-Win -->
+        <!-- Structured Multi-Day Sprint Studio (Replaces fragmented 1-off snippets) -->
         <div class="lg:col-span-7 surface-soft rounded-xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-900/15 dark:bg-teal-400/15 accent-jade text-xs font-bold">
-              <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-              技术正向反馈 · 今日最小可验证交付
-            </span>
-            <div class="flex items-center gap-2">
-              <span id="microWinDuration" class="text-xs text-muted-custom font-medium">约 15 分钟 · ¥0 预算</span>
-              <button id="favMicroWinBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-card text-[11px] font-semibold hover:border-amber-600/50 cursor-pointer" title="永久收藏此微交付">
+          <!-- 4 Structured Learning Track Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-soft)]">
+            <div class="flex flex-wrap items-center gap-1.5" id="sprintModeTabs">
+              <button type="button" data-sprint-mode="live" class="sprint-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0D131D] text-amber-300 dark:bg-amber-600 dark:text-white cursor-pointer">今日主线</button>
+              <button type="button" data-sprint-mode="tool" class="sprint-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium surface-card cursor-pointer">实用工具·5天</button>
+              <button type="button" data-sprint-mode="project" class="sprint-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium surface-card cursor-pointer">项目复现·10天</button>
+              <button type="button" data-sprint-mode="opensource" class="sprint-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium surface-card cursor-pointer">开源解剖·5天</button>
+              <button type="button" data-sprint-mode="skill" class="sprint-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium surface-card cursor-pointer">核心技能·5天</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="difficultyLevelSelect" aria-label="成长难度阶段" class="px-2 py-1 rounded-lg surface-card text-[11px] font-semibold accent-jade cursor-pointer" title="按你的真实进度循序渐进提升难度">
+                <option value="Lv1">🌱 Lv.1 小白入门（重原理+手把手）</option>
+                <option value="Lv2">🌿 Lv.2 基础实战（独立跑通）</option>
+                <option value="Lv3">🌳 Lv.3 系统进阶（工程优化）</option>
+                <option value="Lv4">🏔️ Lv.4 顶级精通（顶会/架构）</option>
+              </select>
+              <span id="microWinDuration" class="text-xs text-muted-custom font-medium">约 15 分钟</span>
+              <button id="favMicroWinBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-card text-[11px] font-semibold hover:border-amber-600/50 cursor-pointer" title="永久收藏本节冲刺">
                 <i data-lucide="star" class="w-3 h-3 accent-bronze"></i>
                 <span id="favMicroWinLabel">收藏</span>
               </button>
             </div>
           </div>
 
-          <div>
-            <h3 id="microWinTitle" class="text-lg font-bold"></h3>
-            <p id="microWinDesc" class="text-sm text-muted-custom mt-1 leading-relaxed"></p>
+          <!-- Series Header & Interactive Day Stepper -->
+          <div class="surface-card rounded-xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="sprintTypeBadge" class="px-2 py-0.5 rounded-md bg-emerald-900/15 dark:bg-teal-400/15 accent-jade text-[11px] font-bold">体系化连载</span>
+                <span id="sprintLangBadge" class="px-2 py-0.5 rounded-md bg-amber-600/15 accent-bronze text-[11px] font-mono font-bold">多语言工具</span>
+                <span id="sprintSeriesTitle" class="text-xs sm:text-sm font-bold"></span>
+              </div>
+              <span id="sprintDayCounter" class="text-xs font-bold accent-bronze tabular-nums">Day 1 / 5</span>
+            </div>
+            <div id="sprintDayPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            <div class="text-[11px] text-muted-custom flex flex-wrap items-center justify-between gap-1">
+              <span id="sprintFinalGoal"></span>
+              <span id="sprintConnectionHint" class="accent-jade font-medium"></span>
+            </div>
           </div>
 
-          <div class="rounded-xl bg-[#0D131D] text-slate-100 p-4 text-xs font-mono overflow-x-auto relative">
+          <!-- Current Day Focused Content -->
+          <div class="space-y-2">
+            <h3 id="microWinTitle" class="kaiti-reading text-lg font-bold"></h3>
+            <p id="microWinDesc" class="kaiti-reading-body text-sm"></p>
+          </div>
+
+          <!-- Beginner-Friendly Theory + Hands-on Usage Guide (Strictly within 15 min) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="sprintTheoryBox" class="surface-card rounded-xl p-3.5 space-y-1.5 border-l-3 border-emerald-700/60">
+              <div class="flex items-center justify-between text-xs font-bold accent-jade">
+                <span>① 大白话原理补充（约 3 分钟）</span>
+                <span id="sprintLevelTag" class="px-1.5 py-0.5 rounded bg-emerald-900/10 dark:bg-teal-400/15 text-[10px]">Lv.1 入门</span>
+              </div>
+              <p id="sprintTheoryText" class="kaiti-reading-body text-[14px] leading-relaxed"></p>
+            </div>
+            <div id="sprintUsageBox" class="surface-card rounded-xl p-3.5 space-y-1.5 border-l-3 border-amber-600/60">
+              <div class="text-xs font-bold accent-bronze">② 手把手零门槛使用教学（约 5 分钟）</div>
+              <p id="sprintUsageText" class="text-xs sm:text-[13px] text-muted-custom leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Structured Action Steps (Not just raw code) -->
+          <div id="sprintActionSteps" class="space-y-1.5"></div>
+
+          <!-- Optional Command / Code / Architecture Box -->
+          <div id="microWinCodeWrap" class="rounded-xl bg-[#0D131D] text-slate-100 p-4 text-xs font-mono overflow-x-auto relative">
             <button id="copySnippetBtn" type="button" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] text-slate-100 font-sans cursor-pointer">
               复制代码
             </button>
@@ -469,7 +516,7 @@
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
             <div class="text-xs text-muted-custom">
-              <strong class="text-[var(--text-main)]">验收标准：</strong>
+              <strong class="text-[var(--text-main)]">今日产出/验收：</strong>
               <span id="microWinVerify"></span>
             </div>
             <button id="completeMicroWinBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#164E4A] hover:bg-[#113d3a] text-white text-sm font-semibold shadow-sm cursor-pointer">
@@ -1210,6 +1257,390 @@ permissions:
       }
     ];
 
+    // =========================================================================
+    // 1B. STRUCTURED MULTI-DAY SPRINTS (Tool / Mini-Project / Open-Source / Core Skill)
+    // =========================================================================
+    const SPRINT_CURRICULUM = {
+  "tool": {
+    "typeLabel": "跨产业实用工具 · 5 天连载",
+    "seriesTitle": "四大产业硬核工具链速通：硬件仿真 × 物理建模 × 协议 × 图谱 × 高速分析",
+    "finalGoal": "终极成果：亲手摸透 5 种不同细分产业的主流工程语言与工具，彻底跳出单一脚本视野",
+    "days": [
+      {
+        "day": 1,
+        "lang": "SystemVerilog · Verilator",
+        "title": "Day 1（芯片与存算域）：用 SystemVerilog 写一个存算乘加单元 (MAC)",
+        "duration": "约 12 分钟 · 硬件描述语言",
+        "desc": "AI 内存与存算一体岗位的通用语言不是 Python，而是 SystemVerilog。今天用 12 行同步逻辑理解时钟上升沿如何完成一次 INT8 乘加累加。",
+        "steps": [
+          "区分组合逻辑（always_comb）与时序寄存器（always_ff @(posedge clk)）",
+          "看懂下方 8-bit 乘加器如何在一个时钟周期内更新累加器 acc",
+          "了解开源高速仿真器 Verilator 如何把 SystemVerilog 直接编译验证"
+        ],
+        "code": "module cim_mac (\n  input  logic        clk, rst_n,\n  input  logic signed [7:0]  a, w,\n  output logic signed [19:0] acc\n);\n  always_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) acc <= '0;\n    else        acc <= acc + a * w;\n  end\nendmodule",
+        "verify": "用自己的话解释为什么硬件电路需要时钟上升沿（posedge clk）来锁存累加结果。"
+      },
+      {
+        "day": 2,
+        "lang": "MJCF XML · MuJoCo",
+        "title": "Day 2（物理AI与机器人域）：用 MJCF XML 搭建机械臂物理世界",
+        "duration": "约 12 分钟 · 物理场景建模",
+        "desc": "在 MuJoCo、Isaac Lab 等顶级物理引擎中，机器人结构由声明式 XML（URDF/MJCF）或 USD 定义。掌握它就能自由修改连杆质量、关节阻尼与执行器力矩。",
+        "steps": [
+          "识别 <worldbody> 中的层级嵌套：父连杆 link1 内部嵌套子连杆 link2",
+          "看懂 <joint type=\"hinge\" axis=\"0 1 0\"> 定义的旋转轴与阻尼属性",
+          "尝试把 <geom> 的长度与质量参数调整为更接近桌面级开源臂 SO-101"
+        ],
+        "code": "<mujoco model=\"two_link_arm\">\n  <worldbody>\n    <body name=\"link1\" pos=\"0 0 0.5\">\n      <joint name=\"j1\" type=\"hinge\" axis=\"0 1 0\" damping=\"0.2\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0.4 0 0\" size=\"0.03\" mass=\"0.8\"/>\n      <body name=\"link2\" pos=\"0.4 0 0\">\n        <joint name=\"j2\" type=\"hinge\" axis=\"0 1 0\" damping=\"0.15\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0.35 0 0\" size=\"0.025\" mass=\"0.5\"/>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
+        "verify": "能指出父子 <body> 嵌套如何自然决定运动学树（Kinematic Tree），并可直接在 MuJoCo Viewer 拖入预览。"
+      },
+      {
+        "day": 3,
+        "lang": "TypeScript · MCP SDK",
+        "title": "Day 3（多智能体域）：用 TypeScript 定义强类型 MCP 工具契约",
+        "duration": "约 12 分钟 · Agent 生态标准",
+        "desc": "MCP（Model Context Protocol）官方生态与前端/云原生 Agent 平台大量采用 TypeScript。强类型接口（Interface + Zod 校验）能让大模型调用工具时参数零出错。",
+        "steps": [
+          "阅读 TypeScript 的 interface 如何把输入参数约束在编译期",
+          "理解 MCP Tool 注册的三大要素：工具名、参数 Schema、异步执行函数",
+          "对比强类型契约与弱类型字典在多智能体协作中的排错效率差异"
+        ],
+        "code": "interface RobotTaskInput {\n  armId: 'left' | 'right';\n  targetPoseMm: [number, number, number];\n  maxForceN: number;\n}\n\nexport async function dispatchPickTool(input: RobotTaskInput) {\n  if (input.maxForceN > 30) throw new Error('超出安全力控阈值');\n  return { status: 'queued', arm: input.armId, pose: input.targetPoseMm };\n}",
+        "verify": "看懂联合类型 'left' | 'right' 与安全阈值守卫如何防止大模型幻觉下发危险指令。"
+      },
+      {
+        "day": 4,
+        "lang": "SysML v2 & Cypher",
+        "title": "Day 4（认知数字孪生域）：SysML v2 系统建模 + Neo4j Cypher 因果追溯",
+        "duration": "约 15 分钟 · 工业本体与图数据库",
+        "desc": "在南科大 AI4DESE 与欧陆 EPFL/空客数字主线中，SysML v2 文本建模和图数据库查询语言 Cypher 是零显卡焦虑科研的黄金组合。",
+        "steps": [
+          "阅读上半段 SysML v2 代码如何声明低空飞行器飞控与电驱的物理端口",
+          "阅读下半段 Neo4j Cypher 图查询如何沿着 CAUSES 关系秒级定位故障根因",
+          "思考为什么图查询比纯向量检索更适合高可靠工业装备运维"
+        ],
+        "code": "// 1. SysML v2 文本建模：定义飞控与电机约束\npart def MotorActuator {\n  attribute maxTempC : Real = 85.0;\n  port powerIn : PowerPort;\n}\n\n// 2. Neo4j Cypher 图查询：沿工业本体溯源异常根因\nMATCH (root:Component)-[:CAUSES*1..3]->(fault:Anomaly {name: 'TorqueDrop'})\nRETURN root.name AS 根因部件, length(p) AS 传导跳数;",
+        "verify": "能用 2 句话说明 SysML v2 负责“严谨定义结构”，Cypher 负责“图谱因果推理”。"
+      },
+      {
+        "day": 5,
+        "lang": "SQL · DuckDB",
+        "title": "Day 5（跨产业数据工程）：用 DuckDB SQL 毫秒分析百万行机器人 Parquet 日志",
+        "duration": "约 12 分钟 · 现代分析引擎",
+        "desc": "LeRobot 与自动驾驶/具身数据集普遍采用 Parquet 列式存储。无需写复杂循环，一条嵌入式 DuckDB SQL 就能直接在本地零内存爆炸完成高频力矩异常统计。",
+        "steps": [
+          "理解 Parquet 列式存储为何只读取你查询的那 2 列，速度远超 CSV",
+          "看懂下方 SQL 如何按 episode_id 聚合抓取成功率与峰值力矩",
+          "将 DuckDB 加入你的实验数据分析工具箱，5 分钟出论文统计表"
+        ],
+        "code": "-- 直接查询本地 Parquet 具身轨迹文件，无需建库导入\nSELECT\n  episode_id,\n  COUNT(*) AS total_frames,\n  ROUND(MAX(ABS(joint_torque_nm)), 2) AS peak_torque,\n  AVG(CASE WHEN grip_force > 2.5 THEN 1.0 ELSE 0.0 END) AS contact_ratio\nFROM 'lerobot_so101_episodes/*.parquet'\nGROUP BY episode_id\nHAVING peak_torque > 12.0\nORDER BY peak_torque DESC LIMIT 10;",
+        "verify": "理解 DuckDB 直接查询 Parquet 文件的零导入工作流，完成本周 5 种跨产业语言工具闭环！"
+      }
+    ]
+  },
+  "project": {
+    "typeLabel": "多语言微项目复现 · 10 天连载",
+    "seriesTitle": "从零搭建「工业机器人 × 多智能体」数字孪生监控原型（跨语言全栈）",
+    "finalGoal": "终极成果：融合 MJCF 建模 + TypeScript MCP 网关 + DuckDB SQL 日志分析 + Rust/Shell 压测的简历级作品",
+    "days": [
+      {
+        "day": 1,
+        "lang": "Mermaid · 系统架构",
+        "title": "Day 1：用架构图定义“感知 → 图谱 → 决策 → 执行”四层解耦边界",
+        "duration": "约 12 分钟 · 架构设计",
+        "desc": "真实产业系统很少只用一种语言。今天用 Mermaid 画出四层契约：物理仿真用 MJCF、协议网关用 TypeScript/JSON-RPC、日志分析用 DuckDB SQL、自动化用 YAML。",
+        "steps": [
+          "明确四层之间只通过标准 JSON 与 Parquet 文件交换数据",
+          "标注安全红线：所有机械臂指令必须经过力控上限校验层",
+          "把架构图写入项目 README.md 第一节"
+        ],
+        "code": "graph LR\n  A[MJCF 物理仿真] -->|Parquet 日志| B[DuckDB SQL 分析]\n  B -->|异常事件 JSON| C[TypeScript MCP 网关]\n  C -->|安全校验后指令| A",
+        "verify": "完成项目 README 架构图，理清各语言模块各司其职的原因。"
+      },
+      {
+        "day": 2,
+        "lang": "MJCF XML · 仿真",
+        "title": "Day 2：编写带力矩传感器的机械臂 MJCF 模型文件",
+        "duration": "约 15 分钟 · 物理底座",
+        "desc": "为项目定义真实的物理仿真对象，在 XML 中显式声明 <actuator> 电机与 <sensor> 力矩传感器，为后续日志采集打底。",
+        "steps": [
+          "在 `sim/arm.xml` 中定义 2 自由度机械臂与地面碰撞体",
+          "添加 `<motor>` 执行器与 `<torque>` 传感器标签",
+          "核对质量与阻尼参数符合物理常识"
+        ],
+        "code": "<actuator>\n  <motor name=\"m1\" joint=\"j1\" gear=\"50\" ctrllimited=\"true\" ctrlrange=\"-1 1\"/>\n</actuator>\n<sensor>\n  <actuatorfrc name=\"m1_torque\" actuator=\"m1\"/>\n</sensor>",
+        "verify": "完成 `sim/arm.xml` 且 XML 标签闭合无语法错误。"
+      },
+      {
+        "day": 3,
+        "lang": "JSON Schema · 契约",
+        "title": "Day 3：用 JSON Schema 定义跨语言通用遥测数据契约",
+        "duration": "约 12 分钟 · 接口规范",
+        "desc": "跨语言协作不翻车的秘诀是“先定 Schema”。用标准 JSON Schema 锁定每帧遥测字段的名称、类型和取值范围。",
+        "steps": [
+          "在 `schemas/telemetry.schema.json` 定义时间戳、关节角、力矩与状态码",
+          "设定 `torque_nm` 的安全告警阈值字段",
+          "理解为何 Schema 可同时自动生成 TypeScript 与 Rust 类型"
+        ],
+        "code": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"required\": [\"ts_ms\", \"joint_rad\", \"torque_nm\"],\n  \"properties\": {\n    \"ts_ms\": { \"type\": \"integer\" },\n    \"joint_rad\": { \"type\": \"number\" },\n    \"torque_nm\": { \"type\": \"number\", \"maximum\": 25.0 }\n  }\n}",
+        "verify": "写好 `telemetry.schema.json`，明确所有必需字段与上限约束。"
+      },
+      {
+        "day": 4,
+        "lang": "SQL · DuckDB",
+        "title": "Day 4：编写 SQL 异常检测视图，自动筛出过载与抖动帧",
+        "duration": "约 12 分钟 · 数据分析",
+        "desc": "不用写冗长循环脚本，用一条 SQL 窗口函数 `LAG()` 计算相邻帧力矩突变斜率，瞬间揪出机械碰撞瞬间。",
+        "steps": [
+          "编写 `analytics/detect_spikes.sql` 使用窗口函数计算 `delta_torque`",
+          "筛选单步力矩突变 > 4.0 Nm 的高危时刻",
+          "输出精简的 JSON 告警列表供上层 Agent 诊断"
+        ],
+        "code": "WITH diffs AS (\n  SELECT ts_ms, torque_nm,\n         ABS(torque_nm - LAG(torque_nm) OVER (ORDER BY ts_ms)) AS delta_t\n  FROM 'data/run_01.parquet'\n)\nSELECT * FROM diffs WHERE delta_t > 4.0;",
+        "verify": "理解 SQL 窗口函数 `LAG()` 在工业时序异常检测中的极简威力。"
+      },
+      {
+        "day": 5,
+        "lang": "Cypher · 知识图谱",
+        "title": "Day 5：用 Cypher 建立 5 节点工业故障因果图谱",
+        "duration": "约 15 分钟 · 认知孪生",
+        "desc": "当 SQL 发现力矩突变时，用 10 行 Cypher 建立“电机过热 / 轴承卡滞 → 力矩飙升 → 降速保护”的最小本体图谱，让诊断可解释。",
+        "steps": [
+          "用 `CREATE` 语句写入 3 类部件节点与 2 类故障关系",
+          "编写查询语句：给定症状节点，返回推荐处置动作",
+          "体会工业本体如何消除大模型的胡乱猜测"
+        ],
+        "code": "CREATE (b:Part {name:'HarmonicDrive'})-[:CAUSES]->(f:Fault {name:'TorqueSpike'})\nCREATE (f)-[:MITIGATED_BY]->(a:Action {cmd:'REDUCE_SPEED_50PCT'});\n\nMATCH (p:Part)-[:CAUSES]->(f:Fault {name:'TorqueSpike'})-[:MITIGATED_BY]->(a:Action)\nRETURN p.name, a.cmd;",
+        "verify": "成功写出完整的图谱构建与诊断查询语句。"
+      },
+      {
+        "day": 6,
+        "lang": "TypeScript · MCP",
+        "title": "Day 6：用 TypeScript 编写 MCP Tool 暴露诊断与保护接口",
+        "duration": "约 15 分钟 · 协议桥接",
+        "desc": "把前两天的 SQL 检测与图谱处置封装为标准 MCP 工具，让 Claude/通义千问等任意客户端都能规范调用。",
+        "steps": [
+          "在 `mcp-server/index.ts` 注册 `query_fault_cause` 工具",
+          "为输出定义严格的 TypeScript 返回类型",
+          "加上只读/写操作权限分级标记"
+        ],
+        "code": "server.tool('query_fault_cause', { faultName: z.string() }, async ({ faultName }) => ({\n  content: [{ type: 'text', text: JSON.stringify({ faultName, action: 'REDUCE_SPEED_50PCT', safe: true }) }]\n}));",
+        "verify": "理解 Zod 校验 + MCP Tool 注册如何把工业底层安全暴露给大模型。"
+      },
+      {
+        "day": 7,
+        "lang": "Rust · 高性能校验",
+        "title": "Day 7：用 Rust 写一个 10 行零拷贝安全护栏过滤器",
+        "duration": "约 15 分钟 · 实时系统语言",
+        "desc": "现代机器人中间件与 Agent 沙箱正快速向 Rust 迁移（无 GC 抖动、内存安全）。今天体验用 Rust 的 `enum` 与 `match` 写一个编译期穷尽的安全指令校验器。",
+        "steps": [
+          "阅读 `enum SafetyDecision` 如何强制调用方处理 Allow 与 Clamp 两种分支",
+          "感受 Rust 没有空指针异常带来的工业级安心感",
+          "对比它与动态脚本语言在 1kHz 控制环中的延迟确定性"
+        ],
+        "code": "enum SafetyDecision { Allow(f64), Clamp(f64) }\n\nfn guard_torque(cmd_nm: f64, limit: f64) -> SafetyDecision {\n    if cmd_nm.abs() <= limit { SafetyDecision::Allow(cmd_nm) }\n    else { SafetyDecision::Clamp(cmd_nm.signum() * limit) }\n}",
+        "verify": "看懂 Rust 模式匹配如何把“遗漏安全边界”变成编译报错。"
+      },
+      {
+        "day": 8,
+        "lang": "GitHub Actions YAML",
+        "title": "Day 8：用 YAML 编写自动化 CI 质量门禁",
+        "duration": "约 12 分钟 · DevOps 工程",
+        "desc": "专业工程项目离不开自动化回归测试。用 15 行 GitHub Actions YAML 让每次提交自动校验 JSON Schema 与 SQL 语法。",
+        "steps": [
+          "新建 `.github/workflows/ci.yml` 监听 `push` 与 `pull_request`",
+          "配置自动校验步骤，确保坏代码无法合入主分支",
+          "理解 CI/CD 是大厂与开源社区的基本入场券"
+        ],
+        "code": "name: CI Guard\non: [push, pull_request]\njobs:\n  verify:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Validating schemas & safety rules...\"",
+        "verify": "能在自己的仓库里看懂并独立改写标准 CI 工作流。"
+      },
+      {
+        "day": 9,
+        "lang": "Markdown · 技术文档",
+        "title": "Day 9：整理跨语言作品集 README 与延迟/成本对比表",
+        "duration": "约 12 分钟 · 成果呈现",
+        "desc": "把这 8 天涉及的 MJCF、DuckDB SQL、Cypher、TypeScript MCP、Rust 护栏整理成一张清晰的技术选型对照表，这正是资深系统架构师的思维方式。",
+        "steps": [
+          "在 README 中列出每个子模块选用的语言及选型理由",
+          "附上实测分析耗时与安全拦截示例",
+          "检查所有配置文件无敏感密钥"
+        ],
+        "code": "| 子系统 | 语言/工具 | 选型原因 |\n|---|---|---|\n| 物理建模 | MJCF XML | MuJoCo 原生声明式动力学 |\n| 日志分析 | DuckDB SQL | 零导入秒查 Parquet |\n| 安全护栏 | Rust | 零 GC 抖动 + 内存安全 |",
+        "verify": "完成技术选型对比表，任何导师或面试官一眼就能看到你的系统工程格局。"
+      },
+      {
+        "day": 10,
+        "lang": "Git · 发布闭环",
+        "title": "Day 10：发布 v1.0 并写下你的跨语言工程复盘（10 天圆满通关！）",
+        "duration": "约 15 分钟 · 里程碑交付",
+        "desc": "打上版本标签并同步进个人主页。你不仅复现了一个完整的数字孪生监控原型，更重要的是打破了“只会写单一脚本”的局限！",
+        "steps": [
+          "执行 `git tag v1.0.0 && git push origin v1.0.0`",
+          "在右侧「收获手账」记录你最喜欢的一门新语言/工具",
+          "合上电脑好好休息，准备下一轮主题连载"
+        ],
+        "code": "git tag -a v1.0.0 -m \"Release Multi-Language Digital Twin Monitor\"\ngit push origin v1.0.0",
+        "verify": "项目打标发布完成，多语言跨产业实战履历 +1！"
+      }
+    ]
+  },
+  "opensource": {
+    "typeLabel": "顶流开源多语言解剖 · 5 天连载",
+    "seriesTitle": "拆解四大产业顶流开源内核：Triton × vLLM × LeRobot × Firecracker",
+    "finalGoal": "终极成果：跨越 4 个不同技术栈看懂顶流开源项目的真正护城河，产出架构拆解笔记",
+    "days": [
+      {
+        "day": 1,
+        "lang": "Triton DSL · GPU 算子",
+        "title": "Day 1（算力内存域）：解剖 OpenAI Triton 如何绕开手写 CUDA 实现算子融合",
+        "duration": "约 15 分钟 · GPU 编程范式",
+        "desc": "想做 AI 内存优化不必上来就啃 500 行晦涩 CUDA C++。看懂 Triton 基于块（Block）的编程模型，理解如何把数据留在片上 SRAM 减少 HBM 往返。",
+        "steps": [
+          "识别 `tl.program_id(0)` 如何把大向量切成并行计算块",
+          "看懂 `tl.load` 与 `tl.store` 如何利用 mask 安全处理边界",
+          "理解“融合算子 = 少写回一次 HBM = 速度直接翻倍”"
+        ],
+        "code": "@triton.jit\ndef add_kernel(x_ptr, y_ptr, out_ptr, n, BLOCK: tl.constexpr):\n    pid = tl.program_id(0)\n    offs = pid * BLOCK + tl.arange(0, BLOCK)\n    mask = offs < n\n    tl.store(out_ptr + offs, tl.load(x_ptr + offs, mask=mask) + tl.load(y_ptr + offs, mask=mask), mask=mask)",
+        "verify": "能解释为什么把多个逐元素操作融合成一个 Triton Kernel 能显著缓解内存墙。"
+      },
+      {
+        "day": 2,
+        "lang": "架构图 · vLLM PagedAttention",
+        "title": "Day 2（推理存储域）：解剖 UC Berkeley SkyLab vLLM 的虚拟内存分页思想",
+        "duration": "约 12 分钟 · 系统架构",
+        "desc": "vLLM 凭什么成为全球 LLM 推理事实标准？核心不是新算法，而是借用操作系统教科书里的“虚拟内存分页（Page Table）”彻底消除 KV Cache 显存碎片。",
+        "steps": [
+          "对照 OS 虚拟页表：逻辑 KV 块 → Block Table → 非连续物理 HBM 块",
+          "理解 Copy-on-Write 如何让多条并发采样共享同一个 System Prompt 显存",
+          "联系你学过的《操作系统》知识，感受经典底层原理的跨时代威力"
+        ],
+        "code": "Logical KV Blocks:  [Block 0: '你'] [Block 1: '好'] [Block 2: '世']\n                        |               |               |\nBlock Table Map:       [7]             [2]             [11]\nPhysical HBM Pool:  ... [2] ... [7] ... [11]  (非连续分配，显存浪费 < 4%!)",
+        "verify": "用 3 句话讲清楚 PagedAttention 如何借鉴操作系统分页解决显存碎片。"
+      },
+      {
+        "day": 3,
+        "lang": "Parquet + ACT · LeRobot",
+        "title": "Day 3（具身智能域）：解剖 Hugging Face LeRobot 数据对齐与动作块队列",
+        "duration": "约 15 分钟 · 机器人框架",
+        "desc": "看懂 LeRobot 如何把高频关节角存进 Parquet、多视角视频存成 MP4，并用 ACT 动作块队列把推理频率与控制频率解耦，让普通电脑也能丝滑驱动真机。",
+        "steps": [
+          "理解 `delta_timestamps` 按相对时间偏移同步多模态观测与未来动作",
+          "看清动作队列为空时才触发一次神经网络前向推理的省算力机制",
+          "思考该架构如何平滑迁移到 ¥1,500 的 SO-ARM101 机械臂"
+        ],
+        "code": "Observation (MP4 + Parquet) -> ACT Policy (10Hz 前向推理)\n  -> 输出未来 k=16 步动作块 -> Action Queue (50Hz 丝滑下发舵机)",
+        "verify": "画出 LeRobot 从多视角视频到 50Hz 舵机执行的双频解耦数据流。"
+      },
+      {
+        "day": 4,
+        "lang": "Rust · Firecracker MicroVM",
+        "title": "Day 4（Agent Infra 域）：解剖 AWS Firecracker 如何用 Rust 实现 125ms 安全沙箱",
+        "duration": "约 12 分钟 · 云原生沙箱",
+        "desc": "多智能体执行不受信任代码时，普通 Docker 容器隔离性不够，传统虚拟机启动又太慢。AWS 用 Rust 写的 Firecracker MicroVM 实现 125 毫秒启动 + 硬件级隔离，是 2026 Agent Sandbox 底层标配。",
+        "steps": [
+          "对比三层隔离：进程级 → Docker（共享宿主机内核）→ Firecracker MicroVM（独立轻量内核）",
+          "理解 Firecracker 剔除 USB/声卡等冗余模拟设备实现极速启动的减法哲学",
+          "了解为什么 Agent Infra 高薪岗高度看重沙箱隔离与冷启动优化"
+        ],
+        "code": "# Firecracker 通过精简 REST API 在毫秒级拉起隔离沙箱\ncurl --unix-socket /tmp/fc.socket -X PUT http://localhost/actions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"action_type\": \"InstanceStart\"}'",
+        "verify": "能清晰区分 Docker 与 MicroVM 在企业级多智能体代码执行沙箱中的安全差异。"
+      },
+      {
+        "day": 5,
+        "lang": "开源贡献 · Good First Issue",
+        "title": "Day 5：用 15 分钟输出架构笔记 & 定位人生首个开源 PR 入口",
+        "duration": "约 15 分钟 · 社区留痕",
+        "desc": "读懂四大顶流项目后，选定最契合你方向的一个仓库，整理 300 字中文拆解笔记并去 Issues 筛查 `good first issue` / `documentation` 标签，迈出从使用者到贡献者的第一步。",
+        "steps": [
+          "汇总这 4 天拆解的四大核心机制（融合/分页/动作块/微虚机）",
+          "在 GitHub 目标仓库搜索 `is:issue is:open label:\"good first issue\"`",
+          "把你的笔记链接与观察记入右侧收获手账"
+        ],
+        "code": "GitHub 精准寻宝搜索词：\nrepo:huggingface/lerobot is:open label:\"good first issue\"\nrepo:vllm-project/vllm is:open label:documentation",
+        "verify": "完成 1 篇多项目对比架构笔记并锁定 1 个可跟进的开源 Issue。"
+      }
+    ]
+  },
+  "skill": {
+    "typeLabel": "专业 × 产业核心技能 · 5 天课",
+    "seriesTitle": "自动化本科生跨界必修：控制论 × 内存屋顶线 × 工业本体 × 工程表达",
+    "finalGoal": "终极成果：建立跨越硬件、控制、AI 系统的第一性原理直觉与 60 秒面试/套磁话术",
+    "days": [
+      {
+        "day": 1,
+        "lang": "Roofline · 硬件直觉",
+        "title": "Day 1：Roofline 屋顶线模型——为什么大模型推理卡在 HBM 带宽？",
+        "duration": "约 12 分钟 · 算力底座",
+        "desc": "不用死记芯片参数。记住算术强度 OI = FLOPs / Bytes：Decode 阶段每算 1 次乘加就要搬运大量权重，导致算力单元大半时间在空转等内存。",
+        "steps": [
+          "区分 Prefill（计算受限）与 Decode（访存受限，占 70% 瓶颈）",
+          "对应四级存储金字塔：SRAM (TB/s) → HBM4 → CXL 池 → NVMe/3FS",
+          "理解为什么软件侧 KV 压缩与硬件侧 PIM 都在对抗同一个物理定律"
+        ],
+        "code": "Roofline 黄金判据：\nOI = 计算量 (FLOPs) / 访存量 (Bytes)\n当 OI < 芯片脊点 (Ridge Point) -> Memory-Bound（买更贵算力没用，要扩带宽/存算一体！）",
+        "verify": "能用 2 句话讲透为什么大模型 Decode 阶段受限于内存带宽而非算力。"
+      },
+      {
+        "day": 2,
+        "lang": "MATLAB / Julia · 力控",
+        "title": "Day 2：1kHz 阻抗力控——自动化专业在具身时代的不可替代护城河",
+        "duration": "约 12 分钟 · 控制王牌",
+        "desc": "大模型（VLA）只能 10Hz 规划高层轨迹，精密装配一旦发生毫米级碰撞全靠底层 1kHz 阻抗控制柔顺卸力。用经典的虚拟弹簧阻尼公式建立物理直觉。",
+        "steps": [
+          "理解刚度 K 决定“软硬程度”，阻尼 D 决定“是否震荡”",
+          "对比传统刚性位置控制与柔顺阻抗控制在 3C 插拔中的良率差异",
+          "在 MATLAB/Julia 或纸上推演临界阻尼比 ζ=1 时的最佳 D 值"
+        ],
+        "code": "% MATLAB / Julia 风格：虚拟弹簧-阻尼阻抗控制律\nF_cmd = K_stiff * (x_des - x_cur) + D_damp * (v_des - v_cur);\n% 临界阻尼参考：D_damp = 2 * sqrt(M_virtual * K_stiff)",
+        "verify": "记住临界阻尼关系式并理解“上层 10Hz VLA + 底层 1kHz 力控”的分层范式。"
+      },
+      {
+        "day": 3,
+        "lang": "YAML · Sim2Real 配置",
+        "title": "Day 3：域随机化（Domain Randomization）——弥合仿真与真机的工程艺术",
+        "duration": "约 12 分钟 · 仿真迁移",
+        "desc": "在 Isaac Lab / MuJoCo 中，工程师通过声明式 YAML 配置系统性扰动摩擦、质量与控制延迟，让策略在仿真里见识过足够多“意外”，上真机才能稳如泰山。",
+        "steps": [
+          "识别最容易导致 Sim2Real 翻车的 4 个物理偏差：摩擦、质心、延迟、传感器噪声",
+          "理解“渐进课程学习（Curriculum）”如何避免初期随机化过猛导致不收敛",
+          "阅读标准 YAML 随机化配置结构"
+        ],
+        "code": "domain_randomization:\n  ground_friction: [0.45, 1.25]\n  payload_mass_kg: [-0.2, +0.5]\n  action_delay_ms: [4, 20]\n  imu_noise_std: 0.015",
+        "verify": "能列举 3 个真机迁移失败的常见物理原因及对应随机化参数。"
+      },
+      {
+        "day": 4,
+        "lang": "OWL / SPARQL · 工业本体",
+        "title": "Day 4：零显卡焦虑科研法——工业本体 + GraphRAG 如何给大模型装骨架",
+        "duration": "约 12 分钟 · 课题组直通",
+        "desc": "在语义网与认知数字孪生（CDT）研究中，OWL 本体定义概念层级，SPARQL 负责精准逻辑查询，让高端制造问答实现 100% 可溯源、零幻觉。",
+        "steps": [
+          "看懂 RDF 三元组（主语-谓语-宾语）如何表达严格工业约束",
+          "阅读下方 SPARQL 查询如何检索所有耐温上限低于 90°C 的伺服部件",
+          "联系郑晓晨课题组 IOF-Core 本体方向，规划无算力焦虑的科研起步"
+        ],
+        "code": "PREFIX iof: <http://spec.industrialontologies.org/core/>\nSELECT ?part ?maxTemp WHERE {\n  ?part a iof:ServoActuator ;\n        iof:hasMaxTempC ?maxTemp .\n  FILTER (?maxTemp < 90.0)\n}",
+        "verify": "看懂 SPARQL 三元组模式与 `FILTER` 逻辑过滤，理解语义推理与向量模糊检索的区别。"
+      },
+      {
+        "day": 5,
+        "lang": "表达与套磁 · 实战",
+        "title": "Day 5：把多语言跨产业视野浓缩成 60 秒面试/套磁黄金表达",
+        "duration": "约 15 分钟 · 成果变现",
+        "desc": "懂控制、摸过硬件语言、会用 SQL/图谱/TypeScript 搭系统，这正是顶级实验室和头部企业最稀缺的 T 型人才画像。今天打磨你的 60 秒专业自述。",
+        "steps": [
+          "按「专业底座 + 产业真痛点 + 跨工具动手履历」三段组织语言",
+          "大声试讲一遍，控制在 60 秒以内、去掉空泛形容词",
+          "将定稿存入右侧「收获手账」作为后续套磁/暑研底稿"
+        ],
+        "code": "【60秒高辨识度自我介绍框架】\n“我是南科大自动化本科生，核心关注[具身力控闭环 / AI内存系统 / 认知数字孪生]。\n我平时注重跨工具体系化实践，已经用[MJCF/SystemVerilog/TypeScript MCP/DuckDB SQL]完成过[具体微项目]，\n希望能加入课题组在[具体细分方向]做出可复现的工程与论文产出。”",
+        "verify": "写出属于自己的 60 秒版本并存入收获手账，完成本轮核心技能闭环！"
+      }
+    ]
+  }
+};
+
     // 4 Daily Rotating Editions (Each strictly budgeted at 36 minutes)
     const EDITIONS = [
       {
@@ -1373,6 +1804,10 @@ print("最终闭环状态:", state["summary"])`,
       selectedStage: 0,
       selectedResourceCat: 'ALL',
       selectedProductCat: 'ALL',
+      sprintMode: 'live',          // 'live' | 'tool' | 'project' | 'opensource' | 'skill'
+      sprintDayIdx: 0,
+      difficultyLevel: 'Lv1',      // 'Lv1' (小白入门) -> 'Lv2' -> 'Lv3' -> 'Lv4' (顶级精通)
+      completedSprintSteps: {},    // keyed by sprintStepId -> true
       darkMode: false,
       completedModules: {},      // keyed by editionDate -> { industry: true, ... }
       completedChecklist: {},    // keyed by itemId -> true
@@ -1876,25 +2311,253 @@ print("最终闭环状态:", state["summary"])`,
       `).join('');
     }
 
+    const DIFFICULTY_META = {
+      Lv1: { badge: '🌱 Lv.1 小白入门', paceNote: '当前阶段重点：听懂大白话原理 + 照着打开工具跑通第一行，完全不必背语法，1-2 个月后再自然进阶 Lv.2。' },
+      Lv2: { badge: '🌿 Lv.2 基础实战', paceNote: '当前阶段重点：尝试改写 2 个参数观察结果变化，把今天的小模块真正融入你的课程实验或 GitHub 仓库。' },
+      Lv3: { badge: '🌳 Lv.3 系统进阶', paceNote: '当前阶段重点：关注边界异常、延迟/内存瓶颈与评测指标，开始像工业界工程师一样思考系统可靠性。' },
+      Lv4: { badge: '🏔️ Lv.4 顶级精通', paceNote: '当前阶段重点：对照顶会论文或开源主线源码，思考架构权衡与可贡献的 PR/科研创新点。' }
+    };
+
+    function getBeginnerTheoryAndUsage(lang, title) {
+      const l = (lang || '').toLowerCase();
+      if (l.includes('systemverilog')) {
+        return {
+          theory: '把芯片想象成一个严格听“节拍器”（时钟 clk）指挥的流水线工厂：平时组合电路在算乘法，只有节拍器滴答一声（posedge clk）才把新结果稳稳锁进寄存器，避免信号乱窜。',
+          usage: '零安装体验：打开浏览器访问 edaplayground.com（免费在线硬件仿真），左侧粘贴代码、选择 Icarus Verilog / Verilator 点 Run 即可看到波形，无需本地配复杂 EDA 环境。'
+        };
+      }
+      if (l.includes('mjcf') || l.includes('xml')) {
+        return {
+          theory: '物理仿真器看不懂“机械臂”三个字，它需要一份像乐高拼装说明书一样的清单：哪根杆子连着哪根杆子（嵌套 body）、关节朝哪个轴转（joint）、多重多长（mass/geom）。',
+          usage: '零门槛上手：本地新建一个 arm.xml 粘贴下方代码，安装 MuJoCo 后直接把文件拖进 simulate 窗口，用鼠标双击连杆就能拖拽观察真实重力与摆动！'
+        };
+      }
+      if (l.includes('typescript') || l.includes('mcp')) {
+        return {
+          theory: '大模型调用外部工具就像给实习生下工单：如果口头交代，容易填错参数；TypeScript 的 interface 就像一张带必填校验的纸质表格，写错类型在运行前就会红线提醒你。',
+          usage: '零安装体验：打开浏览器访问 typescriptlang.org/play（官方在线演练场），粘贴代码后试着把 "left" 改成 "middle"，立刻能看到红色类型报错保护效果。'
+        };
+      }
+      if (l.includes('sysml') || l.includes('cypher') || l.includes('owl') || l.includes('sparql')) {
+        return {
+          theory: '普通文档检索像“按关键词翻书”，容易张冠李戴；工业本体和知识图谱则是把“部件 → 导致 → 故障 → 处置”画成一张严谨的因果网，顺着箭头找答案，绝不胡编。',
+          usage: '零门槛体验：打开 Neo4j Sandbox（neo4j.com/sandbox 免费云端图数据库），打开空白沙箱把 Cypher 语句粘进顶部输入框点运行，立刻弹出可视化节点连线图！'
+        };
+      }
+      if (l.includes('duckdb') || l.includes('sql')) {
+        return {
+          theory: '传统 CSV 像一卷长纸条，查一列也得从头读到尾；Parquet 则是按列分装的活页夹，DuckDB 直接抽你要的那两列做统计，所以普通笔记本也能 1 秒分析百万行机器人日志。',
+          usage: '零安装体验：访问 shell.duckdb.org（浏览器内置 WebAssembly 版 DuckDB），或者本地 `pip install duckdb` 后一行 SQL 即可体验免建库直接查文件。'
+        };
+      }
+      if (l.includes('rust')) {
+        return {
+          theory: '机械臂 1 秒要算 1000 次控制指令，如果语言突然停下来做垃圾回收（GC）就会卡顿抖动。Rust 在编译阶段就把内存归属和安全分支全部检查完，运行期零卡顿且极难崩溃。',
+          usage: '零安装体验：访问 play.rust-lang.org（Rust 官方在线演练场），粘贴代码点左上角 Run 即可运行；试着故意删掉一个 match 分支，感受编译器的贴心纠错。'
+        };
+      }
+      if (l.includes('triton') || l.includes('vllm') || l.includes('roofline')) {
+        return {
+          theory: 'GPU 算术单元像一位切菜飞快的顶级大厨，但冰箱（HBM 显存）离灶台太远。算子融合与分页内存的本质，就是“一次把菜拿齐留在案板（SRAM）上切完”，别来回跑冰箱。',
+          usage: '入门读法：小白现阶段不需要背诵 GPU 底层 API，先对照下方片段记住“分块加载 → 片上计算 → 写回显存”三步心法，读论文时就能立刻看懂优化点。'
+        };
+      }
+      if (l.includes('matlab') || l.includes('julia') || l.includes('yaml')) {
+        return {
+          theory: '位置控制像“硬邦邦的铁棍”，碰到障碍物会硬顶导致损坏；阻抗控制则用数学公式把机械臂变成“带弹簧和减震器的柔顺手臂”，既能精准对准又能遇阻卸力。',
+          usage: '入门实操：用校内正版 MATLAB 或免费在线 Octave（octave-online.net），把公式里的刚度 K 调大 3 倍和缩小 3 倍分别算一遍受力，立刻建立物理手感。'
+        };
+      }
+      return {
+        theory: '先理解“为什么要做这一步”，再看具体语法。把复杂系统拆成“输入 → 核心处理 → 安全/质量校验 → 输出”四个小积木，每次只搞懂一块就够了。',
+        usage: '小白友好流程：花 3 分钟通读上面原理 → 花 5 分钟在本地终端或在线工具里照敲/运行下方最小示例 → 看到预期输出就果断打卡收工，不贪多。'
+      };
+    }
+
+    function getActiveSprintView() {
+      const ed = getCurrentEdition();
+      if (state.sprintMode === 'live') {
+        if (ed.sprint && ed.sprint.seriesTitle) {
+          return {
+            key: `live_${ed.date}`,
+            typeLabel: ed.sprint.typeLabel || '今日体系化连载',
+            langBadge: ed.sprint.lang || '多语言工具',
+            seriesTitle: ed.sprint.seriesTitle,
+            finalGoal: ed.sprint.finalGoal || '每天 15 分钟持续推进，形成可写进简历的体系化能力',
+            dayNum: ed.sprint.day || 1,
+            totalDays: ed.sprint.totalDays || 5,
+            connectionHint: ed.sprint.connectionHint || '与昨日衔接 · 每日推进 1 步',
+            title: ed.sprint.title || ed.microWin?.title || '',
+            duration: ed.sprint.duration || ed.microWin?.duration || '约 15 分钟',
+            desc: ed.sprint.desc || ed.microWin?.desc || '',
+            theory: ed.sprint.theory || '',
+            usageGuide: ed.sprint.usageGuide || '',
+            steps: Array.isArray(ed.sprint.steps) ? ed.sprint.steps : [],
+            code: ed.sprint.code || ed.microWin?.code || '',
+            verify: ed.sprint.verify || ed.microWin?.verify || '',
+            interactiveDays: null
+          };
+        }
+        // Fallback for older archived editions: map cleanly to today's default structured day
+        const fallbackTrack = SPRINT_CURRICULUM.project;
+        const dObj = fallbackTrack.days[0];
+        return {
+          key: `live_${ed.date}`,
+          typeLabel: '今日主线 · 体系化微交付',
+          langBadge: dObj.lang || '跨语言工程',
+          seriesTitle: fallbackTrack.seriesTitle,
+          finalGoal: fallbackTrack.finalGoal,
+          dayNum: 1,
+          totalDays: fallbackTrack.days.length,
+          connectionHint: '可切换上方「工具/项目/开源/技能」查看完整多日连载',
+          title: ed.microWin?.title || dObj.title,
+          duration: ed.microWin?.duration || dObj.duration,
+          desc: ed.microWin?.desc || dObj.desc,
+          theory: dObj.theory || '',
+          usageGuide: dObj.usageGuide || '',
+          steps: dObj.steps,
+          code: ed.microWin?.code || dObj.code,
+          verify: ed.microWin?.verify || dObj.verify,
+          interactiveDays: null
+        };
+      }
+      const track = SPRINT_CURRICULUM[state.sprintMode] || SPRINT_CURRICULUM.tool;
+      const idx = Math.max(0, Math.min(state.sprintDayIdx, track.days.length - 1));
+      const d = track.days[idx];
+      return {
+        key: `${state.sprintMode}_d${d.day}`,
+        typeLabel: track.typeLabel,
+        langBadge: d.lang || '产业工具',
+        seriesTitle: track.seriesTitle,
+        finalGoal: track.finalGoal,
+        dayNum: d.day,
+        totalDays: track.days.length,
+        connectionHint: idx > 0 ? `承接 Day ${d.day - 1}` : '本专题起点',
+        title: d.title,
+        duration: d.duration,
+        desc: d.desc,
+        theory: d.theory || '',
+        usageGuide: d.usageGuide || '',
+        steps: d.steps || [],
+        code: d.code || '',
+        verify: d.verify || '',
+        interactiveDays: track.days
+      };
+    }
+
     function renderFeedbackWorkshop() {
       const ed = getCurrentEdition();
-      document.getElementById('microWinTitle').textContent = ed.microWin.title;
-      document.getElementById('microWinDuration').textContent = ed.microWin.duration;
-      document.getElementById('microWinDesc').textContent = ed.microWin.desc;
-      document.getElementById('microWinCode').textContent = ed.microWin.code;
-      document.getElementById('microWinVerify').textContent = ed.microWin.verify;
+      const sv = getActiveSprintView();
+
+      // Update mode tab styles
+      const diffSel = document.getElementById('difficultyLevelSelect');
+      if (diffSel) {
+        diffSel.addEventListener('change', (e) => {
+          state.difficultyLevel = e.target.value;
+          saveState();
+          renderFeedbackWorkshop();
+          showToast(`已切换成长阶段为 ${DIFFICULTY_META[state.difficultyLevel]?.badge || state.difficultyLevel}`);
+        });
+      }
+
+      document.querySelectorAll('.sprint-mode-btn').forEach((btn) => {
+        const m = btn.getAttribute('data-sprint-mode');
+        btn.className = m === state.sprintMode
+          ? 'sprint-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0D131D] text-amber-300 dark:bg-amber-600 dark:text-white cursor-pointer'
+          : 'sprint-mode-btn px-2.5 py-1 rounded-lg text-xs font-medium surface-card cursor-pointer';
+      });
+
+      document.getElementById('sprintTypeBadge').textContent = sv.typeLabel;
+      const lbEl = document.getElementById('sprintLangBadge');
+      if (lbEl) lbEl.textContent = sv.langBadge || '多语言工具';
+      document.getElementById('sprintSeriesTitle').textContent = sv.seriesTitle;
+      document.getElementById('sprintDayCounter').textContent = `Day ${sv.dayNum} / ${sv.totalDays}`;
+      document.getElementById('sprintFinalGoal').textContent = sv.finalGoal;
+      document.getElementById('sprintConnectionHint').textContent = sv.connectionHint;
+
+      // Render Day Stepper Pills
+      const pillsBox = document.getElementById('sprintDayPills');
+      if (pillsBox) {
+        let htmlPills = '';
+        for (let i = 1; i <= sv.totalDays; i++) {
+          const isCur = i === sv.dayNum;
+          const stepKey = sv.interactiveDays ? `${state.sprintMode}_d${i}` : `live_${ed.date}_d${i}`;
+          const isStepDone = Boolean(state.completedSprintSteps[stepKey]) || (!sv.interactiveDays && i < sv.dayNum);
+          const clickable = Boolean(sv.interactiveDays);
+          htmlPills += `<button type="button" ${clickable ? `data-day-idx="${i - 1}"` : 'disabled'} class="sprint-day-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+            isCur
+              ? 'bg-[#164E4A] text-white'
+              : (isStepDone ? 'bg-amber-600/20 accent-bronze' : 'surface-soft text-muted-custom')
+          } ${clickable ? 'cursor-pointer hover:opacity-90' : 'cursor-default'}">D${i}${isStepDone && !isCur ? ' ✓' : ''}</button>`;
+        }
+        pillsBox.innerHTML = htmlPills;
+        if (sv.interactiveDays) {
+          pillsBox.querySelectorAll('.sprint-day-pill').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.sprintDayIdx = Number(btn.getAttribute('data-day-idx'));
+              renderFeedbackWorkshop();
+            });
+          });
+        }
+      }
+
+      document.getElementById('microWinTitle').textContent = sv.title;
+      document.getElementById('microWinDuration').textContent = sv.duration;
+      document.getElementById('microWinDesc').textContent = sv.desc;
+      document.getElementById('microWinVerify').textContent = sv.verify;
+
+      // Populate Beginner Theory & Hands-on Usage Guide adapted to current difficulty level
+      const lvlSel = document.getElementById('difficultyLevelSelect');
+      if (lvlSel) lvlSel.value = state.difficultyLevel || 'Lv1';
+      const meta = DIFFICULTY_META[state.difficultyLevel] || DIFFICULTY_META.Lv1;
+      const lvlTag = document.getElementById('sprintLevelTag');
+      if (lvlTag) lvlTag.textContent = meta.badge;
+      const autoPair = getBeginnerTheoryAndUsage(sv.langBadge, sv.title);
+      const theoryEl = document.getElementById('sprintTheoryText');
+      if (theoryEl) theoryEl.textContent = sv.theory || autoPair.theory;
+      const usageEl = document.getElementById('sprintUsageText');
+      if (usageEl) usageEl.textContent = (sv.usageGuide || autoPair.usage) + ' ' + meta.paceNote;
+
+      // Render structured action steps
+      const stepsBox = document.getElementById('sprintActionSteps');
+      if (stepsBox) {
+        if (sv.steps && sv.steps.length > 0) {
+          stepsBox.classList.remove('hidden');
+          stepsBox.innerHTML = sv.steps.map((st, idx) => `
+            <div class="surface-card rounded-lg px-3 py-2 flex items-start gap-2.5 text-xs sm:text-sm">
+              <span class="w-5 h-5 rounded-full bg-[#164E4A]/15 accent-jade flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">${idx + 1}</span>
+              <span class="leading-relaxed">${st}</span>
+            </div>
+          `).join('');
+        } else {
+          stepsBox.classList.add('hidden');
+        }
+      }
+
+      // Show/hide snippet block
+      const codeWrap = document.getElementById('microWinCodeWrap');
+      const codeEl = document.getElementById('microWinCode');
+      if (sv.code && sv.code.trim()) {
+        codeWrap.classList.remove('hidden');
+        codeEl.textContent = sv.code;
+      } else {
+        codeWrap.classList.add('hidden');
+      }
+
       document.getElementById('antiAnxietyQuote').textContent = ed.quote;
       document.getElementById('antiAnxietyTip').textContent = ed.tip;
 
-      const isDone = Boolean(state.completedMicroWins[ed.date]);
+      const isDone = state.sprintMode === 'live'
+        ? Boolean(state.completedMicroWins[ed.date])
+        : Boolean(state.completedSprintSteps[sv.key]);
       const btn = document.getElementById('completeMicroWinBtn');
       const label = document.getElementById('completeMicroWinLabel');
       if (isDone) {
         btn.className = 'shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold shadow-sm cursor-pointer';
-        label.textContent = '今日微交付已达成 ✓';
+        label.textContent = `Day ${sv.dayNum} 已打卡 ✓`;
       } else {
         btn.className = 'shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#164E4A] hover:bg-[#113d3a] text-white text-sm font-semibold shadow-sm cursor-pointer';
-        label.textContent = '我已完成今日微交付';
+        label.textContent = `打卡 Day ${sv.dayNum} 进度`;
       }
 
       const listEl = document.getElementById('savedReflectionsList');
@@ -2690,12 +3353,29 @@ print("最终闭环状态:", state["summary"])`,
     "beginnerPath": "100-150 字：给学生或小白今晚就能开始的零门槛上手步骤与免费开源/公开课资源",
     "studentStrategy": "80-120 字：大二/本科阶段如何避开纯内卷、用最低算力成本切入高护城河细分方向的务实建议"
   },
+  "sprint": {
+    "typeLabel": "跨产业工具·5天 / 多语言微项目·10天 / 开源底层解剖·5天 / 专业核心技能·5天（四选一）",
+    "lang": "今日使用的具体工具与语言（不要总用Python/C++，积极轮换 SystemVerilog/Verilator、MJCF XML/MuJoCo、TypeScript/MCP、SysML v2/Cypher/SPARQL、Rust、Go、Triton DSL、DuckDB SQL、MATLAB/Julia、YAML 等）",
+    "seriesTitle": "连载专题名称（与自动化及前沿产业强相关）",
+    "day": 1,
+    "totalDays": 5,
+    "finalGoal": "完成整个连载后可沉淀到简历/GitHub的完整成果",
+    "connectionHint": "承上启下说明（如：今天搭好骨架，明天接入核心模块）",
+    "title": "Day X 今日 12-15 分钟聚焦标题",
+    "duration": "约 15 分钟 · 体系化连载",
+    "desc": "50-80 字简述今日学习目标（严格匹配小白入门友好度，循序渐进不吓人）",
+    "theory": "80-120 字大白话理论原理补充：用生动的生活类比讲清它是什么、为什么产业需要它，零术语门槛",
+    "usageGuide": "80-120 字手把手零门槛使用教学：说明免费在线演练场或 1 行安装方式、第一步操作及预期成功画面",
+    "steps": ["具体可执行步骤 1（极简起步）", "具体可执行步骤 2（基础实操）", "具体可执行步骤 3（轻量巩固）"],
+    "code": "关键命令、架构伪代码、配置或核心源码片段（可为空或 6-16 行）",
+    "verify": "明确的一句话今日验收产出"
+  },
   "microWin": {
-    "title": "10-15 分钟微交付标题",
-    "duration": "约 12 分钟 · ¥0 预算",
-    "desc": "50-80 字说明为什么做这件事能立刻建立工程掌控感",
-    "code": "10-20 行可直接运行的纯 Python 代码（用 \n 换行）",
-    "verify": "明确的一句话验收标准"
+    "title": "与 sprint.title 保持一致",
+    "duration": "约 15 分钟",
+    "desc": "与 sprint.desc 保持一致",
+    "code": "与 sprint.code 保持一致",
+    "verify": "与 sprint.verify 保持一致"
   },
   "quote": "一句温暖有力的反信息焦虑金句",
   "tip": "60-90 字的心理减压与止损休息提示"
@@ -2883,14 +3563,32 @@ print("最终闭环状态:", state["summary"])`,
         copyTextSafe(code, '微交付代码已复制，快去终端跑通它！');
       });
 
+      document.querySelectorAll('.sprint-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sprintMode = btn.getAttribute('data-sprint-mode');
+          state.sprintDayIdx = 0;
+          renderFeedbackWorkshop();
+          updateFavoriteUI();
+        });
+      });
+
       document.getElementById('completeMicroWinBtn').addEventListener('click', () => {
         const ed = getCurrentEdition();
-        state.completedMicroWins[ed.date] = !state.completedMicroWins[ed.date];
+        const sv = getActiveSprintView();
+        let nowDone = false;
+        if (state.sprintMode === 'live') {
+          state.completedMicroWins[ed.date] = !state.completedMicroWins[ed.date];
+          nowDone = state.completedMicroWins[ed.date];
+        } else {
+          state.completedSprintSteps[sv.key] = !state.completedSprintSteps[sv.key];
+          nowDone = state.completedSprintSteps[sv.key];
+          if (nowDone) state.completedMicroWins[ed.date] = true;
+        }
         saveState();
         renderFeedbackWorkshop();
         renderReadingProgress();
-        if (state.completedMicroWins[ed.date]) {
-          showToast('太棒了！今日技术微交付已达成，正向复利 +1！');
+        if (nowDone) {
+          showToast(`太棒了！${sv.seriesTitle.slice(0, 14)} Day ${sv.dayNum} 已打卡！`);
           if (typeof confetti === 'function') {
             confetti({ particleCount: 55, spread: 60, origin: { y: 0.72 } });
           }
@@ -3058,14 +3756,16 @@ print("最终闭环状态:", state["summary"])`,
       });
       document.getElementById('favMicroWinBtn').addEventListener('click', () => {
         const ed = getCurrentEdition();
-        if (!ed || !ed.microWin) return;
+        const sv = getActiveSprintView();
+        if (!sv) return;
+        const stepsTxt = sv.steps && sv.steps.length ? '\n步骤：' + sv.steps.join('；') : '';
         togglePermanentSnippet({
-          id: makeSnippetId(ed.date, 'microwin', ed.microWin.title),
+          id: makeSnippetId(ed.date, 'microwin', sv.title),
           date: ed.date,
           category: '技术微交付',
-          title: ed.microWin.title,
-          body: `${ed.microWin.desc}\n验收标准：${ed.microWin.verify}`,
-          code: ed.microWin.code
+          title: `[${sv.typeLabel} · Day ${sv.dayNum}/${sv.totalDays}] ${sv.title}`,
+          body: `${sv.desc}${stepsTxt}\n验收标准：${sv.verify}`,
+          code: sv.code || ''
         });
       });
       document.getElementById('favQuoteBtn').addEventListener('click', () => {
