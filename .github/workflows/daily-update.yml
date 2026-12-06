@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/daily_edition.json data/archive_index.json data/archive/
+          git add data/daily_edition.json data/archive_index.json data/curriculum_state.json data/archive/
           git diff --staged --quiet || git commit -m "chore: daily AI edition ($(TZ=Asia/Shanghai date +%Y-%m-%d) 22:45 BJT)"
           git push
 
