@@ -1,0 +1,9 @@
+{
+  "current_phase_index": 0,
+  "current_day": 1,
+  "total_days_in_phase": 10,
+  "completed_days_total": 0,
+  "level": "Lv1",
+  "last_advanced_bjt_date": "",
+  "note": "按北京时间 YYYY-MM-DD 锁定每日进度：同一天内无论手动触发多少次工作流，current_day 绝不跳跃；跨入新的一天才顺次 +1，并在走完当前体系后平滑衔接下一阶段。"
+}
