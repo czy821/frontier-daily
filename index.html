@@ -2096,8 +2096,15 @@ print("最终闭环状态:", state["summary"])`,
       selectedProductCat: 'ALL',
       selectedLadderDomain: 'memory',
       completedLadderProjects: {},
-      viewingDayNum: null,         // null = today's active locked day; number = reviewing a completed earlier day
-      completedSprintDays: {},     // keyed by "p{phase}_d{day}" or editionDate -> true
+      viewingDayNum: null,         // null = current active locked day; number = reviewing a completed earlier day
+      completedSprintDays: {},     // keyed by "p{phase}_d{day}" -> true
+      curriculumCursor: {          // Strict check-in gate: NEVER advances to next day until user checks in!
+        phaseIndex: 0,
+        dayNum: 1,
+        checkedIn: false,
+        checkedInDate: '',
+        lockedLesson: null
+      },
       darkMode: false,
       completedModules: {},      // keyed by editionDate -> { industry: true, ... }
       completedChecklist: {},    // keyed by itemId -> true
@@ -2752,49 +2759,87 @@ print("最终闭环状态:", state["summary"])`,
       return { ...current, totalCompleted, pct, remain };
     }
 
+    function ensureCurriculumCursor() {
+      if (!state.curriculumCursor || typeof state.curriculumCursor !== 'object') {
+        state.curriculumCursor = { phaseIndex: 0, dayNum: 1, checkedIn: false, checkedInDate: '', lockedLesson: null };
+      }
+      return state.curriculumCursor;
+    }
+
+    function reconcileCurriculumGate() {
+      const cur = ensureCurriculumCursor();
+      const todayBjt = getBeijingTodayDate();
+      // 严格打卡门禁：只有已点击打卡，且北京时间跨入新的一天，才解锁下一天任务！
+      if (cur.checkedIn && cur.checkedInDate && todayBjt > cur.checkedInDate) {
+        cur.dayNum = (Number(cur.dayNum) || 1) + 1;
+        if (cur.dayNum > 10) {
+          cur.phaseIndex = (Number(cur.phaseIndex) || 0) + 1;
+          cur.dayNum = 1;
+        }
+        cur.checkedIn = false;
+        cur.checkedInDate = '';
+        cur.lockedLesson = null;
+        state.viewingDayNum = null;
+        saveState();
+      }
+    }
+
     function getActiveSprintView() {
+      reconcileCurriculumGate();
       const ed = getCurrentEdition();
+      const cur = ensureCurriculumCursor();
       const totalDone = Math.max(
         Object.keys(state.completedSprintDays || {}).length,
         Object.keys(state.completedMicroWins || {}).length
       );
       const earned = computeEarnedLevel(totalDone);
 
-      const hasLiveSprint = Boolean(ed && ed.sprint && ed.sprint.seriesTitle);
-      const activeDayNum = hasLiveSprint
-        ? (Number(ed.sprint.day) || 1)
-        : Math.min(PHASE1_CURRICULUM.days.length, Math.max(1, Object.keys(state.completedSprintDays || {}).length + 1));
-      const totalDays = hasLiveSprint ? (Number(ed.sprint.totalDays) || 10) : PHASE1_CURRICULUM.days.length;
+      const activeDayNum = Math.max(1, Number(cur.dayNum) || 1);
+      const totalDays = 10;
       const viewDay = (state.viewingDayNum && state.viewingDayNum < activeDayNum) ? state.viewingDayNum : activeDayNum;
 
-      if (hasLiveSprint && viewDay === activeDayNum) {
+      // Capture today's live lesson snapshot ONLY when current unlocked day has no lockedLesson yet
+      // (Once locked and NOT checked in, tomorrow's daily_edition.json will NEVER overwrite it!)
+      if (!cur.lockedLesson && ed && ed.sprint && ed.sprint.seriesTitle) {
+        const liveDay = Number(ed.sprint.day) || 1;
+        if (liveDay === activeDayNum || cur.phaseIndex > 0) {
+          cur.lockedLesson = JSON.parse(JSON.stringify(ed.sprint));
+          saveState();
+        }
+      }
+
+      if (viewDay === activeDayNum && cur.lockedLesson && cur.lockedLesson.seriesTitle) {
+        const sp = cur.lockedLesson;
         return {
-          key: `live_${ed.date}_d${activeDayNum}`,
+          key: `p${cur.phaseIndex}_d${activeDayNum}`,
           earned,
-          phaseLabel: ed.sprint.typeLabel || `${earned.code} 顺次体系`,
-          langBadge: ed.sprint.lang || '中英双语',
-          seriesTitle: ed.sprint.seriesTitle,
-          finalGoal: ed.sprint.finalGoal || PHASE1_CURRICULUM.finalGoal,
+          phaseLabel: sp.typeLabel || `${earned.code} 顺次体系`,
+          langBadge: sp.lang || '中英双语',
+          seriesTitle: sp.seriesTitle,
+          finalGoal: sp.finalGoal || PHASE1_CURRICULUM.finalGoal,
           activeDayNum,
           viewDay,
-          totalDays,
-          connectionHint: ed.sprint.connectionHint || `顺次推进 · 今日锁定 Day ${activeDayNum}`,
-          title: ed.sprint.title || ed.microWin?.title || '',
-          duration: ed.sprint.duration || '约 35–40 分钟',
-          desc: ed.sprint.desc || ed.microWin?.desc || '',
-          terms: Array.isArray(ed.sprint.terms) ? ed.sprint.terms : [],
-          theory: ed.sprint.theory || '先用 10 分钟建立中英文核心概念直觉，再动手实操，拒绝死记硬背。',
-          usageGuide: ed.sprint.usageGuide || '优先使用免安装在线演练场或本地极简终端命令，照着步骤一步步验证。',
-          steps: Array.isArray(ed.sprint.steps) ? ed.sprint.steps : [],
-          code: ed.sprint.code || ed.microWin?.code || '',
-          verify: ed.sprint.verify || ed.microWin?.verify || '',
+          totalDays: Number(sp.totalDays) || totalDays,
+          checkedIn: Boolean(cur.checkedIn),
+          connectionHint: cur.checkedIn
+            ? `今日已打卡 ✓ · 明晚更新后自动解锁 Day ${activeDayNum < totalDays ? activeDayNum + 1 : 1}`
+            : `未打卡锁定 Day ${activeDayNum} · 完成打卡前绝不刷新跳至下一天`,
+          title: sp.title || '',
+          duration: sp.duration || '约 35–40 分钟',
+          desc: sp.desc || '',
+          terms: Array.isArray(sp.terms) ? sp.terms : [],
+          theory: sp.theory || '先用 10 分钟建立中英文核心概念直觉，再动手实操，拒绝死记硬背。',
+          usageGuide: sp.usageGuide || '优先使用免安装在线演练场或本地极简终端命令，照着步骤一步步验证。',
+          steps: Array.isArray(sp.steps) ? sp.steps : [],
+          code: sp.code || '',
+          verify: sp.verify || '',
           bjtDate: ed.date
         };
       }
 
       const dayObj = PHASE1_CURRICULUM.days[Math.min(viewDay - 1, PHASE1_CURRICULUM.days.length - 1)] || PHASE1_CURRICULUM.days[0];
       return {
-        key: `p0_d${dayObj.day}`,
+        key: `p${cur.phaseIndex}_d${dayObj.day}`,
         earned,
         phaseLabel: PHASE1_CURRICULUM.phaseCode,
         langBadge: dayObj.lang,
@@ -2803,7 +2848,10 @@ print("最终闭环状态:", state["summary"])`,
         activeDayNum,
         viewDay: dayObj.day,
         totalDays: PHASE1_CURRICULUM.days.length,
-        connectionHint: dayObj.day < activeDayNum ? `正在复习已完成 Day ${dayObj.day}` : (dayObj.day === 1 ? '小白零基础第 1 步 · 稳步启航' : `顺次承接 Day ${dayObj.day - 1}`),
+        checkedIn: Boolean(cur.checkedIn),
+        connectionHint: dayObj.day < activeDayNum
+          ? `正在复习已完成 Day ${dayObj.day}`
+          : (cur.checkedIn ? `今日已打卡 ✓ · 明日自动解锁 Day ${Math.min(10, activeDayNum + 1)}` : `未打卡锁定 Day ${activeDayNum} · 打卡前不会刷新到下一天`),
         title: dayObj.title,
         duration: dayObj.duration,
         desc: dayObj.desc,
@@ -2834,7 +2882,9 @@ print("最终闭环状态:", state["summary"])`,
       const progBar = document.getElementById('levelProgressBar');
       if (progBar) progBar.style.width = `${sv.earned.pct}%`;
       const lockTag = document.getElementById('sameDayLockTag');
-      if (lockTag) lockTag.textContent = `北京时间 ${sv.bjtDate} 锁定 Day ${sv.activeDayNum} · 手动更新不跳天`;
+      if (lockTag) lockTag.textContent = sv.checkedIn
+        ? `Day ${sv.activeDayNum} 已打卡 ✓ · 明日自动解锁下一天`
+        : `未打卡锁定 Day ${sv.activeDayNum} · 不刷新下一天`;
 
       document.getElementById('sprintTypeBadge').textContent = sv.phaseLabel;
       const lbEl = document.getElementById('sprintLangBadge');
@@ -2948,7 +2998,9 @@ print("最终闭环状态:", state["summary"])`,
       const trLbl = document.getElementById('favTriviaLabel');
       if (trLbl) trLbl.textContent = permanentSnippets[trId] ? '★ 已收藏' : '☆ 收藏';
 
-      const isDone = Boolean(state.completedSprintDays?.[sv.key]) || (sv.viewDay === sv.activeDayNum && Boolean(state.completedMicroWins[ed.date]));
+      const isDone = sv.viewDay === sv.activeDayNum
+        ? Boolean(sv.checkedIn)
+        : Boolean(state.completedSprintDays?.[sv.key]);
       const btn = document.getElementById('completeMicroWinBtn');
       const label = document.getElementById('completeMicroWinLabel');
       if (isDone) {
@@ -4055,24 +4107,34 @@ print("最终闭环状态:", state["summary"])`,
       document.getElementById('completeMicroWinBtn').addEventListener('click', () => {
         const ed = getCurrentEdition();
         const sv = getActiveSprintView();
+        const cur = ensureCurriculumCursor();
         if (!state.completedSprintDays) state.completedSprintDays = {};
-        const wasDone = Boolean(state.completedSprintDays[sv.key]) || (sv.viewDay === sv.activeDayNum && Boolean(state.completedMicroWins[ed.date]));
-        const nowDone = !wasDone;
+
+        if (sv.viewDay < sv.activeDayNum) {
+          showToast(`Day ${sv.viewDay} 已完成归档，请切回今日 Day ${sv.activeDayNum} 打卡。`);
+          return;
+        }
+
+        const nowDone = !cur.checkedIn;
+        cur.checkedIn = nowDone;
+        cur.checkedInDate = nowDone ? getBeijingTodayDate() : '';
         if (nowDone) {
           state.completedSprintDays[sv.key] = true;
-          if (sv.viewDay === sv.activeDayNum) state.completedMicroWins[ed.date] = true;
+          state.completedMicroWins[ed.date] = true;
         } else {
           delete state.completedSprintDays[sv.key];
-          if (sv.viewDay === sv.activeDayNum) delete state.completedMicroWins[ed.date];
+          delete state.completedMicroWins[ed.date];
         }
         saveState();
         renderFeedbackWorkshop();
         renderReadingProgress();
         if (nowDone) {
-          showToast(`扎实推进！Day ${sv.viewDay} 已打卡，成长进度 +1！`);
+          showToast(`Day ${sv.activeDayNum} 打卡成功！明晚更新后将自动解锁下一天任务。`);
           if (typeof confetti === 'function') {
             confetti({ particleCount: 55, spread: 60, origin: { y: 0.72 } });
           }
+        } else {
+          showToast(`已取消 Day ${sv.activeDayNum} 打卡，未打卡前任务将保持锁定不刷新。`);
         }
       });
 
