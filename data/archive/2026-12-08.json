@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-08",
+  "issue": "第 342 期",
+  "focus": "工业与特种物理AI闭环 · 36 分钟预算",
+  "headline": "物理AI闭环：灵巧手降本与PID手感",
+  "subtitle": "人形机器人上产线卡在成本，灵巧手占BOM三成；触觉数据与PID反馈是破局点。今天不追风口，只拆ROI与今晚就能上手的闭环手感。",
+  "defaultTrack": "2B",
+  "defaultSalary": "embodied_fleet",
+  "signals": [
+    {
+      "label": "灵巧手BOM占比",
+      "value": "20-30%",
+      "sub": "多指触觉灵巧手是物理AI闭环成本核心"
+    },
+    {
+      "label": "矿山巡检ROI",
+      "value": "10-18个月",
+      "sub": "防爆特种场景已跑通商业闭环"
+    },
+    {
+      "label": "深圳机器人产值",
+      "value": "2400亿",
+      "sub": "2026产业集群支撑物理AI量产"
+    },
+    {
+      "label": "物理AI TAM 2035",
+      "value": "6000亿美元",
+      "sub": "CAGR 28-39%，工业特种为最大增量"
+    }
+  ],
+  "aiDeepDive": {
+    "productAndCommercial": "今日焦点：人形机器人上工厂仍受成本掣肘，The Robot Report 直言“成本不降，规模难起”。灵巧手占整机BOM 20-30%，是降本主战场。深圳供应链把多指触觉手从数万美元压向千元级，矿山防爆巡检ROI已做到10-18个月。Google DeepMind 开源 MuJoCo 持续降低仿真门槛，天授（Tianshou）等RL库让策略训练平民化。产品形态正从“炫技 demo”转向“产线工位”：先切特种巡检、再攻柔性装配，闭环数据反哺模型。",
+    "techSummary": "底层拐点有三：一是触觉表征不再依赖共享隐空间，Explicit Contact Fields 让跨传感器触觉可迁移，降低灵巧手数据采集成本；二是MuJoCo/Isaac Lab 把接触动力学仿真做到实时，Sim2Real 差距缩小；三是VLA模型与PID底层控制分层，高层语义规划、低层毫秒级闭环。产业链上，灵巧手、力控关节、防爆本体成为价值高地，仿真与数据服务同步起量。",
+    "roleInsight": "高附加值岗位集中在“灵巧手控制全栈”：触觉驱动固件、力位混合控制、Sim2Real 迁移。美国应届约12-15万美元，资深18-25万，Lead 30万+；中国应届25-40万人民币，资深60-90万，Lead 120万+；韩国KAIST/SNU 博士起薪约6-8千万韩元（按PPP约合中国1.5倍）。核心壁垒不是调包，而是能把接触力、延迟、抖动讲清楚，并用PID/阻抗控制把良率做上去。",
+    "labSpotlight": "美国CMU RI 机器人所、MIT CSAIL Tedrake 组专注欠驱动与接触控制；韩国KAIST HUBO 与SNU触觉实验室全奖免学费，适合做灵巧手硬件；欧洲ETH RSL ANYmal 与EPFL LASA 强在腿足与模仿学习；新加坡NUS ARC 认知机器人、NTU MARS Lab 有NVIDIA Grant。套磁切入点：先复现其开源MuJoCo模型，附上PID调参曲线与失败复盘，比空谈兴趣有效。",
+    "beginnerPath": "今晚零门槛三步：① 装MuJoCo（pip install mujoco），跑官方hello.xml看单摆；② 用Python写位置式PID，控制单摆到目标角，记录超调与稳态误差；③ 把Kp/Ki/Kd三组曲线截图存档。免费资源：DeepMind MuJoCo官方教程、d2l.ai 强化学习章节、鱼香ROS 2 的PID讲解。不用GPU，笔记本即可。",
+    "studentStrategy": "避开“卷大模型参数”的红海，用最小算力建立控制直觉复利：每周精调一个PID场景（温控/倒立摆/关节），把超调、响应、稳态误差做成个人曲线库。同时用Git管理每次参数，半年后你就是同学里唯一能拿出“物理手感证据链”的人。"
+  },
+  "sprint": {
+    "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
+    "lang": "Python / PID",
+    "seriesTitle": "自动化小白启蒙：工程基建 × 物理直觉 × 跨产业多语言初探",
+    "day": 2,
+    "totalDays": 10,
+    "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
+    "connectionHint": "承接Day 1终端与Git：今天用Python写PID并提交版本；为明日MJCF运动学树铺垫关节控制直觉。",
+    "title": "Day 2：闭环反馈与 PID 物理手感 (Closed-Loop Feedback & PID)（中英双语标题）",
+    "duration": "约 35–40 分钟 · 中英双语体系",
+    "desc": "从“开环瞎猜”到“闭环纠偏”：用生活类比建立反馈直觉，手写位置式PID控制单摆，理解Kp/Ki/Kd的物理手感，为明日MJCF关节建模打底。",
+    "terms": [
+      {
+        "en": "Closed-Loop Feedback",
+        "cn": "闭环反馈：测量输出并回传误差，系统自动纠偏"
+      },
+      {
+        "en": "Proportional-Integral-Derivative (PID)",
+        "cn": "比例-积分-微分控制器：按误差、累积误差、误差变化率三项合力输出"
+      },
+      {
+        "en": "Overshoot & Steady-State Error",
+        "cn": "超调与稳态误差：响应冲过头多少、最终差多少，衡量手感的两把尺"
+      }
+    ],
+    "theory": "想象你端一杯水走路：眼睛看水面晃（测量），手自动反向补偿（反馈），这就是Closed-Loop。PID把“差多少”拆成三份：P按当前误差出力，像弹簧；I累积历史误差，消除稳态偏差，像记仇；D看误差变化速度，提前刹车防超调，像预判。三者相加得到控制量。调参口诀：先P后I再D，超调加D，静差加I。英文关键词：error、setpoint、control output、overshoot、steady-state error。",
+    "usageGuide": "零门槛演练场：本地终端执行 pip install mujoco numpy matplotlib，然后运行下方代码。成功画面：弹出窗口显示单摆角度从0°快速逼近45°目标，曲线先冲高再回落稳定，终端打印最终误差<0.5°。若报错，先确认Python≥3.9，再pip install --upgrade mujoco。",
+    "steps": [
+      "【10 min】起步：打开终端，建文件夹pid_day2，git init，创建pid_pendulum.py，粘贴代码并跑通，观察默认Kp=2,Ki=0.1,Kd=0.5的响应曲线。",
+      "【15 min】核心动手：把Kp改成0.5、5、10三组，分别记录超调量与稳定时间；再把Ki从0调到0.5，观察稳态误差消失过程；最后调Kd抑制超调。每组截图存figs/并用git commit。",
+      "【10 min】复盘：用中英双语在README写三行结论——P太大→振荡(oscillation)，I消除静差(steady-state error)，D抑制超调(overshoot)；并自测：若目标从45°变90°，哪项参数先调？"
+    ],
+    "code": "import mujoco, numpy as np, matplotlib.pyplot as plt\nm = mujoco.MjModel.from_xml_string('<mujoco><worldbody><body><joint type=\"hinge\"/><geom type=\"capsule\" fromto=\"0 0 0 0 0 -1\" size=\".05\"/></body></worldbody><actuator><motor joint=\"0\"/></actuator></mujoco>')\nd = mujoco.MjData(m); target=np.deg2rad(45); Kp,Ki,Kd=2.0,0.1,0.5; err_i=0; prev=0; hist=[]\nfor t in range(2000):\n    err = target - d.qpos[0]; err_i += err*0.002; der = (err-prev)/0.002; prev=err\n    d.ctrl[0] = Kp*err + Ki*err_i + Kd*der\n    mujoco.mj_step(m,d); hist.append(d.qpos[0])\nplt.plot(np.rad2deg(hist)); plt.axhline(45,ls='--'); plt.xlabel('step'); plt.ylabel('angle(deg)'); plt.show()\nprint('final error deg:', abs(np.rad2deg(target-d.qpos[0])))",
+    "verify": "能跑出单摆角度收敛到45°±0.5°的曲线，并说出Kp/Ki/Kd各调大后的现象。"
+  },
+  "microWin": {
+    "title": "Day 2：闭环反馈与 PID 物理手感 (Closed-Loop Feedback & PID)（中英双语标题）",
+    "duration": "约 15 分钟",
+    "desc": "从“开环瞎猜”到“闭环纠偏”：用生活类比建立反馈直觉，手写位置式PID控制单摆，理解Kp/Ki/Kd的物理手感，为明日MJCF关节建模打底。",
+    "code": "import mujoco, numpy as np, matplotlib.pyplot as plt\nm = mujoco.MjModel.from_xml_string('<mujoco><worldbody><body><joint type=\"hinge\"/><geom type=\"capsule\" fromto=\"0 0 0 0 0 -1\" size=\".05\"/></body></worldbody><actuator><motor joint=\"0\"/></actuator></mujoco>')\nd = mujoco.MjData(m); target=np.deg2rad(45); Kp,Ki,Kd=2.0,0.1,0.5; err_i=0; prev=0; hist=[]\nfor t in range(2000):\n    err = target - d.qpos[0]; err_i += err*0.002; der = (err-prev)/0.002; prev=err\n    d.ctrl[0] = Kp*err + Ki*err_i + Kd*der\n    mujoco.mj_step(m,d); hist.append(d.qpos[0])\nplt.plot(np.rad2deg(hist)); plt.axhline(45,ls='--'); plt.xlabel('step'); plt.ylabel('angle(deg)'); plt.show()\nprint('final error deg:', abs(np.rad2deg(target-d.qpos[0])))",
+    "verify": "能跑出单摆角度收敛到45°±0.5°的曲线，并说出Kp/Ki/Kd各调大后的现象。"
+  },
+  "distilledSignals": [
+    {
+      "type": "前沿产品",
+      "shortTitle": "MuJoCo开源物理引擎破1.8万星",
+      "summary": "DeepMind的MuJoCo以接触动力学见长，实时仿真灵巧手与关节，成为物理AI闭环训练标配，大幅降低Sim2Real门槛。",
+      "takeaway": "物理仿真平民化，零算力也能练手感",
+      "url": "https://github.com/google-deepmind/mujoco"
+    },
+    {
+      "type": "商业落地",
+      "shortTitle": "人形上产线卡在成本关",
+      "summary": "The Robot Report指出人形机器人若成本不降难在工厂规模化；灵巧手占BOM 20-30%，降本与ROI成落地生死线。",
+      "takeaway": "先算ROI再谈量产，特种场景先跑通",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNjNyRF9wQW1LemQ3c0lKR0dRT2Fmek54MkJxVEQ3NzAyY201b2FuZFFwV0RGd2loYkVZelBwRmp2TWlVTGpxMEY3TnByM2h0TlhkU2FjaXF2dkIxV0NhUk9RaDludWtuLTJzY3FVYVNleHhUQllBVm9hVGQ5b0ZYRDl1WjdQU19fZ3VvSm4ySVU?oc=5"
+    },
+    {
+      "type": "商业与社区",
+      "shortTitle": "假肢数据反哺机器人灵巧操作",
+      "summary": "用人类假肢的触觉与运动数据训练机器人，弥补真实操作数据稀缺，提升抓取泛化，为灵巧手控制提供新数据源。",
+      "takeaway": "人类操作数据是灵巧手的隐藏金矿",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONVk2MG1sa3pkNGFJeV9idFhMRl9EX3dGZGVDMkdKZFNoQnBJTFdUQXU5NnliUUhhYnZ3RU4yQ0hDcTdqVi1SdGFFUE05WXNvSVItNGN5WVJEandERTRXS3ljRDhzaWhGek5CMnlFblE1THVlcVVJSnUwcXBXZlktRFJTUDB3MEZHTzlmc3JNcV91NklwcnFDMWhSN0pZM3Z4V1JqRTNrMnJJZzBR?oc=5"
+    },
+    {
+      "type": "岗位薪资",
+      "shortTitle": "灵巧手控制全栈薪资领跑",
+      "summary": "触觉驱动+力位混合控制+Sim2Real人才稀缺：美国应届12-15万美元，中国应届25-40万人民币，韩国博士按PPP约中国1.5倍。",
+      "takeaway": "会调接触力与延迟，比会调参更值钱",
+      "url": "https://github.com/thu-ml/tianshou"
+    },
+    {
+      "type": "学术论文",
+      "shortTitle": "LLM生成情感触觉用于人机交互",
+      "summary": "论文探索大模型生成“可解码的情感触觉”信号，让机器人抚摸表达情绪，为人机信任与陪伴场景提供触觉语义层。",
+      "takeaway": "触觉不只是力，还能承载情感语义",
+      "url": "http://arxiv.org/abs/2612.09193v1"
+    },
+    {
+      "type": "生态标准",
+      "shortTitle": "跨传感器触觉表征无需共享隐空间",
+      "summary": "Explicit Contact Fields提出显式接触场，让不同触觉传感器数据可直接对齐迁移，降低灵巧手多传感器融合与数据采集成本。",
+      "takeaway": "触觉表征标准化，跨硬件迁移更省数据",
+      "url": "http://arxiv.org/abs/2612.09141v1"
+    }
+  ],
+  "dailySpark": {
+    "triviaTitle": "PID竟源自百年前船舵自动纠偏",
+    "triviaBody": "1920年代，船舶在风浪中靠人掌舵极易偏航。工程师用陀螺仪测偏角，按比例、积分、微分三项合力驱动舵机，诞生最早PID。二战时它被用于火炮瞄准，如今你的无人机、热水器、灵巧手关节都在用它——原理百年未变，手感却常调常新。",
+    "skillTag": "工程思维",
+    "skillTitle": "调参先画曲线再动手 (Plot Before Tune)",
+    "skillBody": "每次改Kp/Ki/Kd前，先把上一组响应曲线截图存档并命名kp2_ki0.1_kd0.5.png。人眼对曲线形状的记忆远弱于对数字的记忆，有了历史曲线对比，你能一眼看出是超调还是静差，避免“凭感觉乱调”。",
+    "quizQ": "单摆稳态时总差2°，优先调哪个参数？",
+    "quizA": "积分项Ki。稳态误差是P无法消除的残差，I会累积历史误差持续出力，直到误差归零；但Ki过大会引入振荡，记得配合D抑制。"
+  },
+  "quote": "闭环的意义不是永不偏离，而是每次偏离都能温柔地纠回来。",
+  "tip": "36分钟到点就停。若PID曲线仍振荡，先保存截图明天再看——大脑在睡眠中会自动整理控制直觉，硬扛只会制造焦虑。",
+  "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
+  "updated_at_bjt": "2026-12-08 11:48:30 +08:00",
+  "reading_budget_minutes": 36,
+  "liveSignals": [
+    {
+      "type": "前沿产品",
+      "title": "google-deepmind/mujoco (★18797): Multi-Joint dynamics with Contact. A general purpose physics simulator.",
+      "url": "https://github.com/google-deepmind/mujoco"
+    },
+    {
+      "type": "前沿产品",
+      "title": "thu-ml/tianshou (★11069): An elegant PyTorch deep reinforcement learning library.",
+      "url": "https://github.com/thu-ml/tianshou"
+    },
+    {
+      "type": "商业落地",
+      "title": "Humanoids won’t scale on factory floors until costs drop - The Robot Report",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNjNyRF9wYW1LemQ3c0lKR0dRT2Fmek54MkJxVEQ3NzAyY201b2FuZFFwV0RGd2loYkVZelBwRmp2TWlVTGpxMEY3TnByM2h0TlhkU2FjaXF2dkIxV0NhUk9RaDludWtuLTJzY3FVYVNleHhUQllBVm9hVGQ5b0ZYRDl1WjdQU19fZ3VvSm4ySVU?oc=5"
+    },
+    {
+      "type": "商业落地",
+      "title": "Advancing robotic capabilities through human prosthetic data - Today's Medical Developments",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONVk2MG1sa3pkNGFJeV9idFhMRl9EX3dGZGVDMkdKZFNoQnBJTFdUQXU5NnliUUhhYnZ3RU4yQ0hDcTdqVi1SdGFFUE05WXNvSVItNGN5WVJEandERTRXS3ljRDhzaWhGek5CMnlFblE1THVlcVVJSnUwcXBXZlktRFJTUDB3MEZHTzlmc3JNcV91NklwcnFDMWhSN0pZM3Z4V1JqRTNrMnJJZzBR?oc=5"
+    },
+    {
+      "type": "学术论文",
+      "title": "Beyond Decodability: Understanding LLM-Generated Affective Touch for Human-Robot Interaction",
+      "url": "http://arxiv.org/abs/2612.09193v1"
+    },
+    {
+      "type": "学术论文",
+      "title": "Explicit Contact Fields: Cross-Sensor Tactile Representation without a Shared Latent Space",
+      "url": "http://arxiv.org/abs/2612.09141v1"
+    }
+  ]
+}

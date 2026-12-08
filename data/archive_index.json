@@ -1,7 +1,15 @@
 {
   "retention_days": 40,
-  "updated_at_bjt": "2026-12-07 22:40:27 +08:00",
+  "updated_at_bjt": "2026-12-08 11:48:30 +08:00",
   "editions": [
+    {
+      "date": "2026-12-08",
+      "issue": "第 342 期",
+      "focus": "工业与特种物理AI闭环 · 36 分钟预算",
+      "headline": "物理AI闭环：灵巧手降本与PID手感",
+      "subtitle": "人形机器人上产线卡在成本，灵巧手占BOM三成；触觉数据与PID反馈是破局点。今天不追风口，只拆ROI与今晚就能上手的闭环手感。",
+      "file": "data/archive/2026-12-08.json"
+    },
     {
       "date": "2026-12-07",
       "issue": "第 341 期",
