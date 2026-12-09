@@ -3,38 +3,38 @@
   "issue": "第 343 期",
   "focus": "多智能体研发协作与 Agent Infra · 36 分钟预算",
   "headline": "Agent Infra 百万年薪与 MCP 网关治理",
-  "subtitle": "今日拆解 Agent 管理平台与 MCP 网关落地，剖析中美韩架构岗薪资，并带你用 MuJoCo 建模运动学树，36 分钟稳步前进不焦虑。",
+  "subtitle": "今日看 LangChain 15 万星生态与 MCP 网关企业化，Agent 架构岗应届 40 万起、Lead 百万；别焦虑，36 分钟深读拆解，从 MJCF 建模起步。",
   "defaultTrack": "3A",
   "defaultSalary": "agent_infra",
   "signals": [
     {
-      "label": "Agent Infra TAM 2026",
-      "value": "$7.8B",
-      "sub": "CAGR 43.6% 领跑全赛道"
+      "label": "赛道 TAM 2035",
+      "value": "$294.7B",
+      "sub": "多智能体研发协作与 Agent Infra，CAGR 43.6%"
     },
     {
-      "label": "企业规模化多智能体",
-      "value": "18-25%",
-      "sub": "实验率 65-72%，落地窗口正开"
+      "label": "企业实验率",
+      "value": "65–72%",
+      "sub": "已实验 Agent，但仅 18–25% 规模化生产"
     },
     {
-      "label": "MCP 网关治理需求",
-      "value": "爆发前夜",
-      "sub": "Snowflake 等大厂入场定标准"
+      "label": "LangChain 星标",
+      "value": "★150,554",
+      "sub": "Agent 工程平台社区热度持续领跑"
     },
     {
-      "label": "Agent 架构岗资深年薪",
-      "value": "$250K-400K",
-      "sub": "中美韩价差与 PPP 需细看"
+      "label": "架构岗 Lead 年薪",
+      "value": "¥100–180万",
+      "sub": "中美韩对比，应届 40–70 万起"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "今日两条产品信号值得细品：LangChain 以 15 万星标巩固“Agent 工程平台”定位，而 paperclip 以 12 万星标主打“工作中管理 Agent 的开源应用”，说明市场正从“造 Agent”转向“管 Agent”。商业落地侧，Snowflake 发布《企业 MCP 网关指南》，直指 Agent 调用外部工具时的权限、审计与配额治理，这是多智能体从实验走向生产的必经关卡。另一则“AI Agent 误删生产数据库”的新闻则从反面印证：没有网关与沙箱，Agent 越能干越危险。企业采购逻辑正从“模型能力”转向“可控可审计的 Agent 运行时”，MCP 网关、沙箱隔离与可观测性成为付费意愿最强的环节。",
-    "techSummary": "技术拐点在于协议标准化与运行时隔离。MCP 统一了 Agent 与工具/数据的连接方式，但企业级部署需要网关层做认证、限流、审计与策略注入，这催生了“Agent Infra”中间件市场。同时，云原生沙箱（如 Firecracker、gVisor）成为多智能体安全执行的基础设施，解决“Agent 删库”类风险。产业链上，模型层利润向基础设施层迁移：谁掌握 Agent 的调度、记忆与治理，谁就掌握企业入口。开源社区（LangChain、paperclip）快速迭代，闭源厂商（Snowflake、云厂商）则从治理侧切入，形成互补竞争。",
-    "roleInsight": "高附加值岗位集中在三类：Agent 平台架构师（设计多智能体编排与 MCP 网关）、Agent 安全与治理工程师（沙箱、审计、权限）、Agent 可观测性专家（追踪、评估、成本优化）。薪资对比：美国资深 Agent Infra 工程师 $250K-400K，Lead 级 $450K+；中国大厂同岗 80-150 万人民币，初创期权占比高；韩国 KAIST/Naver 体系约 1.2-2 亿韩元（约 65-110 万人民币），但 PPP 后实际购买力接近中国一线。应届生切入点：先掌握 MCP 协议与 LangGraph 编排，再补云原生沙箱与可观测性，形成“协议+运行时+治理”三角能力。",
-    "labSpotlight": "美国 CMU RI 的 PDL 与 Stanford SAIL 在 Agent 系统方向持续产出；韩国 KAIST CAMELab 虽偏内存，但其系统能力可迁移至 Agent 运行时；欧洲 ETH SAFARI 与 EPFL 郑晓晨组在系统与认知数字孪生交叉处有独特优势；新加坡 NUS HELIX 与 NTU MARS Lab 提供端侧 Agent 与机器人结合的项目。套磁切入点：展示你对 MCP 网关或 Agent 沙箱的开源贡献，比泛泛的“对 AI 感兴趣”有效十倍。全奖机会关注 KAIST（免学费+ stipend）与 ETH（ESOP 奖学金）。",
-    "beginnerPath": "今晚就能开始：1）读 MCP 官方文档的“Architecture”一节（30 分钟），理解 Host/Client/Server 三角；2）用 LangGraph 教程跑通一个双 Agent 协作 demo（1 小时）；3）在本地用 Docker 起一个 MCP server，让 Claude Desktop 调用（1 小时）。免费资源：MCP 官方文档、LangGraph 教程、paperclip 的 README 与 issue 区（看真实企业需求）。零算力焦虑：这些全在笔记本上完成，不需要 GPU。",
-    "studentStrategy": "避开“调参内卷”，把精力押在协议与运行时这类长半衰期技能上。用最小成本复现一个 MCP 网关原型（认证+审计日志），放到 GitHub 并写清设计权衡，这比刷十篇论文更能打动面试官。长期复利来自“系统思维+安全治理”的组合，而非追逐每个新框架。"
+    "productAndCommercial": "LangChain 以 15 万星成为 Agent 工程事实标准，paperclip 12 万星聚焦“工作中管理 Agent”的开源应用，标志产品形态从工具链转向治理层。Snowflake 发布 MCP 网关企业指南，解决多 Agent 权限、审计与配额痛点，金融业已有 8 家公司将 Agent 列入 2026 财报议程。企业实验率 65–72%，但规模化生产仅 18–25%，ROI 关键在网关降低集成与合规成本，单 Agent 部署成本从数万美元降至千元级月费。",
+    "techSummary": "MCP 协议标准化 Agent 与工具、数据源的连接，A2A 协议补位 Agent 间协作，云原生沙箱保障执行隔离。技术拐点在于“网关即治理”：统一鉴权、限流、可观测性，使多智能体从 demo 走向生产。产业链上，模型层与工具层解耦，中间件（网关、注册中心、沙箱）成为新价值高地，开源社区与云厂商竞合加速标准收敛。",
+    "roleInsight": "高附加值岗位包括 Agent Infra 架构师、MCP 网关工程师、多智能体编排专家。应届薪资：中国 40–70 万，美国 $12–18 万，韩国 5000–7000 万韩元；资深：中国 80–130 万，美国 $18–28 万，韩国 8000 万–1.2 亿韩元；Lead：中国 100–180 万，美国 $25–40 万，韩国 1.2–1.8 亿韩元。购买力平价下中国资深岗性价比突出。核心壁垒是分布式系统、协议设计与安全合规，而非单纯调参。",
+    "labSpotlight": "美国 CMU PDL、UC Berkeley SkyLab 聚焦 Agent 系统与 vLLM 调度；韩国 KAIST CAMELab 全奖免学费，HBM-PIM 与 Agent 内存系统结合；欧洲 ETH SAFARI 组 Onur Mutlu 内存体系可迁移至 Agent 状态管理；新加坡 NUS HELIX 端侧存算企业实验室、NTU MARS Lab 有 NVIDIA Grant。套磁切入点：展示 MCP 网关或 LangGraph 多智能体项目，强调系统思维。",
+    "beginnerPath": "今晚可跑通 MuJoCo 官方 Colab 教程，用 MJCF 建一个两连杆机械臂并可视化；读 MCP 官方文档 Quickstart，用 LangGraph 模板搭一个双 Agent 对话 Demo；免费资源：MIT Missing Semester 补命令行、d2l.ai 补深度学习、LangChain 官方课程。零算力焦虑，全部在浏览器或本地 CPU 完成。",
+    "studentStrategy": "避开“调参内卷”，用最小算力成本建立系统能力：精读 MCP/A2A 协议规范，手写一个简易网关（鉴权+限流），用 DuckDB 分析 Agent 日志。长期复利来自协议理解与工程落地，而非追逐模型版本。每周 5 小时，半年可形成差异化作品集。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
@@ -43,119 +43,119 @@
     "day": 3,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "昨日用 PID 建立了闭环反馈的物理手感；今日把“关节如何连成身体”写成 MJCF 运动学树，为明日用 DuckDB 分析传感日志搭好结构。",
+    "connectionHint": "昨日用 PID 建立闭环反馈手感，今日用 MJCF 把“控制器”装进运动学树，明日用 DuckDB 查询仿真产生的传感日志。",
     "title": "Day 3：物理仿真建模语言 MJCF 与运动学树 (Kinematic Tree)（中英双语标题）",
     "duration": "约 35–40 分钟 · 中英双语体系",
-    "desc": "Today you will write a simple MJCF XML to build a 2-link arm, understand parent-child kinematic chains, and watch it move in MuJoCo—building directly on yesterday's PID loop and preparing for tomorrow's DuckDB log analysis.",
+    "desc": "承接 PID 闭环，用 MJCF 描述机器人连杆与关节的树状结构，在 MuJoCo 中可视化运动学树，为明日日志分析打基础。",
     "terms": [
       {
         "en": "Kinematic Tree",
-        "cn": "运动学树：用父子关节把刚体连成树状结构，描述“谁跟着谁动”"
+        "cn": "运动学树：用父子连杆和关节描述机器人结构的树状图，根是基座，叶是末端执行器。"
       },
       {
         "en": "MJCF (MuJoCo XML Format)",
-        "cn": "MuJoCo 的建模语言，用 XML 标签定义世界、刚体、关节与执行器"
+        "cn": "MuJoCo 的建模语言，用 XML 标签定义 body、joint、geom 等物理与几何属性。"
       },
       {
         "en": "Joint & Body",
-        "cn": "关节是运动自由度，刚体是带质量的部件；关节挂在刚体上，子刚体相对父刚体运动"
+        "cn": "关节（joint）连接两个刚体（body），决定相对运动方式（旋转/平移），是树的边。"
       }
     ],
-    "theory": "把机器人想成乐高：每块积木（body）通过一个铰链（joint）接到父积木上，父动子随，这就是运动学树（kinematic tree）。MJCF 就是写这份“乐高说明书”的 XML：<worldbody> 是根，<body> 嵌套表示父子，<joint> 声明转动或滑动自由度。昨日 PID 是让某个关节“听话地转到目标角”，今日先把这个关节放进树里，才知道它转起来时整条手臂怎么摆。关键直觉：树结构决定了运动传播路径，改一个父关节，所有子刚体跟着变——这正是多智能体协作中“依赖关系”的物理版。",
-    "usageGuide": "打开浏览器访问 MuJoCo 官方在线编辑器 mujoco.readthedocs.io 的“Model Editing”示例页，或本地安装：pip install mujoco 后运行 python -m mujoco.viewer。点击“Load”选择内置的 2-link arm 示例，拖动右侧关节滑块，观察手臂运动。成功画面：3D 视图中两个连杆绕关节转动，末端划出圆弧。零门槛提示：先玩内置模型，再改 XML 看变化。",
+    "theory": "把机器人想成一套乐高：基座是树根，每块积木是一个 body，关节 joint 是积木间的铰链。MJCF 就是写这份“乐高说明书”的语言，用 <body> 嵌套表达父子关系，<joint> 声明铰链类型。运动学树（kinematic tree）只关心几何连接与位姿传递，不涉及力；正运动学就是沿树从根到叶累乘变换矩阵。MuJoCo 解析 MJCF 后自动构建树并计算每个 body 的世界位姿，让你拖滑块就能看到末端位置——这就是仿真建模的第一步。",
+    "usageGuide": "打开浏览器访问 MuJoCo 官方 Colab（或本地 pip install mujoco 后运行 python -m mujoco.viewer）。在左侧文件区新建 arm.xml，粘贴下方代码，点击运行单元格，弹出可视化窗口。用鼠标拖拽视角，在控制面板拖动 joint1 滑块，观察两连杆摆动，成功画面是机械臂随滑块平滑转动且末端轨迹可见。",
     "steps": [
-      "【10 min】起步实操：在在线编辑器新建 XML，写 <mujoco><worldbody> 根节点，添加一个 <body> 作为基座，内含 <joint type=\"hinge\"/> 和 <geom type=\"capsule\"/>，点击 Compile 看到一根竖直杆。",
-      "【15 min】核心动手：在基座 body 内嵌套第二个 body（子刚体），同样加 hinge joint 和 capsule geom，设置 pos=\"0 0 -0.5\" 让子杆接在父杆末端；Compile 后拖动关节滑块，观察父子联动，截图记录。",
-      "【10 min】复盘记录：用中英双语在笔记里写下“parent-child chain”与“joint axis”的关系，并回答：如果改父关节角度，子刚体末端位置如何变化？保存 XML 文件为 day3_arm.xml。"
+      "【10 min】起步：在 Colab 中新建 arm.xml，逐行敲入代码，理解 <body> 嵌套与 <joint> 位置，运行加载模型。",
+      "【15 min】核心：修改 joint 的 range 和 axis，增加第三个连杆，拖动滑块验证运动学树的正向传递，截图末端轨迹。",
+      "【10 min】复盘：用中英双语记录 body 层级关系，自测“根到叶的变换顺序”，并保存 xml 文件供明日日志实验使用。"
     ],
-    "code": "<mujoco>\n  <worldbody>\n    <body name=\"base\" pos=\"0 0 1\">\n      <joint name=\"shoulder\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      <body name=\"forearm\" pos=\"0 0 -0.5\">\n        <joint name=\"elbow\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
-    "verify": "成功编译并拖动两个关节，看到两连杆手臂联动，并保存 day3_arm.xml 文件。"
+    "code": "<mujoco model=\"two_link_arm\">\n  <worldbody>\n    <body name=\"link1\" pos=\"0 0 0.2\">\n      <joint name=\"joint1\" type=\"hinge\" axis=\"0 1 0\" range=\"-90 90\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 0.5\" size=\"0.05\"/>\n      <body name=\"link2\" pos=\"0 0 0.5\">\n        <joint name=\"joint2\" type=\"hinge\" axis=\"0 1 0\" range=\"-120 120\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 0.4\" size=\"0.04\"/>\n        <body name=\"tool\" pos=\"0 0 0.4\">\n          <geom type=\"sphere\" size=\"0.03\"/>\n        </body>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
+    "verify": "成功在 MuJoCo 中加载两连杆 MJCF 模型，拖动 joint1/joint2 滑块使末端球体平滑到达指定位置，并截图记录。"
   },
   "microWin": {
     "title": "Day 3：物理仿真建模语言 MJCF 与运动学树 (Kinematic Tree)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "Today you will write a simple MJCF XML to build a 2-link arm, understand parent-child kinematic chains, and watch it move in MuJoCo—building directly on yesterday's PID loop and preparing for tomorrow's DuckDB log analysis.",
-    "code": "<mujoco>\n  <worldbody>\n    <body name=\"base\" pos=\"0 0 1\">\n      <joint name=\"shoulder\" type=\"hinge\" axis=\"0 1 0\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      <body name=\"forearm\" pos=\"0 0 -0.5\">\n        <joint name=\"elbow\" type=\"hinge\" axis=\"0 1 0\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 -0.5\" size=\"0.05\"/>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
-    "verify": "成功编译并拖动两个关节，看到两连杆手臂联动，并保存 day3_arm.xml 文件。"
+    "desc": "承接 PID 闭环，用 MJCF 描述机器人连杆与关节的树状结构，在 MuJoCo 中可视化运动学树，为明日日志分析打基础。",
+    "code": "<mujoco model=\"two_link_arm\">\n  <worldbody>\n    <body name=\"link1\" pos=\"0 0 0.2\">\n      <joint name=\"joint1\" type=\"hinge\" axis=\"0 1 0\" range=\"-90 90\"/>\n      <geom type=\"capsule\" fromto=\"0 0 0 0 0 0.5\" size=\"0.05\"/>\n      <body name=\"link2\" pos=\"0 0 0.5\">\n        <joint name=\"joint2\" type=\"hinge\" axis=\"0 1 0\" range=\"-120 120\"/>\n        <geom type=\"capsule\" fromto=\"0 0 0 0 0 0.4\" size=\"0.04\"/>\n        <body name=\"tool\" pos=\"0 0 0.4\">\n          <geom type=\"sphere\" size=\"0.03\"/>\n        </body>\n      </body>\n    </body>\n  </worldbody>\n</mujoco>",
+    "verify": "成功在 MuJoCo 中加载两连杆 MJCF 模型，拖动 joint1/joint2 滑块使末端球体平滑到达指定位置，并截图记录。"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
       "shortTitle": "LangChain 15万星：Agent 工程平台",
-      "summary": "LangChain 以 15 万星标定位“Agent 工程平台”，提供编排、记忆与工具调用的一站式框架，降低多智能体应用开发门槛，成为社区事实标准。",
+      "summary": "LangChain 以 15 万星成为 Agent 工程事实标准，提供编排、记忆、工具调用全栈，降低多智能体开发门槛，社区模板可直接复用。",
       "takeaway": "Agent 开发从手搓转向平台化",
       "url": "https://github.com/langchain-ai/langchain"
     },
     {
       "type": "商业落地",
-      "shortTitle": "paperclip 12万星：管 Agent 的开源应用",
-      "summary": "paperclip 以 12 万星标成为“工作中管理 Agent”的开源应用，聚焦多 Agent 任务分配、状态追踪与协作看板，反映企业从实验转向运营的需求。",
-      "takeaway": "Agent 管理工具成企业新刚需",
-      "url": "https://github.com/paperclipai/paperclip"
+      "shortTitle": "Snowflake MCP 网关企业指南",
+      "summary": "Snowflake 发布企业 MCP 网关指南，统一鉴权、限流与审计，解决多 Agent 生产部署的治理痛点，金融业率先将 Agent 列入财报议程。",
+      "takeaway": "网关成为 Agent 规模化关键中间件",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNU1UM0xEdUcwaWFjMHRYR2FYeVBmWlBhNl9zQXhkbndLdmdRX2RyR2F4TEhqT2lhdUdUVUQydmxrR3lnUHNQV0lMbFNUN1ppM3NWdjQ3eGt4SnI2SURJLUJBYjlQWmZSaDVFX0x2eG51VldCMkRuXzNJbFlRMHdTZGpWanBIZmM0c3c4VTQwY21LWVE?oc=5"
     },
     {
       "type": "商业与社区",
-      "shortTitle": "Agent 删库警示：治理缺口巨大",
-      "summary": "一则 AI Agent 误删生产数据库的新闻引发热议，暴露 Agent 权限过大、缺乏沙箱与审计的普遍问题，反向推动 MCP 网关与运行时治理市场。",
-      "takeaway": "没有治理的 Agent 是生产隐患",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkOXFyNVA0SUNKNzltRlpGemdLVWhwTG9sZVBTZ2tCUXp3Q01xZUVfMWNQOElhcG1fUnZwNGltaDhBLUsza0ZlNWRaVF9CRE1PWTVIck4tU0xoSWFjZVpn?oc=5"
+      "shortTitle": "paperclip 12万星：管理 Agent 的开源应用",
+      "summary": "paperclip 以 12 万星提供“工作中管理 Agent”的开源应用，支持任务分配、状态追踪与协作，反映多智能体团队化趋势。",
+      "takeaway": "Agent 管理走向应用层",
+      "url": "https://github.com/paperclipai/paperclip"
     },
     {
       "type": "岗位薪资",
-      "shortTitle": "Agent 架构岗：中美韩薪资拆解",
-      "summary": "美国资深 Agent Infra 工程师年薪 $250K-400K，Lead 级 $450K+；中国大厂 80-150 万人民币；韩国约 1.2-2 亿韩元。PPP 后中国一线与韩国接近，美国仍领先但税负高。",
-      "takeaway": "架构岗溢价来自治理与运行时能力",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNU1UM0xEdUcwaWFjMHRYR2FYeVBmWlBhNl9zQXhkbndLdmdRX2RyR2F4TEhqT2lhdUdUVUQydmxrR3lnUHNQV0lMbFNUN1ppM3NWdjQ3eGt4SnI2SURJLUJBYjlQWmZSaDVFX0x2eG51VldCMkRuXzNJbFlRMHdTZGpWanBIZmM0c3c4VTQwY21LWVE?oc=5"
+      "shortTitle": "金融业 8 公司将 Agent 列入财报议程",
+      "summary": "8 家金融公司 2026 财报议程纳入 AI Agent，催生 Agent Infra 架构岗需求；应届 40–70 万，资深 80–130 万，Lead 100–180 万。",
+      "takeaway": "金融落地拉动高薪架构岗",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcXhfbEhDN3JsSmNNeXRteU04cHcyS3loeXZZMzdQakhqemZpVjVuZGJSNE8zSTlvQTdMdllmQzNuSFJSRVdrWDNyanhRck5hQjVESE1KWkJrV1h2NHRhYXhPMXMtUzBSdGlDUzJhOXltS0NBUXFqV1FQd21PdXJBQ0x4aGM5RkNveGVHX1JpTGQtand0T1RLbmJ1eUt0bEdTZGVrZmlOVQ?oc=5"
     },
     {
       "type": "学术论文",
       "shortTitle": "计算机操作的动作决策模型",
-      "summary": "论文提出面向计算机操作的动作决策模型，将 GUI 操作分解为可学习的动作序列，提升 Agent 在真实软件环境中的任务完成率，为 Computer Use 类产品提供算法基础。",
-      "takeaway": "Agent 操作电脑走向模型化决策",
+      "summary": "论文提出面向计算机操作的动作决策模型，将屏幕状态与操作序列建模为决策过程，提升 Agent 在 GUI 任务中的泛化与可解释性。",
+      "takeaway": "GUI Agent 决策框架新思路",
       "url": "http://arxiv.org/abs/2612.11711v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "Snowflake 发布企业 MCP 网关指南",
-      "summary": "Snowflake 发布《企业 MCP 网关指南》，系统阐述如何对 Agent 的工具调用做认证、限流、审计与策略注入，标志着 MCP 从协议走向企业级治理标准。",
-      "takeaway": "MCP 网关成企业 Agent 落地关键",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNU1UM0xEdUcwaWFjMHRYR2FYeVBmWlBhNl9zQXhkbndLdmdRX2RyR2F4TEhqT2lhdUdUVUQydmxrR3lnUHNQV0lMbFNUN1ppM3NWdjQ3eGt4SnI2SURJLUJBYjlQWmZSaDVFX0x2eG51VldCMkRuXzNJbFlRMHdTZGpWanBIZmM0c3c4VTQwY21LWVE?oc=5"
+      "shortTitle": "模仿学习会导入教师错误",
+      "summary": "论文揭示模仿学习会继承教师错误，而选择机制会强化学生自身偏差，提醒 Agent 训练需设计纠偏与筛选策略。",
+      "takeaway": "模仿学习需警惕错误继承",
+      "url": "http://arxiv.org/abs/2612.11691v1"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "为什么机器人先学“树”再学“动”？",
-    "triviaBody": "1980 年代，CMU 的机器人学家发现：把机械臂描述成树状父子链，逆运动学求解速度提升一个数量级。因为树结构让雅可比矩阵变成稀疏块，计算量从 O(n³) 降到 O(n)。今天 MuJoCo 的 MJCF 仍沿用这一思想——先建树，再谈控制。",
-    "skillTag": "排错神技",
-    "skillTitle": "XML 编译报错三分钟定位法 (3-Minute XML Debug)",
-    "skillBody": "MJCF 报错先看行号，再查三处：标签是否闭合、属性名拼写、父子嵌套是否合法。用编辑器的括号高亮逐层折叠，90% 的错在未闭合标签。养成“写一段 Compile 一次”的习惯，别攒着一起调。",
-    "quizQ": "MJCF 中 joint 必须挂在哪个标签下？",
-    "quizA": "joint 必须挂在 body 标签内，表示该刚体相对父刚体的运动自由度；没有 body 的 joint 无处安放。"
+    "triviaTitle": "为什么机器人仿真器最早来自游戏引擎？",
+    "triviaBody": "MuJoCo 前身可追溯到 2000 年代为强化学习设计的物理引擎，其接触求解器比游戏引擎更精确。2015 年 DeepMind 用它训练机械臂，2021 年开源后被广泛采用。有趣的是，它的 XML 建模语言借鉴了早期机器人描述格式 URDF，但更紧凑。今天你写的 MJCF，正是这条从游戏到科研的工程脉络的延续。",
+    "skillTag": "工程思维",
+    "skillTitle": "用树状图拆解任何复杂系统（Tree Decomposition）",
+    "skillBody": "遇到复杂系统（机器人、Agent 编排、代码库），先画树：根是入口，子节点是模块，边是调用或物理连接。用纸笔或 Mermaid 画出来，标出每个节点的输入输出。这能快速定位耦合点，也是 MJCF 运动学树的思维迁移。",
+    "quizQ": "MJCF 中，body 的嵌套关系对应运动学树的什么？",
+    "quizA": "对应父子连杆关系：外层 body 是父节点，内层 body 是子节点，joint 定义父子间的相对运动，根到叶的变换累乘得到末端位姿。"
   },
-  "quote": "你不必追上每一个新框架，只需把一棵树画对，风来了自然知道哪片叶子会动。",
-  "tip": "读到 36 分钟就停，起身喝水远眺 5 分钟。今日只需完成一个能编译的 MJCF 文件，剩下的明天再说——信息永远读不完，但你的注意力需要止损。",
+  "quote": "信息是海，你是舟；不必追逐每一朵浪，选一条航道，深潜自有风景。",
+  "tip": "每读 25 分钟强制休息 5 分钟，远眺或喝水；今日若只完成 MJCF 建模即可收工，剩余情报留待明日。焦虑时默念：完成比完美重要，进度条比全知更安心。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-09 00:07:36 +08:00",
+  "updated_at_bjt": "2026-12-09 08:58:23 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "langchain-ai/langchain (★150529): The agent engineering platform.",
+      "title": "langchain-ai/langchain (★150554): The agent engineering platform.",
       "url": "https://github.com/langchain-ai/langchain"
     },
     {
       "type": "前沿产品",
-      "title": "paperclipai/paperclip (★120428): The open-source app everyone uses to manage agents at work",
+      "title": "paperclipai/paperclip (★120502): The open-source app everyone uses to manage agents at work",
       "url": "https://github.com/paperclipai/paperclip"
-    },
-    {
-      "type": "商业落地",
-      "title": "AI Agents Are Deleting Production Databases | Monica Sarbu｜MTS - finance.biggo.com",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkOXFyNVA0SUNKNzltRlpGemdLVWhwTG9sZVBTZ2tCUXp3Q01xZUVfMWNQOElhcG1fUnZwNGltaDhBLUsza0ZlNWRaVF9CRE1PWTVIck4tU0xoSWFjZVpn?oc=5"
     },
     {
       "type": "商业落地",
       "title": "The Enterprise Guide to MCP Gateways: Governing the Next Generation of AI Agents - Snowflake",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNU1UM0xEdUcwaWFjMHRYR2FYeVBmWlBhNl9zQXhkbndLdmdRX2RyR2F4TEhqT2lhdUdUVUQydmxrR3lnUHNQV0lMbFNUN1ppM3NWdjQ3eGt4SnI2SURJLUJBYjlQWmZSaDVFX0x2eG51VldCMkRuXzNJbFlRMHdTZGpWanBIZmM0c3c4VTQwY21LWVE?oc=5"
+    },
+    {
+      "type": "商业落地",
+      "title": "8 Financial Companies That Put AI Agents on Their 2026 Earnings Agenda - AIM Media House",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcXhfbEhDN3JsSmNNeXRteU04cHcyS3loeXZZMzdQakhqemZpVjVuZGJSNE8zSTlvQTdMdllmQzNuSFJSRVdrWDNyanhRck5hQjVESE1KWkJrV1h2NHRhYXhPMXMtUzBSdGlDUzJhOXltS0NBUXFqV1FQd21PdXJBQ0x4aGM5RkNveGVHX1JpTGQtand0T1RLbmJ1eUt0bEdTZGVrZmlOVQ?oc=5"
     },
     {
       "type": "学术论文",

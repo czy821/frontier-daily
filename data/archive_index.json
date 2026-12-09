@@ -1,13 +1,13 @@
 {
   "retention_days": 40,
-  "updated_at_bjt": "2026-12-09 00:07:36 +08:00",
+  "updated_at_bjt": "2026-12-09 08:58:23 +08:00",
   "editions": [
     {
       "date": "2026-12-09",
       "issue": "第 343 期",
       "focus": "多智能体研发协作与 Agent Infra · 36 分钟预算",
       "headline": "Agent Infra 百万年薪与 MCP 网关治理",
-      "subtitle": "今日拆解 Agent 管理平台与 MCP 网关落地，剖析中美韩架构岗薪资，并带你用 MuJoCo 建模运动学树，36 分钟稳步前进不焦虑。",
+      "subtitle": "今日看 LangChain 15 万星生态与 MCP 网关企业化，Agent 架构岗应届 40 万起、Lead 百万；别焦虑，36 分钟深读拆解，从 MJCF 建模起步。",
       "file": "data/archive/2026-12-09.json"
     },
     {
