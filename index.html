@@ -506,12 +506,12 @@
       </div>
     </section>
 
-    <!-- MODULE 5: Anti-Anxiety Positive Feedback Workshop (7 min) -->
+    <!-- MODULE 5: 18-30 Min High-Leverage Mastery Engine -->
     <section id="mod-feedback" class="surface-card rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-emerald-700/25 dark:border-teal-500/30 scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
-          <div class="text-xs font-semibold uppercase tracking-wider accent-jade">模块 05 · 顺次体系化精进 · 每日 30–45 分钟（中英双语 · 不可跳步）</div>
-          <h2 class="text-xl sm:text-2xl font-bold mt-1">今日正向成果工坊：把「焦虑感」转化为「掌控感」</h2>
+          <div class="text-xs font-semibold uppercase tracking-wider accent-jade">模块 05 · 18–30 分钟高杠杆能力引擎（主动回忆 · 零配置闯关 · 间隔复习）</div>
+          <h2 class="text-xl sm:text-2xl font-bold mt-1">今日 100× 复利精进舱：低阻力启动，把「碎片时间」炼成「硬核底气」</h2>
         </div>
         <button type="button" data-module-id="feedback" class="module-done-btn self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl surface-soft text-xs sm:text-sm font-medium hover:opacity-90 cursor-pointer">
           <i data-lucide="check-circle-2" class="w-4 h-4"></i>
@@ -519,8 +519,31 @@
         </button>
       </div>
 
+      <!-- Dual-Mode Schedule Adapter + Built-in 3-Phase Focus Flow Timer -->
+      <div class="surface-soft rounded-xl p-3.5 sm:p-4 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 border border-[var(--border-soft)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-muted-custom mr-1">适配今晚日程：</span>
+          <button id="mode18Btn" type="button" data-study-mode="18m" class="study-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#164E4A] text-white shadow-sm">
+            🔋 忙日极速档 · 18 分钟（纯网页零配置）
+          </button>
+          <button id="mode28Btn" type="button" data-study-mode="28m" class="study-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer surface-card text-muted-custom hover:opacity-90">
+            🚀 深度沉浸档 · 28 分钟（+10m 代码演练）
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 surface-card rounded-xl px-3 py-2">
+          <span id="focusPhaseLabel" class="text-[11px] font-semibold accent-jade">① 第一性原理 5m → ② 排错闯关 8m → ③ 费曼验收 5m</span>
+          <span id="focusTimerDisplay" class="font-mono text-sm font-extrabold accent-bronze tabular-nums px-2 py-0.5 rounded bg-amber-600/10">18:00</span>
+          <button id="focusTimerToggleBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#164E4A] hover:bg-[#113d3a] text-white text-xs font-semibold cursor-pointer">
+            开始专注
+          </button>
+          <button id="focusTimerResetBtn" type="button" class="px-2 py-1 rounded-lg surface-soft text-xs font-semibold text-muted-custom hover:opacity-90 cursor-pointer" title="重置计时器">
+            重置
+          </button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Sequential Bilingual Mastery Path (Locked progression, auto-leveling, 30-45 min/day, same-day idempotent) -->
+        <!-- LEFT: 4-Step High-Leverage Mastery Loop -->
         <div class="lg:col-span-7 surface-soft rounded-xl p-5 space-y-4">
           <!-- Earned Level Status & Auto-Progression Bar (Read-only, earned via completed days) -->
           <div class="surface-card rounded-xl p-3.5 space-y-2">
@@ -531,7 +554,7 @@
                 <span id="sprintLangBadge" class="px-2 py-0.5 rounded-md bg-amber-600/15 accent-bronze text-[11px] font-mono font-bold">中英双语</span>
               </div>
               <div class="flex items-center gap-2">
-                <span id="microWinDuration" class="text-xs font-semibold accent-bronze">35–42 分钟</span>
+                <span id="microWinDuration" class="text-xs font-semibold accent-bronze">18 分钟极速档</span>
                 <button id="favMicroWinBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-soft text-[11px] font-semibold hover:border-amber-600/50 cursor-pointer" title="永久收藏本节课程">
                   <i data-lucide="star" class="w-3 h-3 accent-bronze"></i>
                   <span id="favMicroWinLabel">收藏</span>
@@ -539,9 +562,9 @@
               </div>
             </div>
             <div class="space-y-1">
-              <div class="flex items-center justify-between text-[11px] text-muted-custom">
+              <div class="flex items-center justify-between text-[11px] text-muted-custom gap-2">
                 <span id="levelProgressText">已扎实打卡 0 天 · 累计 15 天自动晋级 Lv.2（不可手动跳级）</span>
-                <span id="sameDayLockTag" class="accent-jade font-medium">同日锁定 · 手动更新不跳天</span>
+                <span id="sameDayLockTag" class="accent-jade font-medium shrink-0">未打卡锁定 · 不跳天</span>
               </div>
               <div class="w-full h-1.5 rounded-full bg-stone-200 dark:bg-slate-700 overflow-hidden">
                 <div id="levelProgressBar" class="h-full bg-gradient-to-r from-[#164E4A] to-[#C58F4B] transition-all duration-300" style="width: 4%"></div>
@@ -550,7 +573,7 @@
           </div>
 
           <!-- Current Sequential Series Map (Past days reviewable, Today active, Future days locked) -->
-          <div class="surface-card rounded-xl p-3.5 space-y-2.5">
+          <div class="surface-card rounded-xl p-3.5 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="sprintSeriesTitle" class="text-xs sm:text-sm font-bold"></span>
               <span id="sprintDayCounter" class="text-xs font-bold accent-bronze tabular-nums">Day 1 / 10</span>
@@ -562,60 +585,116 @@
             </div>
           </div>
 
-          <!-- Current Day Bilingual Title & Goal -->
-          <div class="space-y-1.5">
+          <!-- Current Day Title & Bilingual Core Terms -->
+          <div class="space-y-2">
             <h3 id="microWinTitle" class="kaiti-reading text-lg font-bold"></h3>
             <p id="microWinDesc" class="kaiti-reading-body text-sm"></p>
+            <div id="bilingualTermsBox" class="flex flex-wrap gap-2 pt-0.5"></div>
           </div>
 
-          <!-- Bilingual Core Terms Strip (CN + EN) -->
-          <div id="bilingualTermsBox" class="flex flex-wrap gap-2"></div>
-
-          <!-- 30-45 Min Paced Learning Blocks: ① Bilingual Theory (10m) + ② Tool Walkthrough (10m) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div id="sprintTheoryBox" class="surface-card rounded-xl p-3.5 space-y-1.5 border-l-3 border-emerald-700/60">
-              <div class="flex items-center justify-between text-xs font-bold accent-jade">
-                <span>① 中英原理精讲（约 10 分钟）</span>
-                <span id="sprintLevelTag" class="px-1.5 py-0.5 rounded bg-emerald-900/10 dark:bg-teal-400/15 text-[10px]">Lv.1</span>
+          <!-- STEP 1 (5 min): First-Principles Mental Model Card -->
+          <div class="surface-card rounded-xl p-4 space-y-3 border-l-3 border-emerald-700/70">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold accent-jade">① 第一性原理卡片 · 5 分钟抓本质（拒绝死记硬背）</span>
+              <span id="sprintLevelTag" class="px-1.5 py-0.5 rounded bg-emerald-900/10 dark:bg-teal-400/15 accent-jade text-[10px] font-bold">Lv.1</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="surface-soft rounded-lg p-3 space-y-1">
+                <div class="text-[11px] font-bold accent-jade">⚡ 核心机制 / First-Principles Essence</div>
+                <p id="sprintEssenceText" class="kaiti-reading-body text-[13.5px] leading-relaxed"></p>
               </div>
-              <p id="sprintTheoryText" class="kaiti-reading-body text-[14px] leading-relaxed"></p>
+              <div class="surface-soft rounded-lg p-3 space-y-1">
+                <div class="text-[11px] font-bold accent-bronze">💡 直觉类比 / Intuitive Analogy</div>
+                <p id="sprintTheoryText" class="kaiti-reading-body text-[13.5px] leading-relaxed"></p>
+              </div>
             </div>
-            <div id="sprintUsageBox" class="surface-card rounded-xl p-3.5 space-y-1.5 border-l-3 border-amber-600/60">
-              <div class="text-xs font-bold accent-bronze">② 手把手工具教学（约 10 分钟）</div>
+            <div class="rounded-lg bg-emerald-950/5 dark:bg-teal-950/30 px-3 py-2 text-xs leading-relaxed">
+              <strong class="accent-jade">🔗 产业直连（学这个为什么值钱）：</strong>
+              <span id="sprintIndustryLink" class="text-muted-custom"></span>
+            </div>
+          </div>
+
+          <!-- STEP 2 (8 min): Zero-Setup Interactive Engineering Diagnosis / Trade-off Arena -->
+          <div class="surface-card rounded-xl p-4 space-y-3 border-l-3 border-amber-600/70">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold accent-bronze">② 零配置「交互式排错与权衡闯关」· 8 分钟主动回忆（3× 记忆留存）</span>
+              <span id="challengeScoreBadge" class="px-2 py-0.5 rounded-md bg-amber-600/15 accent-bronze text-[11px] font-bold tabular-nums">已攻克 0 / 2 关</span>
+            </div>
+            <div id="interactiveChallengeList" class="space-y-3"></div>
+          </div>
+
+          <!-- STEP 3 (Optional 10 min in 28m Deep Mode): Minimal Runnable Code / Tool Lab -->
+          <div id="deepLabSection" class="surface-card rounded-xl p-4 space-y-3 border-l-3 border-slate-500/60">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold">③ 极简代码 / 工具微演练 · 10 分钟（28 分钟深度档专属）</span>
+              <button id="toggleDeepLabBtn" type="button" class="px-2.5 py-1 rounded-lg surface-soft text-[11px] font-semibold accent-jade cursor-pointer">
+                展开代码演练
+              </button>
+            </div>
+            <div id="deepLabBody" class="space-y-3">
               <p id="sprintUsageText" class="text-xs sm:text-[13px] text-muted-custom leading-relaxed"></p>
+              <div id="sprintActionSteps" class="space-y-1.5"></div>
+              <div id="microWinCodeWrap" class="rounded-xl bg-[#0D131D] text-slate-100 p-4 text-xs font-mono overflow-x-auto relative">
+                <button id="copySnippetBtn" type="button" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] text-slate-100 font-sans cursor-pointer">
+                  复制代码
+                </button>
+                <pre id="microWinCode" class="pr-16 leading-relaxed"></pre>
+              </div>
             </div>
           </div>
 
-          <!-- ③ Guided Practice Steps (15 min) -->
-          <div class="space-y-1.5">
-            <div class="text-xs font-bold accent-jade">③ 动手实操任务（约 15 分钟）</div>
-            <div id="sprintActionSteps" class="space-y-1.5"></div>
-          </div>
-
-          <!-- Code / Modeling / Command Snippet -->
-          <div id="microWinCodeWrap" class="rounded-xl bg-[#0D131D] text-slate-100 p-4 text-xs font-mono overflow-x-auto relative">
-            <button id="copySnippetBtn" type="button" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] text-slate-100 font-sans cursor-pointer">
-              复制代码
-            </button>
-            <pre id="microWinCode" class="pr-16 leading-relaxed"></pre>
-          </div>
-
-          <!-- ④ Checkpoint & Bilingual Recap (5 min) -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <div class="text-xs text-muted-custom">
-              <strong class="text-[var(--text-main)]">④ 验收与自测（5 分钟）：</strong>
+          <!-- STEP 4 (5 min): Feynman 1-Sentence Output & Strict Check-in Gate -->
+          <div class="surface-card rounded-xl p-4 space-y-3 border border-emerald-700/25">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold accent-jade">④ 费曼一句话输出与打卡验收 · 5 分钟（完成后自动入库间隔复习）</span>
+            </div>
+            <p class="text-xs text-muted-custom leading-relaxed">
+              <strong class="text-[var(--text-main)]">费曼挑战：</strong>
               <span id="microWinVerify"></span>
+            </p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <input id="feynmanOneLinerInput" type="text" placeholder="用 1 句自己的大白话复述核心原理（可选，打卡时自动存入收获手账）" class="flex-1 px-3 py-2 rounded-xl surface-soft text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40" />
+              <button id="completeMicroWinBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#164E4A] hover:bg-[#113d3a] text-white text-sm font-semibold shadow-sm cursor-pointer">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span id="completeMicroWinLabel">完成今日 Day 1 打卡</span>
+              </button>
             </div>
-            <button id="completeMicroWinBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#164E4A] hover:bg-[#113d3a] text-white text-sm font-semibold shadow-sm cursor-pointer">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span id="completeMicroWinLabel">我已完成今日微交付</span>
-            </button>
           </div>
         </div>
 
-        <!-- Psychological Positive Feedback: Calm Anchor & Reflection -->
+        <!-- RIGHT: 30s Spaced Repetition Flashcard + Anti-Anxiety + Daily Trivia & Skill + Journal -->
         <div class="lg:col-span-5 surface-soft rounded-xl p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
+          <!-- NEW: Ebbinghaus 30-Second Spaced Repetition Flashcard -->
+          <div class="surface-card rounded-xl p-4 space-y-2.5 border-l-3 border-emerald-700/80">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold accent-jade">
+                <i data-lucide="brain" class="w-3.5 h-3.5"></i>
+                艾宾浩斯 30 秒闪卡 · 抗遗忘复利
+              </span>
+              <span id="srsDueBadge" class="px-2 py-0.5 rounded-md bg-emerald-900/10 dark:bg-teal-400/15 accent-jade text-[10px] font-bold tabular-nums">待复习 1 张</span>
+            </div>
+            <div id="srsCardBody" class="surface-soft rounded-lg p-3 space-y-2">
+              <div class="text-[11px] font-semibold text-muted-custom" id="srsCardMeta">核心概念闪卡</div>
+              <div id="srsCardQuestion" class="kaiti-reading text-sm font-bold leading-snug"></div>
+              <div id="srsCardAnswerWrap" class="hidden pt-2 border-t border-[var(--border-soft)] space-y-2">
+                <p id="srsCardAnswer" class="kaiti-reading-body text-xs sm:text-[13px] leading-relaxed"></p>
+                <div class="flex items-center gap-2 pt-1">
+                  <button id="srsHardBtn" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-amber-600/15 accent-bronze text-xs font-bold hover:opacity-90 cursor-pointer">
+                    模糊 · 明日再复
+                  </button>
+                  <button id="srsEasyBtn" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#164E4A] text-white text-xs font-bold hover:opacity-90 cursor-pointer">
+                    秒懂 · 间隔 +3 天 ✓
+                  </button>
+                </div>
+              </div>
+              <button id="srsRevealBtn" type="button" class="w-full py-1.5 px-3 rounded-lg surface-card text-xs font-semibold accent-jade hover:opacity-90 cursor-pointer">
+                脑中先回忆 5 秒，点击翻面看答案
+              </button>
+            </div>
+          </div>
+
+          <!-- Psychological Positive Feedback: Calm Anchor -->
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-600/15 accent-bronze text-xs font-bold">
                 <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
@@ -670,7 +749,7 @@
           <!-- 1-Sentence Win Logger -->
           <div class="space-y-2.5 pt-2 border-t border-[var(--border-soft)]">
             <label for="dailyReflectionInput" class="block text-xs font-bold">写下今晚 1 句真实收获（哪怕很小，也算数）：</label>
-            <textarea id="dailyReflectionInput" rows="2" placeholder="例如：终于搞懂了 HBM 和 CXL 内存池的延迟区别，顺手跑通了 PID 曲线，今晚安心睡觉。" class="w-full px-3 py-2 rounded-xl surface-card text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40 resize-none"></textarea>
+            <textarea id="dailyReflectionInput" rows="2" placeholder="例如：18 分钟速通了 PID 超调诊断，终于明白微分阻尼为什么能刹住震荡，今晚安心睡觉。" class="w-full px-3 py-2 rounded-xl surface-card text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40 resize-none"></textarea>
             <div class="flex items-center gap-2">
               <button id="saveReflectionBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-[#0D131D] dark:bg-amber-600 text-white text-xs font-semibold hover:opacity-90 cursor-pointer">
                 封存今日收获
@@ -695,10 +774,10 @@
         <div class="space-y-1">
           <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
-            今日阅读止损边界 · 36 分钟即止
+            今日高效学习止损边界 · 18–30 分钟即止
           </div>
           <p class="text-sm text-slate-100">
-            真正的高手从不靠熬夜刷完所有论文胜出。读完这 5 个模块、完成 1 个微交付，今天的成长配额已经 100% 达标——合上电脑，明天 22:45 我们继续。
+            真正拉开 100 倍差距的不是熬夜刷完 10 小时，而是每天 18 分钟「主动回忆 + 排错闯关 + 间隔复习」的零中断复利。打卡完成即刻合上电脑，明天 22:45 继续。
           </p>
         </div>
         <button id="finishTodayBtn" type="button" class="shrink-0 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow cursor-pointer">
@@ -2098,6 +2177,9 @@ print("最终闭环状态:", state["summary"])`,
       completedLadderProjects: {},
       viewingDayNum: null,         // null = current active locked day; number = reviewing a completed earlier day
       completedSprintDays: {},     // keyed by "p{phase}_d{day}" -> true
+      studyMode: '18m',            // '18m' (Busy Day Zero-Setup) or '28m' (Deep Focus)
+      challengeAnswers: {},        // { "p0_d1_q0": selectedIdx }
+      srsQueue: {},                // { cardId: { id, tag, q, a, dueDate, intervalDays } }
       curriculumCursor: {          // Strict check-in gate: NEVER advances to next day until user checks in!
         phaseIndex: 0,
         dayNum: 1,
@@ -2741,6 +2823,324 @@ print("最终闭环状态:", state["summary"])`,
   }
 ];
 
+    const HIGH_LEVERAGE_ENRICHMENT = {
+  "1": {
+    "essence": "Git 的核心是「内容寻址的有向无环快照图（DAG）」：工作区修改 → `git add` 放进暂存区（Staging）→ `git commit` 生成不可篡改的 SHA-1 永久快照。",
+    "industryLink": "大厂具身算法、芯片 RTL 与顶会开源代码（如 LeRobot / vLLM）全部靠规范 Commit 与 Branch 协作，Git 功底决定你进课题组第一周能否零事故上手。",
+    "feynmanPrompt": "用 1 句话解释：`git add` 和 `git commit` 为什么要分成两步，而不是直接保存？",
+    "flashcardQ": "为什么 Git 必须把修改先 `git add` 到暂存区，再 `git commit`？",
+    "flashcardA": "暂存区让你像「装箱清点」一样，把一次提交精准拆分成独立、干净的逻辑改动（如把修 Bug 和改文档分开），方便后续一键回滚与 Code Review。",
+    "challenges": [
+      {
+        "q": "【排错实战】你刚写完实验代码，不小心把一个 1.2GB 的机器人视频数据集 `dataset.mp4` 放进了文件夹，如果直接 `git add . && git commit` 会发生什么？最佳防线是？",
+        "options": [
+          "A. 没关系，Git 会自动跳过大于 100MB 的视频文件",
+          "B. 仓库体积瞬间暴涨且 GitHub 拒收（>100MB 限制），应先在 `.gitignore` 中排除大文件",
+          "C. 只要之后删除本地视频文件，Git 历史记录里的体积就会自动清零"
+        ],
+        "answer": 1,
+        "explain": "正确！Git 会把大文件永久写进 `.git` 对象库，哪怕后续删除文件历史依然臃肿。科研工程第一铁律：建仓库第一步就写 `.gitignore` 屏蔽数据集、权重与临时缓存。"
+      },
+      {
+        "q": "【架构权衡】你的机械臂控制代码昨天还能正常运行，今天改了 5 个文件后彻底崩溃，想安全退回昨天状态且不丢弃今天的排查线索，最稳妥的思路是？",
+        "options": [
+          "A. 凭记忆手动把 5 个文件逐行 Ctrl+Z 改回去",
+          "B. 用 `git log --oneline` 找到昨天的 Commit ID，先用 `git checkout -b debug-today` 备份今天现场，再对比差异 `git diff`",
+          "C. 直接删除整个文件夹重新下载"
+        ],
+        "answer": 1,
+        "explain": "满分工程思维！开分支备份现场 + `git diff` 精确对比，让你永远处于「进可攻、退可守」的掌控感中。"
+      }
+    ]
+  },
+  "2": {
+    "essence": "闭环控制的核心是用「当前误差 $e(t)$、历史累积误差 $\\int e\\,dt$、未来变化趋势 $de/dt$」三股力量的动态平衡，把物理系统稳准快地锁在目标值上。",
+    "industryLink": "从 Unitree/Figure 人形机器人 1kHz 关节力控，到无人机姿态稳定、半导体光刻机纳米级对准，PID 与其高阶变体（阻抗/MPC）是物理 AI 落地的底层生命线。",
+    "feynmanPrompt": "用「开车停在斑马线前」的比喻，1 句话讲清为什么调大 P 却不加 D 会导致机械臂剧烈抖动？",
+    "flashcardQ": "在 PID 控制中，系统出现「剧烈超调震荡」和「差一点停不到目标（稳态误差）」分别该优先调整哪一项？",
+    "flashcardA": "剧烈超调震荡 → 减小 P 或增大 D（微分阻尼提前刹车）；差一点停不到目标（稳态误差）→ 适当增加 I（积分项持续补足微小残余误差）。",
+    "challenges": [
+      {
+        "q": "【排错实战】你给机械臂关节设定目标角度 90°，结果它猛冲到 115°，又弹回 72°，像弹簧一样来回剧烈震荡停不下来。最直接的调参方向是？",
+        "options": [
+          "A. 继续把比例增益 Kp 调大一倍，让它冲得更快",
+          "B. 适当降低 Kp，并增大微分阻尼 Kd 来提前「踩刹车」消耗动能",
+          "C. 把积分项 Ki 调到极大值"
+        ],
+        "answer": 1,
+        "explain": "精准命中！过大的 Kp 导致惯性冲过头，缺少 Kd（速度阻尼）无法提前制动。先降 Kp、加 Kd 压住震荡，是自动化调参的黄金第一定律。"
+      },
+      {
+        "q": "【工程权衡】如果机械臂末端抓起一个重物后，总是停在 88.5° 上不去（差 1.5° 重力下垂），但系统非常平稳不震荡，此时应该？",
+        "options": [
+          "A. 加入适度的积分项 Ki（或重力前馈），持续累积这 1.5° 误差直到补足重力矩",
+          "B. 把微分项 Kd 调大 10 倍",
+          "C. 降低传感器采样频率"
+        ],
+        "answer": 0,
+        "explain": "漂亮！纯 P 控制对抗恒定重力必然留下稳态误差（因为误差为 0 时 P 输出也为 0），积分项 Ki 或重力前馈正是消除静态下垂的标准解法。"
+      }
+    ]
+  },
+  "3": {
+    "essence": "MJCF XML 用「树状父子坐标系（Kinematic Tree）」声明刚体质量、惯性与关节约束，让仿真引擎以广义坐标（Generalized Coordinates）高速求解多体动力学。",
+    "industryLink": "MuJoCo / MJX 是 Google DeepMind、Figure 与全球顶会 CoRL/ICRA 的物理仿真基石，读懂 MJCF 就能直接修改开源人形机器人模型、跑通 Sim2Real 强化学习。",
+    "feynmanPrompt": "用 1 句话讲清：在 MJCF 运动学树里，为什么「小臂」必须嵌套写在「大臂」的 `<body>` 标签里面？",
+    "flashcardQ": "在 MuJoCo 的 MJCF 文件中，为什么要使用广义坐标的嵌套 `<body>` 运动学树，而不是给每个零件单独写全局坐标？",
+    "flashcardA": "嵌套树让子刚体自动继承父关节的旋转与平移，物理引擎天然满足关节连接约束，不会出现零件被拉断「飞出去」的数值发散。",
+    "challenges": [
+      {
+        "q": "【排错实战】你在 MuJoCo 里拼装好一条 2 自由度机械臂，一按运行整条手臂瞬间像陀螺一样狂转甚至数值爆炸（NaN）。最常见的新手配置遗漏是？",
+        "options": [
+          "A. 忘了给 `<joint>` 设置合理的阻尼 `damping` 或时间步长 `timestep` 设得太大",
+          "B. 忘了给机械臂涂上 RGB 颜色材质",
+          "C. XML 文件名用了小写字母"
+        ],
+        "answer": 0,
+        "explain": "一针见血！现实电机天然存在摩擦与反电动势阻尼，仿真里若 `damping=0` 且步长过大，微小数值误差就会正反馈放大成能量爆炸。"
+      },
+      {
+        "q": "【Sim2Real 权衡】想让在 MuJoCo 里训好的抓取策略迁移到真实机械臂时不翻车，修改 MJCF 模型时最关键的一步是？",
+        "options": [
+          "A. 把所有物体的摩擦系数设为完全固定的常数",
+          "B. 对质量、摩擦、关节阻尼和传感器延迟做域随机化（Domain Randomization）",
+          "C. 关闭重力加速度让训练更容易收敛"
+        ],
+        "answer": 1,
+        "explain": "完全正确！真实世界的摩擦和质量永远与理想模型有偏差，域随机化迫使策略学会适应一整族物理参数，从而跨越 Sim2Real 鸿沟。"
+      }
+    ]
+  },
+  "4": {
+    "essence": "列式存储（Parquet）把同一传感器的数值连续存放，配合 DuckDB 向量化 SQL 引擎，只读取你 `SELECT` 的那几列，实现内存消耗降低 10×、查询提速 50×。",
+    "industryLink": "HuggingFace LeRobot v2 已全面采用 Parquet + MP4 存储具身多模态数据集，用 DuckDB SQL 秒级清洗百万帧异常力矩轨迹是具身数据工程师的标配杀器。",
+    "feynmanPrompt": "用 1 句话解释：为什么分析 10GB 机器人传感器日志时，DuckDB 查 Parquet 比用 Python Pandas 读 CSV 快几十倍？",
+    "flashcardQ": "Parquet 列式存储 + DuckDB 向量化查询相比 CSV + Pandas 的两大核心优势是什么？",
+    "flashcardA": "① 按列裁剪（Projection Pushdown）：只读用到的传感器列，跳过其余 90% 无关数据；② 同列数据类型一致，压缩率极高且完美适配 CPU SIMD 向量化指令。",
+    "challenges": [
+      {
+        "q": "【性能排错】你有一个包含 80 个传感器字段的 8GB `robot_logs.parquet`，只想找出 `joint_torque > 25.0` 的异常帧。哪种写法内存占用最低、速度最快？",
+        "options": [
+          "A. 先转成 CSV，再用 `pandas.read_csv()` 全部读进内存后筛选",
+          "B. 用 DuckDB 执行 `SELECT timestamp, joint_torque FROM 'robot_logs.parquet' WHERE joint_torque > 25.0`",
+          "C. 用记事本打开搜索 `25.0`"
+        ],
+        "answer": 1,
+        "explain": "满分！DuckDB 只会从磁盘扫描 `timestamp` 和 `joint_torque` 两列，其余 78 列零读取、零解压，笔记本 8GB 内存也能秒查百 GB 数据。"
+      },
+      {
+        "q": "【工程直觉】LeRobot 具身数据集把高频关节状态存在 Parquet，把相机画面存在 MP4，这样做背后的第一性原理是？",
+        "options": [
+          "A. 数值时间序列适合列式高压缩随机查询，视频流适合帧间编码（H.264/AV1），各取最优压缩比",
+          "B. 因为 Parquet 格式不支持数字",
+          "C. 只是为了增加文件数量显得更专业"
+        ],
+        "answer": 0,
+        "explain": "透彻！解耦结构化遥测数据与高带宽视频流，既省下 90% 硬盘空间，又支持训练时按时间戳毫秒级随机切片读取。"
+      }
+    ]
+  },
+  "5": {
+    "essence": "硬件描述语言（SystemVerilog）描述的是「所有电路在时钟上升沿 `posedge clk` 同一微秒并行翻转」的物理连线，而非 CPU 逐行顺序执行的软件脚本。",
+    "industryLink": "AI 芯片（GPU Tensor Core、NPU 脉动阵列、存算一体 PIM）的底层全由并行乘加单元（MAC）构成，建立硬件时钟与并行直觉，能让你直接看懂算力与能耗瓶颈。",
+    "feynmanPrompt": "用 1 句话讲清：在 SystemVerilog 时序逻辑里，为什么 `always_ff @(posedge clk)` 就像乐队指挥挥下指挥棒的那一瞬间？",
+    "flashcardQ": "SystemVerilog 中，描述时序触发器（`always_ff @(posedge clk)`）为什么必须用非阻塞赋值 `<=` 而不能用阻塞赋值 `=`？",
+    "flashcardA": "非阻塞赋值 `<=` 模拟所有触发器在时钟上升沿「同时采样旧值、同时更新新值」的硬件并行行为；用 `=` 会引入代码书写顺序依赖，导致仿真与真实电路不一致（竞争冒险）。",
+    "challenges": [
+      {
+        "q": "【硬件排错】在时钟上升沿交换两个寄存器 `a` 和 `b` 的值，下面哪种写法能在真实硬件里正确完成并行交换？",
+        "options": [
+          "A. `a <= b; b <= a;`（非阻塞赋值，两者同时采样旧值再更新）",
+          "B. `a = b; b = a;`（阻塞赋值，第一行立刻覆盖 a，导致 a 和 b 都变成 b）",
+          "C. 硬件寄存器无法在同一个时钟周期交换数值"
+        ],
+        "answer": 0,
+        "explain": "完全掌握硬件思维！在时钟沿，所有 `<=` 右侧同时读取当前电平，左侧同时锁存，这正是硬件并发与软件串行的本质分水岭。"
+      },
+      {
+        "q": "【AI 芯片直觉】GPU 里的 Tensor Core 之所以跑矩阵乘法比 CPU 快上百倍，核心硬件结构是？",
+        "options": [
+          "A. 把单个核心的主频拉高到 50GHz",
+          "B. 用成千上万个轻量级乘加单元（MAC）组成脉动阵列，在同一时钟周期并行计算并复用片上数据",
+          "C. 把所有代码都用 Python 解释器执行"
+        ],
+        "answer": 1,
+        "explain": "直击本质！AI 芯片的魔力在于「空间换时间 + 极高数据复用率」，把海量并行 MAC 与低能耗片上 SRAM 紧贴在一起。"
+      }
+    ]
+  },
+  "6": {
+    "essence": "Roofline 模型用一条小学除法公式决定算子快慢：算术强度 $I = \\text{FLOPs} / \\text{Bytes}$。当 $I$ 低于硬件拐点时，算力再强也会饿死在「显存带宽墙（Memory-Bound）」下。",
+    "industryLink": "大模型推理 Decode 阶段 70% 时间卡在搬运权重与 KV Cache，这正是 HBM4（\\$31.5/GB）、CXL 内存池与存算一体（PIM）成为 2026–2035 万亿美金主赛道的根本原因！",
+    "feynmanPrompt": "用「顶级大厨切菜 vs 传菜员端盘子」的类比，1 句话解释为什么大模型逐字生成（Decode）时 GPU 算力利用率不到 5%？",
+    "flashcardQ": "大模型推理中，Prefill（首字处理）和 Decode（逐字生成）分别属于 Roofline 模型的哪个区域？",
+    "flashcardA": "Prefill 一次并行算几百个 token，算术强度高，属于 Compute-Bound（算力受限）；Decode 每次只算 1 个 token 却要搬运整个模型权重与 KV Cache，属于极度 Memory-Bound（带宽受限）。",
+    "challenges": [
+      {
+        "q": "【Roofline 实战计算】一块 GPU 算力 1000 TFLOPS、显存带宽 2 TB/s（拐点算术强度 = 500 FLOPs/Byte）。某算子每搬运 1 Byte 只做 4 次浮点运算（$I = 4$），此时提升速度最有效的手段是？",
+        "options": [
+          "A. 花重金把 GPU 浮点算力升级到 2000 TFLOPS，带宽不变",
+          "B. 用量化（FP16→INT8/FP4）或算子融合（Kernel Fusion）减少显存搬运量，或换更高带宽的 HBM",
+          "C. 增加 Python 的 `for` 循环层数"
+        ],
+        "answer": 1,
+        "explain": "太棒了！当 $I=4 \\ll 500$ 时，大厨 99% 的时间都在干等传菜员。减半搬运字节数（量化/融合）或扩宽显存带宽（HBM/CXL）才能立竿见影提速！"
+      },
+      {
+        "q": "【产业架构判断】为了省掉重复搬运 KV Cache 的显存带宽开销，vLLM 的 PagedAttention 与 Mooncake 分离式推理架构的核心思想是？",
+        "options": [
+          "A. 像操作系统虚拟内存分页一样按需分配与复用 KV 显存块，消除显存碎片并实现跨节点缓存复用",
+          "B. 每次生成新字时把历史对话全部丢弃重算",
+          "C. 把 KV Cache 存到机械硬盘里"
+        ],
+        "answer": 0,
+        "explain": "直抵 AI Infra 核心！理解了内存墙，你读 vLLM、FlashAttention、HBM4 与 CXL 论文时瞬间就能一眼看穿作者在解决什么痛点。"
+      }
+    ]
+  },
+  "7": {
+    "essence": "大语言模型天生是概率生成机（会幻觉）；MCP（Model Context Protocol）+ TypeScript 强类型 Schema 就是给模型戴上的「确定性工业防呆接口契约」。",
+    "industryLink": "60% 企业级多智能体落地失败源于缺少沙箱隔离与接口校验（Harness）。掌握 MCP 契约与类型校验，你就能把不稳定的 LLM 变成可靠的工业执行器。",
+    "feynmanPrompt": "用 1 句话解释：为什么给 AI 智能体接外部工具时，必须用严格的 JSON Schema / TypeScript 类型守卫，而不是靠 Prompt 口头叮嘱？",
+    "flashcardQ": "MCP（Model Context Protocol）在多智能体系统中扮演什么角色？它如何减少工具调用幻觉？",
+    "flashcardA": "MCP 是智能体连接外部工具与数据的「USB-C 统一协议」，通过机器可校验的 JSON Schema 声明参数类型、取值范围与必填项，在执行前拦住模型的格式与越界幻觉。",
+    "challenges": [
+      {
+        "q": "【安全排错】你写了一个控制实验室机械臂移动的 MCP 工具 `move_arm(x, y, speed)`，大模型某次幻觉输出了 `speed: 9999`（远超安全上限 1.0）。最可靠的拦截层应该放在哪里？",
+        "options": [
+          "A. 在 System Prompt 里用大号字体写「请千万不要输出大于 1.0 的速度」",
+          "B. 在 MCP 服务端代码 + Schema 校验层强制限制 `0 < speed <= 1.0`，超限直接拒绝执行并返回规范报错给模型重试",
+          "C. 祈祷大模型下次表现好一点"
+        ],
+        "answer": 1,
+        "explain": "顶级工程安全观！永远不要用概率性的 Prompt 去保证确定性的物理安全——必须用代码层的硬边界（Schema + Runtime Guardrail）兜底。"
+      },
+      {
+        "q": "【架构对比】相比每个 App 各自写一套私有 Function Calling 胶水代码，采用标准 MCP Server 的最大复利价值是？",
+        "options": [
+          "A. 一次封装工具接口，即可无缝接入 Claude、Gemini、Cursor、自研 Agent 等所有支持 MCP 的客户端（M×N 降为 M+N）",
+          "B. 可以让大模型完全不需要联网",
+          "C. 可以跳过所有单元测试"
+        ],
+        "answer": 0,
+        "explain": "精准！这就是标准化协议的复利威力——把一次性胶水代码变成可长期沉淀、跨平台复用的基础设施资产。"
+      }
+    ]
+  },
+  "8": {
+    "essence": "纯向量检索（普通 RAG）只懂「字面相似度」，不懂「因果与约束」；工业本体（Ontology）+ 知识图谱（Cypher）用显式三元组锁死物理因果链，实现零显卡焦虑的可解释推理。",
+    "industryLink": "这正是南科大郑晓晨课题组（AI4DESE / AI4MBSE）及航空/低空/复杂装备数字孪生的王牌路线——不卷百卡 GPU 算力，靠工业领域语义结构化构筑深厚护城河。",
+    "feynmanPrompt": "用 1 句话对比：为什么排查航空/产线复杂故障时，「知识图谱（GraphRAG）」比「把 PDF 切块做向量搜索」更不容易胡说八道？",
+    "flashcardQ": "在复杂装备故障诊断中，本体（Ontology）+ 知识图谱相比纯向量 RAG 的核心优势是什么？",
+    "flashcardA": "向量检索只能找文本相似段落，容易丢失多跳因果链；本体与知识图谱显式建模「部件—故障模式—根因—处置规范」的精确图关系，支持可追溯、零幻觉的多跳推理。",
+    "challenges": [
+      {
+        "q": "【排错实战】某产线机械臂报「减速器过热」，实际根因是「冷却泵阀堵塞 → 流量下降 → 轴承摩擦激增 → 过热」（3 跳因果链）。普通向量 RAG 经常答错的原因是？",
+        "options": [
+          "A. 向量搜索只召回包含「过热」字眼的段落，难以跨多份文档自动串联 3 跳隐藏因果路径",
+          "B. 向量数据库不能存储中文",
+          "C. 知识图谱必须用 8 张 H100 显卡才能运行"
+        ],
+        "answer": 0,
+        "explain": "洞穿本质！多跳因果追踪（Multi-hop Causal Tracing）正是 GraphRAG + 工业本体降维打击普通 RAG 的核心场景，且普通笔记本 CPU 就能跑！"
+      },
+      {
+        "q": "【零显卡科研直觉】作为大二学生，如果你想避开烧钱的纯大模型预训练内卷、切入高护城河科研方向，AI4MBSE / 认知数字孪生的核心抓手是？",
+        "options": [
+          "A. 用 SysML v2 + IOF-Core 本体 + GraphRAG 把工程机理与大模型推理深度耦合",
+          "B. 自己凑钱买 100 张显卡从头预训练千亿模型",
+          "C. 只用 Word 手动写系统说明书"
+        ],
+        "answer": 0,
+        "explain": "战略眼光满分！把「确定性工程模型（SysML/本体）」与「大语言模型」融合，是自动化与智能制造专业极具差异化壁垒的黄金赛道。"
+      }
+    ]
+  },
+  "9": {
+    "essence": "Rust 通过编译期「所有权（Ownership）与借用检查器（Borrow Checker）」，在零垃圾回收（Zero-GC）停顿的前提下彻底消灭空指针与数据竞争，兼具 C++ 的极速与高层语言的安全。",
+    "industryLink": "工业机器人 1kHz 实时力控与多智能体 MicroVM 沙箱（如 AWS Firecracker）都容不得一次 20ms 的 GC 卡顿——Rust 正在成为下一代底层基础设施的首选语言。",
+    "feynmanPrompt": "用「图书馆借书规则」的比喻，1 句话解释 Rust 为什么能在编译阶段就拦住多线程内存踩踏 Bug？",
+    "flashcardQ": "为什么实时机器人控制（1kHz）和高性能 AI 沙箱（Firecracker）越来越青睐 Rust，而不是 Java/Go/Python？",
+    "flashcardA": "Rust 没有运行时垃圾回收（GC）带来的不可预测卡顿，同时在编译期通过所有权机制消除内存越界与数据竞争，实现确定性低延迟与高安全兼得。",
+    "challenges": [
+      {
+        "q": "【借用规则排错】在 Rust 中，同一时刻你对一块传感器数据缓冲区 `buf` 已经持有一个可变借用 `&mut buf`（准备写入新数据），此时又试图创建另一个可变借用 `&mut buf`。编译器会？",
+        "options": [
+          "A. 默默编译通过，等机器人真机运行到半夜再随机崩溃",
+          "B. 在编译阶段直接报错拦截，遵循「同一时刻要么多个只读借用，要么仅一个可变借用」铁律",
+          "C. 自动启动垃圾回收器暂停程序 50 毫秒"
+        ],
+        "answer": 1,
+        "explain": "秒懂 Rust 灵魂！把「线上惨烈崩溃」提前变成「编译期温和提醒」，这就是 Rust 给底层系统工程师的最大安全感。"
+      },
+      {
+        "q": "【系统架构判断】如果一个双臂机器人控制循环要求每 1 毫秒（1kHz）必须输出一次精确力矩，最危险的运行时隐患是？",
+        "options": [
+          "A. 在控制主循环里频繁动态分配内存或触发 GC（垃圾回收）全局停顿",
+          "B. 提前在栈上分配固定大小的数组缓冲区",
+          "C. 用编译期检查限制力矩输出上下界"
+        ],
+        "answer": 0,
+        "explain": "硬核工程直觉！1kHz 周期只有 1ms，任何一次 10ms 的 GC 抖动都会让机械臂失控猛砸桌面，零分配 + 零 GC 是实时控制铁律。"
+      }
+    ]
+  },
+  "10": {
+    "essence": "真正的高手不是背会 10 种工具语法，而是能在大脑中把「芯片带宽 → 物理控制 → 仿真数据 → 安全沙箱 → 工业本体」连成一张端到端系统架构图。",
+    "industryLink": "当你能在面试或套磁信里清晰讲出四大前沿产业的底层共性与瓶颈权衡，你已经超越了 95% 只会调包跑 Demo 的同龄人。",
+    "feynmanPrompt": "用 1 句话总结：经过这 10 天顺次通关，你对「自动化与智能制造 × AI 前沿产业」最大的认知升级是什么？",
+    "flashcardQ": "串联四大前沿产业（AI 内存、物理 AI、多智能体、认知数字孪生）的共同底层主线是什么？",
+    "flashcardA": "把「概率性的 AI 能力」放进「确定性的物理约束、硬件带宽、类型契约与因果本体」中闭环运行，实现低延迟、零幻觉、可复现的工程系统。",
+    "challenges": [
+      {
+        "q": "【终极架构综合题】你要设计一套「工业具身质检系统」：实时采集机械臂力矩（1kHz）→ 存储百万帧数据 → 用大模型智能体做根因诊断并下发安全停机指令。下面哪套跨语言技术组合最科学？",
+        "options": [
+          "A. 全部逻辑硬塞进一个 Python 脚本里跑，数据全存 TXT 文本",
+          "B. Rust/C++ 实时力控护栏 + Parquet/DuckDB 日志分析 + Cypher 故障图谱 + TypeScript MCP 安全契约",
+          "C. 只用前端 HTML 和 CSS 写整个工业控制系统"
+        ],
+        "answer": 1,
+        "explain": "Phase 1 满分毕业！你已经具备了顶级系统工程师的「多语言分层解耦视野」——让每种工具做它最擅长的事！"
+      },
+      {
+        "q": "【成长复利心法】在平时课业繁重、时间碎片化的大学学期里，哪种节奏最能保证你 1 年后核心能力实现 100 倍跃迁？",
+        "options": [
+          "A. 平时完全不碰，等到寒暑假再熬夜突击 12 小时",
+          "B. 忙日切「18 分钟极速档」护航不断线（主动回忆+排错闯关+30s 闪卡），闲日切「28 分钟深度档」做微演练",
+          "C. 每天收藏 50 篇 arXiv 论文但一篇也不动手验证"
+        ],
+        "answer": 1,
+        "explain": "恭喜通关 Phase 1！坚持「不断线 + 主动回忆 + 间隔复习」，100 天后你会惊讶于自己的蜕变。"
+      }
+    ]
+  }
+};
+
+    const STARTER_SRS_CARDS = [
+  {
+    "id": "srs_starter_roofline",
+    "tag": "域 I · AI 内存墙",
+    "q": "为什么大模型逐字生成（Decode）时，升级 GPU 算力几乎不提速，反而升级显存带宽（HBM）立竿见影？",
+    "a": "Decode 每次只算 1 个 token 却要搬运整个模型权重与 KV Cache，算术强度极低，卡在「显存带宽墙（Memory-Bound）」而非算力墙。"
+  },
+  {
+    "id": "srs_starter_pid",
+    "tag": "域 II · 物理控制",
+    "q": "机械臂接近目标角度时剧烈来回超调震荡，应该先调大哪一项参数来「提前踩刹车」？",
+    "a": "增大微分阻尼 Kd（并适当降低比例 Kp）。微分项对误差变化率（速度）敏感，能在冲过头前提供反向阻尼力。"
+  },
+  {
+    "id": "srs_starter_mcp",
+    "tag": "域 III · 多智能体安全",
+    "q": "防止大模型调用物理工具时输出越界参数（如速度=9999），最可靠的防线是什么？",
+    "a": "在 MCP 服务端用强类型 JSON Schema + 运行时硬边界护栏（Guardrail）强制校验并拦截，绝不依赖 Prompt 口头叮嘱。"
+  }
+];
+
+    let focusTimerInterval = null;
+    let focusTimerSeconds = 18 * 60;
+    let focusTimerRunning = false;
+
     const LEVEL_THRESHOLDS = [
       { code: 'Lv1', badge: '🌱 Lv.1 零基础破冰', minDays: 0,  nextDays: 15, nextCode: 'Lv.2 基础实战' },
       { code: 'Lv2', badge: '🌿 Lv.2 基础实战',   minDays: 15, nextDays: 35, nextCode: 'Lv.3 系统进阶' },
@@ -2784,6 +3184,154 @@ print("最终闭环状态:", state["summary"])`,
       }
     }
 
+    function addDaysToBjt(dateStr, deltaDays) {
+      try {
+        const parts = String(dateStr || getBeijingTodayDate()).split('-').map(Number);
+        const dt = new Date(Date.UTC(parts[0], (parts[1] || 1) - 1, (parts[2] || 1) + deltaDays));
+        return dt.toISOString().slice(0, 10);
+      } catch (e) {
+        return getBeijingTodayDate();
+      }
+    }
+
+    function ensureSrsQueue() {
+      if (!state.srsQueue || typeof state.srsQueue !== 'object') state.srsQueue = {};
+      if (Object.keys(state.srsQueue).length === 0) {
+        const today = getBeijingTodayDate();
+        STARTER_SRS_CARDS.forEach((c) => {
+          state.srsQueue[c.id] = { ...c, dueDate: today, intervalDays: 1 };
+        });
+        saveState();
+      }
+      return state.srsQueue;
+    }
+
+    function enqueueLessonFlashcard(sv) {
+      if (!sv || !sv.flashcardQ || !sv.flashcardA) return;
+      const qMap = ensureSrsQueue();
+      const cid = `srs_${sv.key}`;
+      if (!qMap[cid]) {
+        qMap[cid] = {
+          id: cid,
+          tag: `${sv.langBadge || '核心体系'} · Day ${sv.activeDayNum}`,
+          q: sv.flashcardQ,
+          a: sv.flashcardA,
+          dueDate: addDaysToBjt(getBeijingTodayDate(), 1),
+          intervalDays: 1
+        };
+        saveState();
+      }
+    }
+
+    function renderSrsCard() {
+      const qMap = ensureSrsQueue();
+      const today = getBeijingTodayDate();
+      const dueList = Object.values(qMap)
+        .filter((c) => !c.dueDate || c.dueDate <= today)
+        .sort((a, b) => String(a.dueDate || '').localeCompare(String(b.dueDate || '')));
+
+      const badge = document.getElementById('srsDueBadge');
+      const metaEl = document.getElementById('srsCardMeta');
+      const qEl = document.getElementById('srsCardQuestion');
+      const aEl = document.getElementById('srsCardAnswer');
+      const aWrap = document.getElementById('srsCardAnswerWrap');
+      const revealBtn = document.getElementById('srsRevealBtn');
+      if (!badge || !qEl || !aEl || !aWrap || !revealBtn) return;
+
+      if (dueList.length === 0) {
+        const totalCards = Object.keys(qMap).length;
+        badge.textContent = '今日已清空 ✓';
+        if (metaEl) metaEl.textContent = `已入库 ${totalCards} 张抗遗忘闪卡 · 全部处于安全记忆期`;
+        qEl.textContent = '🎉 今日待复习闪卡已全部秒杀！完成今日打卡后，新概念会自动排入明日艾宾浩斯复习队列。';
+        aWrap.classList.add('hidden');
+        revealBtn.classList.add('hidden');
+        return;
+      }
+
+      const card = dueList[0];
+      badge.textContent = `待复习 ${dueList.length} 张`;
+      if (metaEl) metaEl.textContent = `${card.tag || '核心闪卡'} · 当前间隔 ${card.intervalDays || 1} 天`;
+      qEl.textContent = card.q;
+      aEl.textContent = card.a;
+      aWrap.classList.add('hidden');
+      revealBtn.classList.remove('hidden');
+      revealBtn.setAttribute('data-card-id', card.id);
+      const hardBtn = document.getElementById('srsHardBtn');
+      const easyBtn = document.getElementById('srsEasyBtn');
+      if (hardBtn) hardBtn.setAttribute('data-card-id', card.id);
+      if (easyBtn) {
+        const nextInt = Math.min(14, (card.intervalDays || 1) * 3);
+        easyBtn.setAttribute('data-card-id', card.id);
+        easyBtn.textContent = `秒懂 · 间隔 +${nextInt} 天 ✓`;
+      }
+    }
+
+    function updateFocusTimerUI() {
+      const disp = document.getElementById('focusTimerDisplay');
+      const phaseEl = document.getElementById('focusPhaseLabel');
+      const toggleBtn = document.getElementById('focusTimerToggleBtn');
+      const mode = state.studyMode === '28m' ? '28m' : '18m';
+      const totalSec = mode === '28m' ? 28 * 60 : 18 * 60;
+      const mins = Math.floor(focusTimerSeconds / 60);
+      const secs = focusTimerSeconds % 60;
+      if (disp) disp.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (toggleBtn) toggleBtn.textContent = focusTimerRunning ? '暂停专注' : '开始专注';
+      if (phaseEl) {
+        const elapsed = totalSec - focusTimerSeconds;
+        if (!focusTimerRunning && elapsed === 0) {
+          phaseEl.textContent = mode === '28m'
+            ? '① 原理 5m → ② 闯关 8m → ③ 代码演练 10m → ④ 费曼验收 5m'
+            : '① 第一性原理 5m → ② 排错闯关 8m → ③ 费曼验收 5m';
+        } else if (elapsed < 5 * 60) {
+          phaseEl.textContent = '▶ 当前阶段：① 第一性原理卡片（5m 抓本质）';
+        } else if (elapsed < 13 * 60) {
+          phaseEl.textContent = '▶ 当前阶段：② 零配置交互式排错闯关（8m 主动回忆）';
+        } else if (mode === '28m' && elapsed < 23 * 60) {
+          phaseEl.textContent = '▶ 当前阶段：③ 极简代码 / 工具微演练（10m 实操）';
+        } else {
+          phaseEl.textContent = '▶ 当前阶段：④ 费曼一句话输出与打卡收官（5m）';
+        }
+      }
+    }
+
+    function setStudyMode(mode) {
+      state.studyMode = mode === '28m' ? '28m' : '18m';
+      saveState();
+      if (focusTimerInterval) {
+        clearInterval(focusTimerInterval);
+        focusTimerInterval = null;
+      }
+      focusTimerRunning = false;
+      focusTimerSeconds = state.studyMode === '28m' ? 28 * 60 : 18 * 60;
+      updateFocusTimerUI();
+      renderFeedbackWorkshop();
+    }
+
+    function buildFallbackChallenges(title, langBadge, theory) {
+      return [
+        {
+          q: `【核心机制辨析】针对今日主题「${title || '核心技能'}」，怎样做才能避免「看完就忘」的伪学习？`,
+          options: [
+            'A. 反复通读 3 遍文字但不做任何测试或输出',
+            'B. 先抓住 1 句核心机制，再通过排错题主动回忆，最后用自己的话写出 1 句费曼总结',
+            'C. 收藏到书签栏以后有空再看'
+          ],
+          answer: 1,
+          explain: '认知科学证实：主动回忆（Active Recall）+ 费曼输出的 7 天留存率高达 75% 以上，是被动阅读的 5 倍。'
+        },
+        {
+          q: `【工程落地判断】当你将「${langBadge || '本节工具'}」应用到真实科研或产线项目中时，最优先的验证动作是？`,
+          options: [
+            'A. 先在最小可复现样例上跑通边界条件与异常拦截，再逐步扩展复杂度',
+            'B. 一次性写完 2000 行代码再统一运行调试',
+            'C. 忽略报错信息直接看最终结果'
+          ],
+          answer: 0,
+          explain: '小步闭环、先验边界条件，是所有顶级系统工程师避免返工的共同习惯。'
+        }
+      ];
+    }
+
     function getActiveSprintView() {
       reconcileCurriculumGate();
       const ed = getCurrentEdition();
@@ -2798,8 +3346,6 @@ print("最终闭环状态:", state["summary"])`,
       const totalDays = 10;
       const viewDay = (state.viewingDayNum && state.viewingDayNum < activeDayNum) ? state.viewingDayNum : activeDayNum;
 
-      // Capture today's live lesson snapshot ONLY when current unlocked day has no lockedLesson yet
-      // (Once locked and NOT checked in, tomorrow's daily_edition.json will NEVER overwrite it!)
       if (!cur.lockedLesson && ed && ed.sprint && ed.sprint.seriesTitle) {
         const liveDay = Number(ed.sprint.day) || 1;
         if (liveDay === activeDayNum || cur.phaseIndex > 0) {
@@ -2808,8 +3354,13 @@ print("最终闭环状态:", state["summary"])`,
         }
       }
 
+      const enrich = (cur.phaseIndex === 0 && HIGH_LEVERAGE_ENRICHMENT[viewDay]) ? HIGH_LEVERAGE_ENRICHMENT[viewDay] : null;
+
       if (viewDay === activeDayNum && cur.lockedLesson && cur.lockedLesson.seriesTitle) {
         const sp = cur.lockedLesson;
+        const ch = (Array.isArray(sp.challenges) && sp.challenges.length > 0)
+          ? sp.challenges
+          : (enrich ? enrich.challenges : buildFallbackChallenges(sp.title, sp.lang, sp.theory));
         return {
           key: `p${cur.phaseIndex}_d${activeDayNum}`,
           earned,
@@ -2825,19 +3376,25 @@ print("最终闭环状态:", state["summary"])`,
             ? `今日已打卡 ✓ · 明晚更新后自动解锁 Day ${activeDayNum < totalDays ? activeDayNum + 1 : 1}`
             : `未打卡锁定 Day ${activeDayNum} · 完成打卡前绝不刷新跳至下一天`,
           title: sp.title || '',
-          duration: sp.duration || '约 35–40 分钟',
+          duration: state.studyMode === '28m' ? '深度沉浸档 · 28 分钟' : '忙日极速档 · 18 分钟',
           desc: sp.desc || '',
           terms: Array.isArray(sp.terms) ? sp.terms : [],
-          theory: sp.theory || '先用 10 分钟建立中英文核心概念直觉，再动手实操，拒绝死记硬背。',
-          usageGuide: sp.usageGuide || '优先使用免安装在线演练场或本地极简终端命令，照着步骤一步步验证。',
+          essence: sp.essence || (enrich ? enrich.essence : (sp.theory || '')),
+          theory: sp.analogy || sp.theory || '先用 5 分钟建立中英文第一性原理直觉，再通过排错闯关强化神经连接。',
+          industryLink: sp.industryLink || (enrich ? enrich.industryLink : '将底层原理与 AI 内存、物理 AI、多智能体或数字孪生四大前沿产业直接挂钩。'),
+          challenges: ch,
+          usageGuide: sp.usageGuide || '展开后可直接复制下方极简代码到终端或在线演练场验证。',
           steps: Array.isArray(sp.steps) ? sp.steps : [],
           code: sp.code || '',
-          verify: sp.verify || '',
+          verify: sp.feynmanPrompt || (enrich ? enrich.feynmanPrompt : (sp.verify || '')),
+          flashcardQ: sp.flashcardQ || (enrich ? enrich.flashcardQ : `回顾「${sp.title || '今日主题'}」最核心的一条工程原理是什么？`),
+          flashcardA: sp.flashcardA || (enrich ? enrich.flashcardA : (sp.theory || sp.verify || '')),
           bjtDate: ed.date
         };
       }
 
       const dayObj = PHASE1_CURRICULUM.days[Math.min(viewDay - 1, PHASE1_CURRICULUM.days.length - 1)] || PHASE1_CURRICULUM.days[0];
+      const dayEnrich = HIGH_LEVERAGE_ENRICHMENT[dayObj.day] || null;
       return {
         key: `p${cur.phaseIndex}_d${dayObj.day}`,
         earned,
@@ -2853,14 +3410,19 @@ print("最终闭环状态:", state["summary"])`,
           ? `正在复习已完成 Day ${dayObj.day}`
           : (cur.checkedIn ? `今日已打卡 ✓ · 明日自动解锁 Day ${Math.min(10, activeDayNum + 1)}` : `未打卡锁定 Day ${activeDayNum} · 打卡前不会刷新到下一天`),
         title: dayObj.title,
-        duration: dayObj.duration,
+        duration: state.studyMode === '28m' ? '深度沉浸档 · 28 分钟' : '忙日极速档 · 18 分钟',
         desc: dayObj.desc,
         terms: dayObj.terms || [],
+        essence: dayEnrich ? dayEnrich.essence : dayObj.theory,
         theory: dayObj.theory,
+        industryLink: dayEnrich ? dayEnrich.industryLink : '夯实自动化与智能制造核心底层能力，直通四大前沿产业高薪与科研方向。',
+        challenges: dayEnrich ? dayEnrich.challenges : buildFallbackChallenges(dayObj.title, dayObj.lang, dayObj.theory),
         usageGuide: dayObj.usageGuide,
         steps: dayObj.steps || [],
         code: dayObj.code || '',
-        verify: dayObj.verify,
+        verify: dayEnrich ? dayEnrich.feynmanPrompt : dayObj.verify,
+        flashcardQ: dayEnrich ? dayEnrich.flashcardQ : `回顾「${dayObj.title}」最核心的一条工程原理是什么？`,
+        flashcardA: dayEnrich ? dayEnrich.flashcardA : dayObj.theory,
         bjtDate: ed.date
       };
     }
@@ -2868,6 +3430,16 @@ print("最终闭环状态:", state["summary"])`,
     function renderFeedbackWorkshop() {
       const ed = getCurrentEdition();
       const sv = getActiveSprintView();
+      const isDeep = state.studyMode === '28m';
+
+      // Sync Dual-Mode buttons
+      const m18 = document.getElementById('mode18Btn');
+      const m28 = document.getElementById('mode28Btn');
+      if (m18 && m28) {
+        m18.className = `study-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${!isDeep ? 'bg-[#164E4A] text-white shadow-sm' : 'surface-card text-muted-custom hover:opacity-90'}`;
+        m28.className = `study-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${isDeep ? 'bg-[#164E4A] text-white shadow-sm' : 'surface-card text-muted-custom hover:opacity-90'}`;
+      }
+      updateFocusTimerUI();
 
       const earnedBadge = document.getElementById('earnedLevelBadge');
       if (earnedBadge) earnedBadge.textContent = sv.earned.badge;
@@ -2925,7 +3497,11 @@ print("最终闭环状态:", state["summary"])`,
       document.getElementById('microWinTitle').textContent = sv.title;
       document.getElementById('microWinDuration').textContent = sv.duration;
       document.getElementById('microWinDesc').textContent = sv.desc;
+      const essEl = document.getElementById('sprintEssenceText');
+      if (essEl) essEl.textContent = sv.essence;
       document.getElementById('sprintTheoryText').textContent = sv.theory;
+      const indEl = document.getElementById('sprintIndustryLink');
+      if (indEl) indEl.textContent = sv.industryLink;
       document.getElementById('sprintUsageText').textContent = sv.usageGuide;
       document.getElementById('microWinVerify').textContent = sv.verify;
 
@@ -2944,12 +3520,80 @@ print("最终闭环状态:", state["summary"])`,
         }
       }
 
+      // Render Step 2: Interactive Engineering Diagnosis / Trade-off Arena
+      const chBox = document.getElementById('interactiveChallengeList');
+      const scoreBadge = document.getElementById('challengeScoreBadge');
+      if (!state.challengeAnswers || typeof state.challengeAnswers !== 'object') state.challengeAnswers = {};
+      if (chBox && Array.isArray(sv.challenges)) {
+        let solvedCount = 0;
+        chBox.innerHTML = sv.challenges.map((ch, qIdx) => {
+          const ansKey = `${sv.key}_q${qIdx}`;
+          const picked = state.challengeAnswers[ansKey];
+          const hasPicked = typeof picked === 'number';
+          const isRight = hasPicked && picked === ch.answer;
+          if (isRight) solvedCount += 1;
+          const optsHtml = (ch.options || []).map((opt, oIdx) => {
+            let cls = 'surface-soft hover:border-amber-600/50 text-[var(--text-main)]';
+            if (hasPicked) {
+              if (oIdx === ch.answer) {
+                cls = 'bg-emerald-700/15 border-emerald-700/60 accent-jade font-semibold';
+              } else if (oIdx === picked && oIdx !== ch.answer) {
+                cls = 'bg-rose-600/15 border-rose-500/60 text-rose-700 dark:text-rose-300';
+              } else {
+                cls = 'surface-soft opacity-65';
+              }
+            }
+            return `<button type="button" data-ch-key="${ansKey}" data-opt-idx="${oIdx}" class="challenge-opt-btn w-full text-left px-3 py-2 rounded-lg border border-transparent text-xs sm:text-[13px] leading-relaxed transition cursor-pointer ${cls}">${opt}</button>`;
+          }).join('');
+          const fbHtml = hasPicked ? `
+            <div class="rounded-lg px-3 py-2 text-xs leading-relaxed ${isRight ? 'bg-emerald-900/10 dark:bg-teal-900/30 accent-jade' : 'bg-amber-600/10 accent-bronze'}">
+              <strong>${isRight ? '✓ 诊断精准：' : '💡 经典避坑提示：'}</strong>${ch.explain}
+            </div>
+          ` : '';
+          return `
+            <div class="rounded-xl p-3 border border-[var(--border-soft)] space-y-2">
+              <div class="text-xs sm:text-[13.5px] font-bold leading-snug">${qIdx + 1}. ${ch.q}</div>
+              <div class="space-y-1.5">${optsHtml}</div>
+              ${fbHtml}
+            </div>
+          `;
+        }).join('');
+
+        if (scoreBadge) {
+          scoreBadge.textContent = `已攻克 ${solvedCount} / ${sv.challenges.length} 关`;
+          scoreBadge.className = `px-2 py-0.5 rounded-md text-[11px] font-bold tabular-nums ${
+            solvedCount === sv.challenges.length
+              ? 'bg-emerald-900/15 dark:bg-teal-400/20 accent-jade'
+              : 'bg-amber-600/15 accent-bronze'
+          }`;
+        }
+
+        chBox.querySelectorAll('.challenge-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.getAttribute('data-ch-key');
+            const oi = Number(btn.getAttribute('data-opt-idx'));
+            state.challengeAnswers[k] = oi;
+            saveState();
+            renderFeedbackWorkshop();
+          });
+        });
+      }
+
+      // Render Step 3: Deep Lab (Auto-expanded in 28m Deep Mode, auto-collapsed in 18m Busy Mode)
+      const deepBody = document.getElementById('deepLabBody');
+      const toggleDeepBtn = document.getElementById('toggleDeepLabBtn');
+      const showDeep = isDeep || Boolean(state._manualDeepOpen);
+      if (deepBody) deepBody.classList.toggle('hidden', !showDeep);
+      if (toggleDeepBtn) {
+        toggleDeepBtn.textContent = showDeep ? '收起代码演练' : '忙日已折叠 · 点击展开';
+      }
+
       const stepsBox = document.getElementById('sprintActionSteps');
       if (stepsBox) {
         if (sv.steps && sv.steps.length > 0) {
           stepsBox.classList.remove('hidden');
           stepsBox.innerHTML = sv.steps.map((st, idx) => `
-            <div class="surface-card rounded-lg px-3 py-2 flex items-start gap-2.5 text-xs sm:text-sm">
+            <div class="surface-soft rounded-lg px-3 py-2 flex items-start gap-2.5 text-xs sm:text-sm">
               <span class="w-5 h-5 rounded-full bg-[#164E4A]/15 accent-jade flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">${idx + 1}</span>
               <span class="leading-relaxed">${st}</span>
             </div>
@@ -2968,10 +3612,11 @@ print("最终闭环状态:", state["summary"])`,
         codeWrap.classList.add('hidden');
       }
 
+      // Render Right Column: Spaced Repetition Flashcard + Quote + Trivia + Skill
+      renderSrsCard();
       document.getElementById('antiAnxietyQuote').textContent = ed.quote;
       document.getElementById('antiAnxietyTip').textContent = ed.tip;
 
-      // Render Daily Non-Repeating Fun Science Trivia + Core Skill Pocket Card
       const dateSeed = String(ed.date || getBeijingTodayDate()).split('-').reduce((a, b) => a * 31 + Number(b || 0), 0);
       const fallbackSpark = DAILY_SPARK_POOL[Math.abs(dateSeed) % DAILY_SPARK_POOL.length];
       const sp = (ed.dailySpark && ed.dailySpark.triviaTitle && ed.dailySpark.skillTitle) ? ed.dailySpark : fallbackSpark;
@@ -4099,6 +4744,115 @@ print("最终闭环状态:", state["summary"])`,
         });
       });
 
+      // Dual-mode study switch (18m Busy vs 28m Deep)
+      document.querySelectorAll('.study-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state._manualDeepOpen = false;
+          setStudyMode(btn.getAttribute('data-study-mode'));
+          showToast(state.studyMode === '28m' ? '已切换至「28 分钟深度沉浸档」' : '已切换至「18 分钟忙日极速档」：零配置纯网页高效闯关！');
+        });
+      });
+
+      const toggleDeepLabBtn = document.getElementById('toggleDeepLabBtn');
+      if (toggleDeepLabBtn) {
+        toggleDeepLabBtn.addEventListener('click', () => {
+          state._manualDeepOpen = !state._manualDeepOpen;
+          if (state.studyMode === '28m' && !state._manualDeepOpen) {
+            state.studyMode = '18m';
+            saveState();
+          }
+          renderFeedbackWorkshop();
+        });
+      }
+
+      // Built-in Focus Flow Timer
+      const focusToggleBtn = document.getElementById('focusTimerToggleBtn');
+      const focusResetBtn = document.getElementById('focusTimerResetBtn');
+      if (focusToggleBtn) {
+        focusToggleBtn.addEventListener('click', () => {
+          if (focusTimerRunning) {
+            clearInterval(focusTimerInterval);
+            focusTimerInterval = null;
+            focusTimerRunning = false;
+            updateFocusTimerUI();
+            showToast('专注计时已暂停，随时继续');
+          } else {
+            if (focusTimerSeconds <= 0) {
+              focusTimerSeconds = state.studyMode === '28m' ? 28 * 60 : 18 * 60;
+            }
+            if (focusTimerInterval) clearInterval(focusTimerInterval);
+            focusTimerRunning = true;
+            updateFocusTimerUI();
+            focusTimerInterval = setInterval(() => {
+              focusTimerSeconds -= 1;
+              if (focusTimerSeconds <= 0) {
+                focusTimerSeconds = 0;
+                clearInterval(focusTimerInterval);
+                focusTimerInterval = null;
+                focusTimerRunning = false;
+                updateFocusTimerUI();
+                showToast('🎉 本轮心流专注时间到！请完成费曼一句话打卡收官。');
+                if (typeof confetti === 'function') {
+                  confetti({ particleCount: 45, spread: 55, origin: { y: 0.7 } });
+                }
+              } else {
+                updateFocusTimerUI();
+              }
+            }, 1000);
+          }
+        });
+      }
+      if (focusResetBtn) {
+        focusResetBtn.addEventListener('click', () => {
+          if (focusTimerInterval) {
+            clearInterval(focusTimerInterval);
+            focusTimerInterval = null;
+          }
+          focusTimerRunning = false;
+          focusTimerSeconds = state.studyMode === '28m' ? 28 * 60 : 18 * 60;
+          updateFocusTimerUI();
+        });
+      }
+
+      // Spaced Repetition Flashcard controls
+      const srsRevealBtn = document.getElementById('srsRevealBtn');
+      const srsHardBtn = document.getElementById('srsHardBtn');
+      const srsEasyBtn = document.getElementById('srsEasyBtn');
+      if (srsRevealBtn) {
+        srsRevealBtn.addEventListener('click', () => {
+          const wrap = document.getElementById('srsCardAnswerWrap');
+          if (wrap) wrap.classList.remove('hidden');
+          srsRevealBtn.classList.add('hidden');
+        });
+      }
+      if (srsHardBtn) {
+        srsHardBtn.addEventListener('click', () => {
+          const cid = srsHardBtn.getAttribute('data-card-id');
+          const qMap = ensureSrsQueue();
+          if (cid && qMap[cid]) {
+            qMap[cid].intervalDays = 1;
+            qMap[cid].dueDate = addDaysToBjt(getBeijingTodayDate(), 1);
+            saveState();
+            renderSrsCard();
+            showToast('已标记「模糊」，明天会再次弹出帮你巩固！');
+          }
+        });
+      }
+      if (srsEasyBtn) {
+        srsEasyBtn.addEventListener('click', () => {
+          const cid = srsEasyBtn.getAttribute('data-card-id');
+          const qMap = ensureSrsQueue();
+          if (cid && qMap[cid]) {
+            const nextInt = Math.min(14, (qMap[cid].intervalDays || 1) * 3);
+            qMap[cid].intervalDays = nextInt;
+            qMap[cid].dueDate = addDaysToBjt(getBeijingTodayDate(), nextInt);
+            saveState();
+            renderSrsCard();
+            showToast(`太棒了！该概念已进入长时记忆，${nextInt} 天后再复检。`);
+          }
+        });
+      }
+
       document.getElementById('copySnippetBtn').addEventListener('click', () => {
         const code = document.getElementById('microWinCode').textContent;
         copyTextSafe(code, '微交付代码已复制，快去终端跑通它！');
@@ -4121,6 +4875,12 @@ print("最终闭环状态:", state["summary"])`,
         if (nowDone) {
           state.completedSprintDays[sv.key] = true;
           state.completedMicroWins[ed.date] = true;
+          enqueueLessonFlashcard(sv);
+          const feynInput = document.getElementById('feynmanOneLinerInput');
+          if (feynInput && feynInput.value.trim()) {
+            state.reflections.unshift({ date: ed.date, text: `【Day ${sv.activeDayNum} 费曼总结】${feynInput.value.trim()}` });
+            feynInput.value = '';
+          }
         } else {
           delete state.completedSprintDays[sv.key];
           delete state.completedMicroWins[ed.date];
