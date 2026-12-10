@@ -1,13 +1,13 @@
 {
   "retention_days": 40,
-  "updated_at_bjt": "2026-12-10 22:40:35 +08:00",
+  "updated_at_bjt": "2026-12-10 23:02:44 +08:00",
   "editions": [
     {
       "date": "2026-12-10",
       "issue": "第 344 期",
       "focus": "AI4MBSE 与认知数字孪生 · 36 分钟预算",
-      "headline": "低空经济起飞，零显卡也能做科研",
-      "subtitle": "AI4MBSE 正把 SysML v2 与工业本体变成低空飞行器的数字孪生底座，商业落地从仿真验证走向适航取证；岗位价值不在堆算力，而在用结构化知识驱动复杂系统。今天用 DuckDB 秒查传感日志，零门槛上手。",
+      "headline": "低空数字孪生落地，零显卡也能做科研",
+      "subtitle": "今日拆解 AI4MBSE 在低空经济的商业闭环：从 SysML v2 到 Parquet 日志分析，再到 DuckDB 秒级查询。不拼显卡拼数据思维，零基础也能在 36 分钟内建立工程直觉。",
       "file": "data/archive/2026-12-10.json"
     },
     {

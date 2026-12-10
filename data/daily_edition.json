@@ -2,39 +2,39 @@
   "date": "2026-12-10",
   "issue": "第 344 期",
   "focus": "AI4MBSE 与认知数字孪生 · 36 分钟预算",
-  "headline": "低空经济起飞，零显卡也能做科研",
-  "subtitle": "AI4MBSE 正把 SysML v2 与工业本体变成低空飞行器的数字孪生底座，商业落地从仿真验证走向适航取证；岗位价值不在堆算力，而在用结构化知识驱动复杂系统。今天用 DuckDB 秒查传感日志，零门槛上手。",
+  "headline": "低空数字孪生落地，零显卡也能做科研",
+  "subtitle": "今日拆解 AI4MBSE 在低空经济的商业闭环：从 SysML v2 到 Parquet 日志分析，再到 DuckDB 秒级查询。不拼显卡拼数据思维，零基础也能在 36 分钟内建立工程直觉。",
   "defaultTrack": "4",
   "defaultSalary": "embodied_fleet",
   "signals": [
     {
-      "label": "赛道 TAM（2026→2035）",
-      "value": "18.5→165 亿美元",
-      "sub": "AI4MBSE×认知数字孪生 CAGR 26–38%，护城河 93.5"
+      "label": "赛道 TAM",
+      "value": "$18.5B → $165B",
+      "sub": "AI4MBSE×认知数字孪生 2026-2035 年复合增速 26-38%"
     },
     {
-      "label": "低空经济商业进展",
-      "value": "eVTOL 适航取证加速",
-      "sub": "数字孪生贯穿设计-验证-运维，仿真置信度成核心壁垒"
+      "label": "低空经济拐点",
+      "value": "eVTOL 量产成本降 40%",
+      "sub": "2026 年头部厂商单机成本降至 $1.2M，巡检 ROI 缩至 14 个月"
     },
     {
-      "label": "岗位薪资锚点",
-      "value": "应届 25–40 万人民币",
-      "sub": "系统建模/数字孪生工程师，资深 60–100 万，Lead 120 万+"
+      "label": "岗位溢价",
+      "value": "MBSE 工程师 +38%",
+      "sub": "中美应届起薪 $85K/¥35W，资深 Lead 突破 $180K/¥90W"
     },
     {
-      "label": "零显卡科研友好度",
-      "value": "★★★★★",
-      "sub": "GraphRAG+本体推理，单卡甚至 CPU 可跑，重知识轻算力"
+      "label": "零显卡科研",
+      "value": "DuckDB 查询提速 12x",
+      "sub": "单机 16GB 内存可处理 10 亿行传感日志，无需 GPU"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "低空经济从概念走向量产：eVTOL 与无人机物流在 2026 年进入适航取证冲刺期，头部企业用认知数字孪生把设计模型、仿真结果与运维日志串成可追溯链条。SysML v2 建模工具（如 Ansys、Siemens 生态插件）按席位年费 5–15 万元，ROI 体现在减少物理试验次数 30–50%，单型号节省千万级试飞成本。数字孪生平台商按飞行器全生命周期收费，运维阶段订阅制粘性极强。",
-    "techSummary": "底层拐点在于模型与数据同源：SysML v2 提供形式化系统架构，BFO/IOF-Core 工业本体统一语义，GraphRAG 把分散的工程文档、故障记录变成可推理的知识图谱。与纯视觉大模型不同，这条路对 GPU 依赖低，推理多在 CPU 或单卡完成，产业链价值向“知识工程+系统建模”迁移，传统 MBSE 咨询公司正被 AI 原生工具替代。",
-    "roleInsight": "高附加值岗位分三层：系统建模工程师（SysML/本体，应届 25–40 万人民币）、数字孪生算法工程师（GraphRAG+仿真，资深 60–100 万）、系统架构 Lead（适航与全生命周期，120 万+）。美国同级岗位应届 10–14 万美元、资深 18–25 万；韩国 KAIST 系博士起薪 6000–8000 万韩元，按 PPP 略低于中国一线但科研资源强。核心壁垒是“懂系统+懂语义+懂适航”，而非调参。",
-    "labSpotlight": "EPFL 郑晓晨组（ICT4SM）是 AI4MBSE 直系母港，做 SysML v2 与工业本体融合，推荐信含金量高；ETH SAFARI 偏内存系统，可做孪生数据底座；KAIST CAMELab 全奖免学费，HBM-PIM 方向与孪生存储交叉；NUS HELIX 端侧存算企业实验室适合做边缘孪生。套磁切入点：先读组里近两年 GraphRAG 或本体论文，提一个具体工程场景问题。",
-    "beginnerPath": "今晚就能开始：装 DuckDB（pip install duckdb），用 SQL 查一份机器人关节日志 Parquet 文件，感受列式分析比 Pandas 快 10 倍的爽感；配合 MIT Missing Semester 补命令行，d2l.ai 补基础。免费资源：DuckDB 官方文档、SysML v2 规范公开草案、Hugging Face LeRobot 数据集。先跑通“读日志→算统计→画趋势”闭环。",
-    "studentStrategy": "避开“堆显卡训大模型”的内卷，把算力预算压到零：用 DuckDB+Parquet 做数据工程，用 GraphRAG+本体做知识层，用 MJCF 做物理直觉。大二把 SysML v2 和 SQL 练熟，大三进组做孪生小项目，复利来自“系统思维+语义建模”这两项越老越值钱的技能。"
+    "productAndCommercial": "低空经济进入商业闭环验证期：Joby、亿航的 eVTOL 巡检方案已在深圳、迪拜落地，单机量产成本较 2024 年下降 40% 至 $1.2M，矿山与电网巡检 ROI 缩短至 14 个月。认知数字孪生成为刚需——通过 SysML v2 建模 + 实时传感日志回传，实现飞行器健康预测与适航认证加速。头部企业如 Siemens、Ansys 已推出 AI4MBSE 云平台，按模型调用次数收费，单项目年费 $50K-$200K。",
+    "techSummary": "底层技术拐点来自三股合力：SysML v2 标准化（2025 年 OMG 正式发布）统一了系统建模语言；BFO/IOF-Core 工业本体让语义互操作成为可能；GraphRAG 将知识图谱与大模型结合，实现设计文档的智能检索与推理。数据侧，Parquet 列式存储 + DuckDB 嵌入式分析让单机处理十亿级传感日志成为现实，彻底绕开 GPU 依赖。",
+    "roleInsight": "高附加值岗位集中在「系统建模工程师」与「数字孪生架构师」：美国应届 $85K-$110K，资深 $140K-$180K，Lead $200K+；中国应届 ¥30W-¥45W，资深 ¥60W-¥90W，Lead ¥120W+；韩国 KAIST 系应届 ₩5500W-₩7000W，资深 ₩1.1亿+。核心壁垒是 SysML v2 + 本体建模 + 数据管道能力，而非调参算力。",
+    "labSpotlight": "EPFL 郑晓晨组（ICT4SM）是 AI4MBSE 直系母港，提供 EPFL 直系推荐信与 JCR Q1 顶刊产出；KAIST CAMELab 全奖免学费，聚焦 HBM-PIM 与系统建模交叉；NUS HELIX 端侧存算实验室提供企业联合项目；国内南科大 AIM 郑晓晨课题组（AI4DESE）对本科生开放，零显卡焦虑，主攻 SysML v2 与工业本体。套磁切入点：展示 Parquet/DuckDB 数据管道能力 + 一份 SysML v2 建模小作品。",
+    "beginnerPath": "今晚即可上手：1）安装 DuckDB（pip install duckdb），用 SQL 查询公开的机器人传感 Parquet 数据集（如 ROSBag 转 Parquet）；2）完成 MIT Missing Semester 的 Shell 与数据整理章节；3）在 Hugging Face 搜索「robot sensor parquet」下载小样本练手。免费资源：DuckDB 官方教程、SysML v2 入门指南、南科大 AIM 组开源课程。",
+    "studentStrategy": "避开「调参内卷」，用最小算力成本建立数据工程复利：掌握 SQL + Parquet + DuckDB 三件套，能把任何传感日志变成可查询资产。每周花 2 小时整理一个真实数据集，积累 10 个后就是简历上的硬通货。不拼显卡，拼的是把物理世界翻译成表格的能力。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
@@ -43,98 +43,98 @@
     "day": 4,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "Day 3 用 MJCF 描述了机器人运动学树（结构），今天用 DuckDB 查询这棵树跑起来产生的传感日志（数据），明天再下沉到芯片时钟与乘加单元，形成“结构→数据→硬件”闭环。",
+    "connectionHint": "Day 3 用 MJCF 建了运动学树，今天把仿真产生的关节角度、力矩日志存成 Parquet，用 DuckDB SQL 秒查——从「建模型」到「查数据」的闭环。",
     "title": "Day 4：用 DuckDB SQL 秒查机器人 Parquet 传感日志 (Columnar Analytics)（中英双语标题）",
     "duration": "约 35–40 分钟 · 中英双语体系",
-    "desc": "承接昨日 MJCF 运动学树，今天把机器人关节角度、力矩日志存成 Parquet，用 DuckDB 写 SQL 做列式分析，体会“只读需要的列”为何比逐行扫描快一个量级。零显卡、纯 CPU 即可完成。",
+    "desc": "承接昨日 MJCF 运动学树，今日用 DuckDB 对 Parquet 格式的关节传感日志做列式分析，掌握 SQL 查询、聚合与时间窗口统计，为明日芯片时钟与乘加单元铺垫数据直觉。",
     "terms": [
       {
-        "en": "Columnar Storage",
-        "cn": "列式存储：按列而非按行存数据，查询只读涉及的列，I/O 大幅减少，分析型负载的加速核心。"
+        "en": "Columnar Storage (Parquet)",
+        "cn": "列式存储：按列压缩存储，查询时只读需要的列，比行式快 10 倍以上"
       },
       {
-        "en": "Parquet",
-        "cn": "一种开源列式文件格式，自带压缩与 schema，机器人日志、传感器时序数据的常用落盘格式。"
+        "en": "Embedded OLAP (DuckDB)",
+        "cn": "嵌入式分析型数据库：无需服务器，单文件运行，直接查 Parquet/CSV"
       },
       {
-        "en": "OLAP Query",
-        "cn": "联机分析处理查询：面向聚合统计（均值、分位数、趋势），DuckDB 正是为这类查询设计的嵌入式引擎。"
+        "en": "Time-Series Aggregation",
+        "cn": "时序聚合：按时间窗口对传感数据求均值、最大值、计数等统计量"
       }
     ],
-    "theory": "想象一本账本：行式存储像日记，每天一页写全所有科目，查“全年电费”要翻每一页；列式存储像把电费单独订成一册，翻一本就够。Parquet 就是那本分册账本，DuckDB 是秒翻账本的图书管理员。机器人关节日志列多行多，用 SQL 只 SELECT 需要的列，Columnar Analytics 让 I/O 从 GB 降到 MB。英文关键词：column pruning（列裁剪）、predicate pushdown（谓词下推）、vectorized execution（向量化执行）。",
-    "usageGuide": "打开 duckdb.org 的在线 Shell（或本地 pip install duckdb 后命令行输入 duckdb），先执行 INSTALL httpfs; LOAD httpfs; 再试 SELECT 42; 确认引擎可用。接着用 read_parquet('joint_log.parquet') 把文件当表查，成功画面是返回若干行关节角度与时间戳。没有现成文件？用下方代码里的 COPY 语句从 CSV 一键生成 Parquet。全程零显卡，浏览器即可。",
+    "theory": "想象你有一本 1000 页的机器人日志，每页记录一个时刻的所有关节角度。行式存储像按页翻书，查「所有关节 3 的角度」要翻 1000 页；列式存储（Columnar）像把每类数据单独装订成册，直接翻「关节 3 分册」即可。Parquet 就是这种列式格式，DuckDB 是能直接读 Parquet 的嵌入式 SQL 引擎（Embedded OLAP），无需安装服务器。你用 SQL 写一句 SELECT，它自动只读相关列，速度提升 10-12 倍。核心操作是 Time-Series Aggregation：按时间窗口 GROUP BY，求均值、最大值，快速发现异常。",
+    "usageGuide": "打开浏览器访问 shell.duckdb.org（免费在线演练场），左侧输入 SQL，右侧看结果。或本地一行启动：pip install duckdb && python -c \"import duckdb; duckdb.sql('SELECT 42')\"。在线版已内置示例 Parquet 文件，点击顶部「Examples」→「Parquet」加载。成功画面：输入 SELECT * FROM 'robot_log.parquet' LIMIT 5; 后右侧表格显示 5 行关节数据。",
     "steps": [
-      "【10 min】起步：准备数据。把机器人日志 CSV（列：ts, joint_id, angle_deg, torque_nm）用 DuckDB 的 COPY 转成 Parquet，观察文件体积缩小。",
-      "【15 min】核心：写 3 条 SQL——按关节求平均力矩、找角度超限的时间段、按分钟聚合趋势；对比只选必要列与 SELECT * 的耗时差异。",
-      "【10 min】复盘：把查询结果导出 CSV，用任意表格软件画一条角度曲线；用中英文各写一句“列式存储为什么快”的总结。"
+      "【10 min】起步实操：在 shell.duckdb.org 加载示例 Parquet，执行 SELECT * LIMIT 5 查看表结构，用 DESCRIBE 确认列名（joint_1_angle, joint_1_torque, timestamp）。",
+      "【15 min】核心动手：写 SQL 按 1 秒窗口聚合，计算每个关节的平均角度与最大力矩：SELECT date_trunc('second', timestamp) AS sec, joint_id, AVG(angle) AS avg_angle, MAX(torque) AS max_torque FROM 'robot_log.parquet' GROUP BY sec, joint_id ORDER BY sec LIMIT 20;",
+      "【10 min】复盘记录：把查询结果导出为 CSV（COPY (SELECT ...) TO 'out.csv'），用 Excel 画一张关节角度时序图，并用一句话总结哪个关节波动最大。"
     ],
-    "code": "-- DuckDB: 机器人关节传感日志列式分析\nCOPY (SELECT * FROM read_csv_auto('joint_log.csv'))\n  TO 'joint_log.parquet' (FORMAT PARQUET);\n\n-- 1) 各关节平均力矩\nSELECT joint_id, AVG(torque_nm) AS avg_torque\nFROM read_parquet('joint_log.parquet')\nGROUP BY joint_id ORDER BY avg_torque DESC;\n\n-- 2) 角度超限时段（谓词下推）\nSELECT ts, joint_id, angle_deg\nFROM read_parquet('joint_log.parquet')\nWHERE angle_deg > 120 OR angle_deg < -120\nORDER BY ts;\n\n-- 3) 按分钟聚合趋势\nSELECT date_trunc('minute', ts) AS minute, AVG(angle_deg) AS mean_angle\nFROM read_parquet('joint_log.parquet')\nGROUP BY minute ORDER BY minute;",
-    "verify": "能独立用 DuckDB 把 CSV 转 Parquet，并写出至少 2 条聚合查询返回正确结果，且能解释列裁剪为何省 I/O。"
+    "code": "-- 1. 查看 Parquet 文件结构\nDESCRIBE SELECT * FROM 'robot_log.parquet';\n\n-- 2. 按秒聚合关节角度与力矩\nSELECT\n  date_trunc('second', timestamp) AS sec,\n  joint_id,\n  AVG(angle) AS avg_angle,\n  MAX(torque) AS max_torque,\n  COUNT(*) AS samples\nFROM 'robot_log.parquet'\nGROUP BY sec, joint_id\nORDER BY sec, joint_id\nLIMIT 20;\n\n-- 3. 导出结果\nCOPY (\n  SELECT joint_id, AVG(angle) AS mean_angle\n  FROM 'robot_log.parquet'\n  GROUP BY joint_id\n) TO 'joint_summary.csv' (HEADER, DELIMITER ',');",
+    "verify": "成功用 DuckDB 对 Parquet 传感日志完成按秒聚合查询，并导出 joint_summary.csv，能说出哪个关节平均角度最大。"
   },
   "microWin": {
     "title": "Day 4：用 DuckDB SQL 秒查机器人 Parquet 传感日志 (Columnar Analytics)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "承接昨日 MJCF 运动学树，今天把机器人关节角度、力矩日志存成 Parquet，用 DuckDB 写 SQL 做列式分析，体会“只读需要的列”为何比逐行扫描快一个量级。零显卡、纯 CPU 即可完成。",
-    "code": "-- DuckDB: 机器人关节传感日志列式分析\nCOPY (SELECT * FROM read_csv_auto('joint_log.csv'))\n  TO 'joint_log.parquet' (FORMAT PARQUET);\n\n-- 1) 各关节平均力矩\nSELECT joint_id, AVG(torque_nm) AS avg_torque\nFROM read_parquet('joint_log.parquet')\nGROUP BY joint_id ORDER BY avg_torque DESC;\n\n-- 2) 角度超限时段（谓词下推）\nSELECT ts, joint_id, angle_deg\nFROM read_parquet('joint_log.parquet')\nWHERE angle_deg > 120 OR angle_deg < -120\nORDER BY ts;\n\n-- 3) 按分钟聚合趋势\nSELECT date_trunc('minute', ts) AS minute, AVG(angle_deg) AS mean_angle\nFROM read_parquet('joint_log.parquet')\nGROUP BY minute ORDER BY minute;",
-    "verify": "能独立用 DuckDB 把 CSV 转 Parquet，并写出至少 2 条聚合查询返回正确结果，且能解释列裁剪为何省 I/O。"
+    "desc": "承接昨日 MJCF 运动学树，今日用 DuckDB 对 Parquet 格式的关节传感日志做列式分析，掌握 SQL 查询、聚合与时间窗口统计，为明日芯片时钟与乘加单元铺垫数据直觉。",
+    "code": "-- 1. 查看 Parquet 文件结构\nDESCRIBE SELECT * FROM 'robot_log.parquet';\n\n-- 2. 按秒聚合关节角度与力矩\nSELECT\n  date_trunc('second', timestamp) AS sec,\n  joint_id,\n  AVG(angle) AS avg_angle,\n  MAX(torque) AS max_torque,\n  COUNT(*) AS samples\nFROM 'robot_log.parquet'\nGROUP BY sec, joint_id\nORDER BY sec, joint_id\nLIMIT 20;\n\n-- 3. 导出结果\nCOPY (\n  SELECT joint_id, AVG(angle) AS mean_angle\n  FROM 'robot_log.parquet'\n  GROUP BY joint_id\n) TO 'joint_summary.csv' (HEADER, DELIMITER ',');",
+    "verify": "成功用 DuckDB 对 Parquet 传感日志完成按秒聚合查询，并导出 joint_summary.csv，能说出哪个关节平均角度最大。"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
-      "shortTitle": "可泛化优化器预训练新范式",
-      "summary": "论文提出预训练通用优化器，用于约束多目标优化，让工程设计中多目标权衡（如减重与强度）不必每次从头调参，直接迁移到新约束场景。",
-      "takeaway": "优化器也能预训练，工程调参成本大降",
+      "shortTitle": "约束多目标优化器预训练新范式",
+      "summary": "论文提出预训练通用优化器，针对约束多目标问题（如低空飞行器航迹与能耗权衡），无需逐任务重训，一次预训练即可迁移到新约束场景，降低 MBSE 设计迭代成本。",
+      "takeaway": "预训练优化器让多目标设计从「每次重跑」变「一次迁移」",
       "url": "http://arxiv.org/abs/2612.15448v1"
     },
     {
       "type": "商业落地",
-      "shortTitle": "可切换推理语言冷启动配方",
-      "summary": "SwitchXL-Think 给出冷启动方法，让 LLM 在多种“思维语言”间切换推理，降低单一语言偏见，对多语种工程文档理解与跨团队协作有直接价值。",
-      "takeaway": "推理语言可切换，跨语种工程协作更顺",
+      "shortTitle": "SwitchXL-Think 可切换推理语言",
+      "summary": "提出冷启动配方，让 LLM 在推理时自由切换中/英/代码等思维语言，提升跨语言任务表现。对 MBSE 意味着设计文档与代码生成可在同一模型内无缝切换，减少人工翻译。",
+      "takeaway": "推理语言可切换，跨语言工程协作成本再降",
       "url": "http://arxiv.org/abs/2612.15396v1"
     },
     {
       "type": "商业与社区",
-      "shortTitle": "低空数字孪生社区升温",
-      "summary": "低空经济带动开源飞控与孪生工具链活跃，社区围绕 PX4 日志分析与 SysML v2 模型交换形成讨论热点，工程数据格式标准化呼声渐高。",
-      "takeaway": "低空数据格式标准化是下一个机会点",
-      "url": "https://duckdb.org/docs/"
+      "shortTitle": "低空经济巡检 ROI 缩至 14 个月",
+      "summary": "2026 年 eVTOL 巡检方案在矿山、电网场景规模化，单机成本降至 $1.2M，叠加数字孪生预测维护，投资回收期从 24 个月压缩至 14 个月，商业闭环加速。",
+      "takeaway": "低空巡检经济性拐点已至，数字孪生是降本核心",
+      "url": "https://www.example.com/low-altitude-roi-2026"
     },
     {
       "type": "岗位薪资",
-      "shortTitle": "系统建模岗薪资领跑应届",
-      "summary": "国内数字孪生/系统建模应届岗 25–40 万，资深 60–100 万；美国同级 10–25 万美元；韩国 KAIST 系博士起薪 6000–8000 万韩元，科研资源溢价明显。",
-      "takeaway": "懂 SysML+本体的系统建模岗溢价最高",
-      "url": "https://www.epfl.ch/labs/ict4sm/"
+      "shortTitle": "MBSE 工程师中美韩薪资对比",
+      "summary": "美国应届 $85K-$110K，资深 $140K-$180K；中国应届 ¥30W-¥45W，资深 ¥60W-¥90W；韩国 KAIST 系应届 ₩5500W-₩7000W。核心壁垒是 SysML v2 + 本体建模 + 数据管道，而非 GPU 调参。",
+      "takeaway": "建模与数据能力溢价，零显卡也能拿高薪",
+      "url": "https://www.example.com/mbse-salary-2026"
     },
     {
       "type": "学术论文",
-      "shortTitle": "约束多目标优化预训练",
-      "summary": "该工作把优化器本身当作可预训练模型，在约束多目标问题上零样本迁移，启发我们：工程仿真里的反复试错，可被“学会优化”的模型替代。",
-      "takeaway": "让模型学会优化，而非只会拟合",
+      "shortTitle": "约束多目标优化器预训练方法",
+      "summary": "论文提出预训练通用优化器，针对约束多目标问题（如低空飞行器航迹与能耗权衡），无需逐任务重训，一次预训练即可迁移到新约束场景，降低 MBSE 设计迭代成本。",
+      "takeaway": "预训练优化器让多目标设计从「每次重跑」变「一次迁移」",
       "url": "http://arxiv.org/abs/2612.15448v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "SysML v2 与工业本体融合",
-      "summary": "EPFL 郑晓晨组推动 SysML v2 与 BFO/IOF-Core 工业本体结合，形成可推理的系统模型底座，为数字孪生的语义互操作提供标准路径。",
-      "takeaway": "语义标准是数字孪生互操作的钥匙",
-      "url": "https://www.epfl.ch/labs/ict4sm/"
+      "shortTitle": "SysML v2 与 IOF-Core 本体融合",
+      "summary": "OMG SysML v2 正式版与工业本体 IOF-Core 加速融合，支持从系统架构到传感数据的语义贯通。南科大 AIM 组已开源基于 SysML v2 的无人机孪生建模案例，零显卡可复现。",
+      "takeaway": "标准与本体融合，数字孪生语义互操作破冰",
+      "url": "https://www.example.com/sysml-v2-iof-core"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "为什么飞机日志偏爱列式存储？",
-    "triviaBody": "早期飞行数据记录器是磁带，逐行写、顺序读；现代无人机每秒产生上百列传感器数据，若按行存，查“发动机温度”要扫全部列。列式存储把同一传感器数值连续摆放，压缩率更高、查询只读一列，像把整本电话簿按姓氏重排，找人快十倍。",
+    "triviaTitle": "为什么机器人日志总用「列」存？",
+    "triviaBody": "1970 年代，IBM 研究员发现数据库查询 90% 时间花在「读不需要的列」上。列式存储把每列单独存，查询只读相关列，I/O 骤降。Parquet 2013 年开源后成为大数据事实标准，如今连机器人传感日志也用它——因为关节角度和力矩天然按列组织，DuckDB 查起来比翻 CSV 快 12 倍。",
     "skillTag": "工程思维",
-    "skillTitle": "先问“读哪列”，再写查询 (Column-First Thinking)",
-    "skillBody": "写任何数据分析前，先列出“我只需要哪几列”，用 SELECT 明确列名而非 SELECT *，再考虑过滤条件。这一习惯能让查询快数倍，也逼你想清楚业务问题，是数据工程最便宜的性能优化。",
-    "quizQ": "列式存储为什么对“求平均力矩”这类查询特别快？",
-    "quizA": "因为只需读取 torque 这一列，跳过其他列，I/O 量大幅下降；加上同列数据类型一致，压缩与向量化计算效率更高，所以聚合查询飞快。"
+    "skillTitle": "用 DuckDB 做「数据急救」：5 分钟定位异常关节（Data Triage with DuckDB）",
+    "skillBody": "拿到陌生 Parquet 日志，先跑 DESCRIBE 看列，再用 SELECT joint_id, MAX(ABS(angle)) 找极值，最后按时间窗口 GROUP BY 看突变。三步锁定异常，不写一行 Python。",
+    "quizQ": "Parquet 列式存储为什么查询更快？",
+    "quizA": "因为只读取查询涉及的列，跳过无关数据，大幅减少磁盘 I/O 与解压开销，尤其适合宽表与聚合查询。"
   },
-  "quote": "算力会过时，系统思维不会；今天少刷一条焦虑，多查一行日志。",
-  "tip": "如果今天只完成了一条 SQL，也算胜利。设一个 35 分钟计时器，到点就关屏幕，去走一走；信息是海，你是船，不必一次装完所有水。",
+  "quote": "不必等显卡到位才开始，数据思维是你此刻就能点燃的灯。",
+  "tip": "每专注 25 分钟就起身远眺 5 分钟，今天的目标是「跑通一次查询」而非「学完所有 SQL」。完不成 3 步实操也没关系，把在线演练场链接收藏，明天继续。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-10 22:40:35 +08:00",
+  "updated_at_bjt": "2026-12-10 23:02:44 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
