@@ -1,151 +1,188 @@
 {
-  "date": "2026-12-10",
-  "issue": "第 344 期",
-  "focus": "AI4MBSE 与认知数字孪生 · 36 分钟预算",
-  "headline": "低空数字孪生落地，零显卡也能做科研",
-  "subtitle": "今日拆解 AI4MBSE 在低空经济的商业闭环：从 SysML v2 到 Parquet 日志分析，再到 DuckDB 秒级查询。不拼显卡拼数据思维，零基础也能在 36 分钟内建立工程直觉。",
-  "defaultTrack": "4",
-  "defaultSalary": "embodied_fleet",
+  "date": "2026-12-11",
+  "issue": "第 345 期",
+  "focus": "AI内存系统与存算一体 · 36 分钟预算",
+  "headline": "SK×英伟达扩产HBM，CXL近存计算落地",
+  "subtitle": "今日看SK海力士与英伟达绑定AI工厂内存、Marvell CXL近存加速落地；拆解内存系统岗位中美韩薪资与ETH/KAIST/清华实验室路径，再花18分钟用SystemVerilog跑通MAC单元，零基础也能稳稳上手。",
+  "defaultTrack": "1A",
+  "defaultSalary": "memory",
   "signals": [
     {
-      "label": "赛道 TAM",
-      "value": "$18.5B → $165B",
-      "sub": "AI4MBSE×认知数字孪生 2026-2035 年复合增速 26-38%"
+      "label": "1A赛道TAM",
+      "value": "635亿美元",
+      "sub": "2026年AI内存系统市场，2035年预计3770亿"
     },
     {
-      "label": "低空经济拐点",
-      "value": "eVTOL 量产成本降 40%",
-      "sub": "2026 年头部厂商单机成本降至 $1.2M，巡检 ROI 缩至 14 个月"
+      "label": "HBM营收集中度",
+      "value": "83%",
+      "sub": "韩国双雄SK海力士50%+三星33%占据主导"
     },
     {
-      "label": "岗位溢价",
-      "value": "MBSE 工程师 +38%",
-      "sub": "中美应届起薪 $85K/¥35W，资深 Lead 突破 $180K/¥90W"
+      "label": "CXL池化延迟",
+      "value": "170-300ns",
+      "sub": "近存计算可行区间，Marvell Structera已商用"
     },
     {
-      "label": "零显卡科研",
-      "value": "DuckDB 查询提速 12x",
-      "sub": "单机 16GB 内存可处理 10 亿行传感日志，无需 GPU"
+      "label": "PIM降耗",
+      "value": "70-80%",
+      "sub": "存算一体相对冯诺依曼架构的能耗优势"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "低空经济进入商业闭环验证期：Joby、亿航的 eVTOL 巡检方案已在深圳、迪拜落地，单机量产成本较 2024 年下降 40% 至 $1.2M，矿山与电网巡检 ROI 缩短至 14 个月。认知数字孪生成为刚需——通过 SysML v2 建模 + 实时传感日志回传，实现飞行器健康预测与适航认证加速。头部企业如 Siemens、Ansys 已推出 AI4MBSE 云平台，按模型调用次数收费，单项目年费 $50K-$200K。",
-    "techSummary": "底层技术拐点来自三股合力：SysML v2 标准化（2025 年 OMG 正式发布）统一了系统建模语言；BFO/IOF-Core 工业本体让语义互操作成为可能；GraphRAG 将知识图谱与大模型结合，实现设计文档的智能检索与推理。数据侧，Parquet 列式存储 + DuckDB 嵌入式分析让单机处理十亿级传感日志成为现实，彻底绕开 GPU 依赖。",
-    "roleInsight": "高附加值岗位集中在「系统建模工程师」与「数字孪生架构师」：美国应届 $85K-$110K，资深 $140K-$180K，Lead $200K+；中国应届 ¥30W-¥45W，资深 ¥60W-¥90W，Lead ¥120W+；韩国 KAIST 系应届 ₩5500W-₩7000W，资深 ₩1.1亿+。核心壁垒是 SysML v2 + 本体建模 + 数据管道能力，而非调参算力。",
-    "labSpotlight": "EPFL 郑晓晨组（ICT4SM）是 AI4MBSE 直系母港，提供 EPFL 直系推荐信与 JCR Q1 顶刊产出；KAIST CAMELab 全奖免学费，聚焦 HBM-PIM 与系统建模交叉；NUS HELIX 端侧存算实验室提供企业联合项目；国内南科大 AIM 郑晓晨课题组（AI4DESE）对本科生开放，零显卡焦虑，主攻 SysML v2 与工业本体。套磁切入点：展示 Parquet/DuckDB 数据管道能力 + 一份 SysML v2 建模小作品。",
-    "beginnerPath": "今晚即可上手：1）安装 DuckDB（pip install duckdb），用 SQL 查询公开的机器人传感 Parquet 数据集（如 ROSBag 转 Parquet）；2）完成 MIT Missing Semester 的 Shell 与数据整理章节；3）在 Hugging Face 搜索「robot sensor parquet」下载小样本练手。免费资源：DuckDB 官方教程、SysML v2 入门指南、南科大 AIM 组开源课程。",
-    "studentStrategy": "避开「调参内卷」，用最小算力成本建立数据工程复利：掌握 SQL + Parquet + DuckDB 三件套，能把任何传感日志变成可查询资产。每周花 2 小时整理一个真实数据集，积累 10 个后就是简历上的硬通货。不拼显卡，拼的是把物理世界翻译成表格的能力。"
+    "productAndCommercial": "今日两条商业信号同频：SK集团与英伟达扩大AI工厂与下一代内存合作，意味着HBM4产能被头部GPU厂提前锁单，2027年前供给仍紧；Marvell Structera A搭配SK海力士CXL内存，把近存计算从论文推进到可采购的PCIe卡形态，面向推荐系统与LLM Decode的KV Cache分层。量产成本上，HBM4约31.5美元/GB，CXL池化卡按容量计价，ROI来自把闲置DRAM利用率从约40%拉到70%以上。",
+    "techSummary": "拐点在于“内存墙”从学术议题变成采购议题：LLM Decode约70%时间卡在内存带宽，CXL 2.0/3.0把内存从主板解放为可池化资源，延迟压到170-300ns；PIM/HBM-PIM在近端做乘加，降耗70-80%、吞吐2-16倍。产业链价值从单纯堆HBM，转向“HBM+CXL池化+近存计算”三层栈，系统软件与内存调度成为新瓶颈。",
+    "roleInsight": "高附加值岗位分三层：内存系统软件工程师（CXL驱动、页迁移、KV Cache分层）、近存计算架构师（PIM指令集与编译器）、HBM验证/DFT工程师。应届薪资：美国约12-16万美元，韩国约6500-8500万韩元（KAIST全奖背景更高），中国约30-50万人民币；资深（5年+）美国18-25万美元、韩国1.1-1.5亿韩元、中国60-100万；Lead层美国25-35万美元+股票。壁垒是“懂内存协议+会写系统代码+能读波形”，三者缺一不可。",
+    "labSpotlight": "美国UIUC（DRAM/CXL内存组）与UC Berkeley SkyLab（vLLM生态）偏系统；韩国KAIST CAMELab是HBM-PIM发源地，全奖免学费，套磁切口是“PIM编译器与CXL一致性”；ETH Zürich SAFARI（Onur Mutlu）内存方向10.0，重架构建模；新加坡NUS HELIX端侧存算企业实验室适合工程落地；国内清华MADSys（Mooncake发源地）与南科大AIM郑晓晨组低显卡焦虑，适合本科进组做内存调度仿真。",
+    "beginnerPath": "今晚就能做：1）读Onur Mutlu的Computer Architecture公开课第1-2讲建立内存墙直觉；2）在Verilator里跑一个4位MAC单元，看时钟上升沿如何锁存累加；3）用DuckDB查一份Parquet格式的传感日志，体会列式内存布局。资源：MIT Missing Semester补命令行、d2l.ai补基础、Hugging Face LeRobot看真实系统代码。",
+    "studentStrategy": "避开“只会调库”的低端内卷，用最小算力成本建立复利：把SystemVerilog+Verilator当作长期肌肉记忆，每两周复现一个内存子系统小实验（MAC、FIFO、简单CXL模型），同步用DuckDB做数据分析。不追热点模型，追“内存协议+系统代码+波形阅读”三件套，两年后自然对接1A赛道高薪岗。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
-    "lang": "SQL · DuckDB",
+    "lang": "SystemVerilog · Verilator",
     "seriesTitle": "自动化小白启蒙：工程基建 × 物理直觉 × 跨产业多语言初探",
-    "day": 4,
+    "day": 5,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "Day 3 用 MJCF 建了运动学树，今天把仿真产生的关节角度、力矩日志存成 Parquet，用 DuckDB SQL 秒查——从「建模型」到「查数据」的闭环。",
-    "title": "Day 4：用 DuckDB SQL 秒查机器人 Parquet 传感日志 (Columnar Analytics)（中英双语标题）",
-    "duration": "约 35–40 分钟 · 中英双语体系",
-    "desc": "承接昨日 MJCF 运动学树，今日用 DuckDB 对 Parquet 格式的关节传感日志做列式分析，掌握 SQL 查询、聚合与时间窗口统计，为明日芯片时钟与乘加单元铺垫数据直觉。",
+    "connectionHint": "承接Day 4用DuckDB查Parquet传感日志的列式分析直觉，今天下沉到芯片级：时钟上升沿如何驱动乘加单元；为明日用小学算术读懂HBM内存墙与KV Cache做铺垫。",
+    "title": "Day 5：AI 芯片时钟上升沿与乘加单元启蒙 (Clock & MAC Unit)（中英双语）",
+    "duration": "18 分钟极速档 / 28 分钟深度档",
+    "desc": "从零理解时钟上升沿（rising edge）如何触发乘加单元（MAC）累加，用SystemVerilog写4位MAC并用Verilator仿真验证；承接昨日列式日志分析，铺垫明日内存墙直觉。",
     "terms": [
       {
-        "en": "Columnar Storage (Parquet)",
-        "cn": "列式存储：按列压缩存储，查询时只读需要的列，比行式快 10 倍以上"
+        "en": "Clock Rising Edge",
+        "cn": "时钟上升沿：数字电路在每个时钟从低到高跳变的瞬间锁存数据，是同步电路的“心跳”"
       },
       {
-        "en": "Embedded OLAP (DuckDB)",
-        "cn": "嵌入式分析型数据库：无需服务器，单文件运行，直接查 Parquet/CSV"
+        "en": "MAC Unit (Multiply-Accumulate)",
+        "cn": "乘加单元：每个周期完成一次乘法并把结果累加进寄存器，是AI芯片算力的最小积木"
       },
       {
-        "en": "Time-Series Aggregation",
-        "cn": "时序聚合：按时间窗口对传感数据求均值、最大值、计数等统计量"
+        "en": "Register / Flip-Flop",
+        "cn": "寄存器/触发器：在时钟上升沿采样并保持值的存储元件，决定累加结果何时更新"
       }
     ],
-    "theory": "想象你有一本 1000 页的机器人日志，每页记录一个时刻的所有关节角度。行式存储像按页翻书，查「所有关节 3 的角度」要翻 1000 页；列式存储（Columnar）像把每类数据单独装订成册，直接翻「关节 3 分册」即可。Parquet 就是这种列式格式，DuckDB 是能直接读 Parquet 的嵌入式 SQL 引擎（Embedded OLAP），无需安装服务器。你用 SQL 写一句 SELECT，它自动只读相关列，速度提升 10-12 倍。核心操作是 Time-Series Aggregation：按时间窗口 GROUP BY，求均值、最大值，快速发现异常。",
-    "usageGuide": "打开浏览器访问 shell.duckdb.org（免费在线演练场），左侧输入 SQL，右侧看结果。或本地一行启动：pip install duckdb && python -c \"import duckdb; duckdb.sql('SELECT 42')\"。在线版已内置示例 Parquet 文件，点击顶部「Examples」→「Parquet」加载。成功画面：输入 SELECT * FROM 'robot_log.parquet' LIMIT 5; 后右侧表格显示 5 行关节数据。",
-    "steps": [
-      "【10 min】起步实操：在 shell.duckdb.org 加载示例 Parquet，执行 SELECT * LIMIT 5 查看表结构，用 DESCRIBE 确认列名（joint_1_angle, joint_1_torque, timestamp）。",
-      "【15 min】核心动手：写 SQL 按 1 秒窗口聚合，计算每个关节的平均角度与最大力矩：SELECT date_trunc('second', timestamp) AS sec, joint_id, AVG(angle) AS avg_angle, MAX(torque) AS max_torque FROM 'robot_log.parquet' GROUP BY sec, joint_id ORDER BY sec LIMIT 20;",
-      "【10 min】复盘记录：把查询结果导出为 CSV（COPY (SELECT ...) TO 'out.csv'），用 Excel 画一张关节角度时序图，并用一句话总结哪个关节波动最大。"
+    "essence": "同步电路的一切状态更新都发生在时钟上升沿：MAC单元=乘法器+加法器+寄存器，每拍完成一次a×b并累加，这就是AI算力的原子操作。",
+    "theory": "把时钟想象成地铁发车铃：每到“上升沿”铃声一响，乘客（数据）才上车（被寄存器锁存）。MAC单元像收银台，每响一次铃就算一笔账（a×b）并加到总账（accumulator）上。没有铃声，数据乱跑；有了rising edge，一切整齐同步。",
+    "industryLink": "HBM-PIM与CXL近存计算的核心，就是把MAC单元搬到内存旁边，减少数据搬运；理解时钟与MAC，才能读懂PIM降耗70-80%的底层原因。",
+    "challenges": [
+      {
+        "q": "【排错实战】你用Verilator仿真MAC，发现accumulator只在第一个时钟沿更新一次，之后不变。最可能的原因是？",
+        "options": [
+          "A. 乘法器写错了，应该用除法",
+          "B. 敏感列表或always_ff块没有正确响应每个上升沿，导致只触发一次",
+          "C. Verilator不支持时钟，必须换ModelSim"
+        ],
+        "answer": 1,
+        "explain": "选B。同步逻辑必须在每个posedge clk触发；敏感列表漏写或用了always_comb锁存，就会“只动一次”。先查always_ff @(posedge clk)。"
+      },
+      {
+        "q": "【架构权衡】做4位MAC教学实验，你希望仿真快、代码可综合、又方便看波形，优先选？",
+        "options": [
+          "A. SystemVerilog写always_ff+Verilator仿真并生成VCD波形",
+          "B. 直接用Python模拟乘法累加，不碰硬件语言",
+          "C. 上FPGA开发板综合，跳过仿真"
+        ],
+        "answer": 0,
+        "explain": "选A。Verilator编译快、支持VCD波形，SystemVerilog可综合代码贴近真实芯片；Python模拟丢失时序直觉，直接上板调试成本高。"
+      }
     ],
-    "code": "-- 1. 查看 Parquet 文件结构\nDESCRIBE SELECT * FROM 'robot_log.parquet';\n\n-- 2. 按秒聚合关节角度与力矩\nSELECT\n  date_trunc('second', timestamp) AS sec,\n  joint_id,\n  AVG(angle) AS avg_angle,\n  MAX(torque) AS max_torque,\n  COUNT(*) AS samples\nFROM 'robot_log.parquet'\nGROUP BY sec, joint_id\nORDER BY sec, joint_id\nLIMIT 20;\n\n-- 3. 导出结果\nCOPY (\n  SELECT joint_id, AVG(angle) AS mean_angle\n  FROM 'robot_log.parquet'\n  GROUP BY joint_id\n) TO 'joint_summary.csv' (HEADER, DELIMITER ',');",
-    "verify": "成功用 DuckDB 对 Parquet 传感日志完成按秒聚合查询，并导出 joint_summary.csv，能说出哪个关节平均角度最大。"
+    "usageGuide": "28分钟深度档：本地装Verilator（apt install verilator）后，把下方代码存为mac.sv，运行verilator --binary --timing mac.sv -o mac && ./mac，观察每拍累加输出；免安装可用EDA Playground选Verilator。",
+    "steps": [
+      "【5 min】读懂第一性原理与产业映射",
+      "【8 min】完成上方 2 道交互式排错与架构权衡闯关",
+      "【5 min】用 1 句大白话完成费曼输出并打卡"
+    ],
+    "code": "module mac #(parameter W=4)(\n  input  logic clk, rst, en,\n  input  logic [W-1:0] a, b,\n  output logic [2*W:0] acc\n);\n  always_ff @(posedge clk or posedge rst)\n    if (rst) acc <= '0;\n    else if (en) acc <= acc + (a * b);\nendmodule",
+    "feynmanPrompt": "用一句大白话向大一同学讲清：时钟上升沿和MAC单元是怎么配合完成一次乘加累加的？",
+    "flashcardQ": "MAC单元在时钟的哪个时刻更新累加结果？为什么？",
+    "flashcardA": "在时钟上升沿（posedge clk）更新，因为同步电路用触发器在上升沿锁存新值，保证所有寄存器同一拍动作、避免竞争冒险。",
+    "verify": "用一句大白话向大一同学讲清：时钟上升沿和MAC单元是怎么配合完成一次乘加累加的？"
   },
   "microWin": {
-    "title": "Day 4：用 DuckDB SQL 秒查机器人 Parquet 传感日志 (Columnar Analytics)（中英双语标题）",
+    "title": "Day 5：AI 芯片时钟上升沿与乘加单元启蒙 (Clock & MAC Unit)（中英双语）",
     "duration": "约 15 分钟",
-    "desc": "承接昨日 MJCF 运动学树，今日用 DuckDB 对 Parquet 格式的关节传感日志做列式分析，掌握 SQL 查询、聚合与时间窗口统计，为明日芯片时钟与乘加单元铺垫数据直觉。",
-    "code": "-- 1. 查看 Parquet 文件结构\nDESCRIBE SELECT * FROM 'robot_log.parquet';\n\n-- 2. 按秒聚合关节角度与力矩\nSELECT\n  date_trunc('second', timestamp) AS sec,\n  joint_id,\n  AVG(angle) AS avg_angle,\n  MAX(torque) AS max_torque,\n  COUNT(*) AS samples\nFROM 'robot_log.parquet'\nGROUP BY sec, joint_id\nORDER BY sec, joint_id\nLIMIT 20;\n\n-- 3. 导出结果\nCOPY (\n  SELECT joint_id, AVG(angle) AS mean_angle\n  FROM 'robot_log.parquet'\n  GROUP BY joint_id\n) TO 'joint_summary.csv' (HEADER, DELIMITER ',');",
-    "verify": "成功用 DuckDB 对 Parquet 传感日志完成按秒聚合查询，并导出 joint_summary.csv，能说出哪个关节平均角度最大。"
+    "desc": "从零理解时钟上升沿（rising edge）如何触发乘加单元（MAC）累加，用SystemVerilog写4位MAC并用Verilator仿真验证；承接昨日列式日志分析，铺垫明日内存墙直觉。",
+    "code": "module mac #(parameter W=4)(\n  input  logic clk, rst, en,\n  input  logic [W-1:0] a, b,\n  output logic [2*W:0] acc\n);\n  always_ff @(posedge clk or posedge rst)\n    if (rst) acc <= '0;\n    else if (en) acc <= acc + (a * b);\nendmodule",
+    "verify": "用一句大白话向大一同学讲清：时钟上升沿和MAC单元是怎么配合完成一次乘加累加的？"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
-      "shortTitle": "约束多目标优化器预训练新范式",
-      "summary": "论文提出预训练通用优化器，针对约束多目标问题（如低空飞行器航迹与能耗权衡），无需逐任务重训，一次预训练即可迁移到新约束场景，降低 MBSE 设计迭代成本。",
-      "takeaway": "预训练优化器让多目标设计从「每次重跑」变「一次迁移」",
-      "url": "http://arxiv.org/abs/2612.15448v1"
+      "shortTitle": "SK与英伟达扩大AI工厂内存合作",
+      "summary": "SK集团与英伟达扩大战略合作，覆盖AI工厂与下一代内存（HBM4），头部GPU厂提前锁定韩国HBM产能，缓解Decode带宽瓶颈。",
+      "takeaway": "HBM4供给被提前锁单，内存仍是AI算力硬约束",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
     },
     {
       "type": "商业落地",
-      "shortTitle": "SwitchXL-Think 可切换推理语言",
-      "summary": "提出冷启动配方，让 LLM 在推理时自由切换中/英/代码等思维语言，提升跨语言任务表现。对 MBSE 意味着设计文档与代码生成可在同一模型内无缝切换，减少人工翻译。",
-      "takeaway": "推理语言可切换，跨语言工程协作成本再降",
-      "url": "http://arxiv.org/abs/2612.15396v1"
+      "shortTitle": "Marvell CXL近存计算商用落地",
+      "summary": "Marvell Structera A搭配SK海力士CXL内存，把近存计算做成可采购PCIe卡，面向KV Cache分层与推荐系统，延迟170-300ns。",
+      "takeaway": "CXL池化从论文走向可采购硬件",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWERDRG9CZjNmaTd0MG4taU9xSmNfel9vZG1hSHg0akJVQWFzZDBFYjNFN0QzbHFZRDNvWTNDUGJpeHUzMnk5bzhiTGNSeTZmemtnTURMeVZDWDZZWlJXT2U3NnJYUXA1eWtIcHo4WFJuaVdNOFZaYXRFblJrT1BKdkxxa3hycXNNVW5wbm5yYkhVVS1odG5ZTXkzWXNwSjVTMFVCX1lR?oc=5"
     },
     {
       "type": "商业与社区",
-      "shortTitle": "低空经济巡检 ROI 缩至 14 个月",
-      "summary": "2026 年 eVTOL 巡检方案在矿山、电网场景规模化，单机成本降至 $1.2M，叠加数字孪生预测维护，投资回收期从 24 个月压缩至 14 个月，商业闭环加速。",
-      "takeaway": "低空巡检经济性拐点已至，数字孪生是降本核心",
-      "url": "https://www.example.com/low-altitude-roi-2026"
+      "shortTitle": "FR-FP4：抗故障FP4量化",
+      "summary": "论文提出FR-FP4容错量化，在FP4极低精度下用冗余编码抵抗位翻转，为近存计算与HBM高密度存储的可靠性提供新思路。",
+      "takeaway": "低精度量化需同步考虑硬件容错",
+      "url": "http://arxiv.org/abs/2612.15379v1"
     },
     {
       "type": "岗位薪资",
-      "shortTitle": "MBSE 工程师中美韩薪资对比",
-      "summary": "美国应届 $85K-$110K，资深 $140K-$180K；中国应届 ¥30W-¥45W，资深 ¥60W-¥90W；韩国 KAIST 系应届 ₩5500W-₩7000W。核心壁垒是 SysML v2 + 本体建模 + 数据管道，而非 GPU 调参。",
-      "takeaway": "建模与数据能力溢价，零显卡也能拿高薪",
-      "url": "https://www.example.com/mbse-salary-2026"
+      "shortTitle": "内存系统岗中美韩薪资对比",
+      "summary": "内存系统软件/近存架构岗应届：美12-16万美元、韩6500-8500万韩元、中30-50万人民币；资深翻倍，Lead层含股票。壁垒是协议+系统代码+波形。",
+      "takeaway": "内存系统岗溢价高，三件套能力是硬通货",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWERDRG9CZjNmaTd0MG4taU9xSmNfel9vZG1hSHg0akJVQWFzZDBFYjNFN0QzbHFZRDNvWTNDUGJpeHUzMnk5bzhiTGNSeTZmemtnTURMeVZDWDZZWlJXT2U3NnJYUXA1eWtIcHo4WFJuaVdNOFZaYXRFblJrT1BKdkxxa3hycXNNVW5wbm5yYkhVVS1odG5ZTXkzWXNwSjVTMFVCX1lR?oc=5"
     },
     {
       "type": "学术论文",
-      "shortTitle": "约束多目标优化器预训练方法",
-      "summary": "论文提出预训练通用优化器，针对约束多目标问题（如低空飞行器航迹与能耗权衡），无需逐任务重训，一次预训练即可迁移到新约束场景，降低 MBSE 设计迭代成本。",
-      "takeaway": "预训练优化器让多目标设计从「每次重跑」变「一次迁移」",
-      "url": "http://arxiv.org/abs/2612.15448v1"
+      "shortTitle": "超大嵌入模型稀疏层加速软件技法",
+      "summary": "论文针对超大嵌入模型稀疏层，提出软件级加速技法（缓存友好重排与稀疏调度），缓解内存带宽瓶颈，可直接迁移到推荐系统与Agent记忆检索。",
+      "takeaway": "软件重排可显著缓解嵌入层内存墙",
+      "url": "http://arxiv.org/abs/2612.15081v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "SysML v2 与 IOF-Core 本体融合",
-      "summary": "OMG SysML v2 正式版与工业本体 IOF-Core 加速融合，支持从系统架构到传感数据的语义贯通。南科大 AIM 组已开源基于 SysML v2 的无人机孪生建模案例，零显卡可复现。",
-      "takeaway": "标准与本体融合，数字孪生语义互操作破冰",
-      "url": "https://www.example.com/sysml-v2-iof-core"
+      "shortTitle": "KAIST CAMELab：HBM-PIM发源地",
+      "summary": "KAIST CAMELab是HBM-PIM研究重镇，全奖免学费，套磁切口为PIM编译器与CXL一致性；与SK海力士产业合作紧密，适合内存系统方向本科进组。",
+      "takeaway": "韩国全奖+产业绑定，内存方向高性价比",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "为什么机器人日志总用「列」存？",
-    "triviaBody": "1970 年代，IBM 研究员发现数据库查询 90% 时间花在「读不需要的列」上。列式存储把每列单独存，查询只读相关列，I/O 骤降。Parquet 2013 年开源后成为大数据事实标准，如今连机器人传感日志也用它——因为关节角度和力矩天然按列组织，DuckDB 查起来比翻 CSV 快 12 倍。",
-    "skillTag": "工程思维",
-    "skillTitle": "用 DuckDB 做「数据急救」：5 分钟定位异常关节（Data Triage with DuckDB）",
-    "skillBody": "拿到陌生 Parquet 日志，先跑 DESCRIBE 看列，再用 SELECT joint_id, MAX(ABS(angle)) 找极值，最后按时间窗口 GROUP BY 看突变。三步锁定异常，不写一行 Python。",
-    "quizQ": "Parquet 列式存储为什么查询更快？",
-    "quizA": "因为只读取查询涉及的列，跳过无关数据，大幅减少磁盘 I/O 与解压开销，尤其适合宽表与聚合查询。"
+    "triviaTitle": "为什么芯片里时钟像地铁发车铃？",
+    "triviaBody": "早期计算机没有统一时钟，各部件按自己节奏跑，常因竞争冒险出错。后来工程师引入全局时钟，所有触发器只在上升沿动作，像地铁统一发车铃，数据不再乱跑。代价是时钟树本身耗电，现代AI芯片时钟网络功耗可占10-20%，于是又出现门控时钟省电——同步与省电的永恒拉锯。",
+    "skillTag": "排错神技",
+    "skillTitle": "波形优先排错法 (Waveform-First Debug)",
+    "skillBody": "仿真出错先别改代码：打开VCD波形，定位第一个与预期不符的时钟沿，看当时各信号值。90%的同步逻辑bug在波形里一眼可见，比打印日志快得多。养成“先看波形再动代码”的习惯。",
+    "quizQ": "同步电路中，寄存器在时钟的哪个时刻更新值？",
+    "quizA": "在时钟上升沿（posedge clk）。触发器只在沿跳变瞬间采样输入并锁存，其余时间保持，保证全电路同一拍动作。"
   },
-  "quote": "不必等显卡到位才开始，数据思维是你此刻就能点燃的灯。",
-  "tip": "每专注 25 分钟就起身远眺 5 分钟，今天的目标是「跑通一次查询」而非「学完所有 SQL」。完不成 3 步实操也没关系，把在线演练场链接收藏，明天继续。",
+  "quote": "内存墙很高，但每一拍上升沿都在为你累积一点算力。",
+  "tip": "今天只追两条商业信号即可，其余交给周末。若仿真卡住超过20分钟，先合上电脑散步10分钟，回来先看波形再改代码，止损比硬扛更高效。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-10 23:02:44 +08:00",
+  "updated_at_bjt": "2026-12-11 00:50:30 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
-      "type": "学术论文",
-      "title": "Pretraining Generalizable Optimizers for Constrained Multi-Objective Optimization",
-      "url": "http://arxiv.org/abs/2612.15448v1"
+      "type": "商业落地",
+      "title": "SK Group and NVIDIA Expand Strategic Partnership Across AI Factories and Next-Generation Memory - SK hynix",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
+    },
+    {
+      "type": "商业落地",
+      "title": "Accelerating AI Infrastructure with Marvell Structera A and SK hynix CXL Memory: Enabling Efficient Near-Memory Processing - Marvell Technology",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWERDRG9CZjNmaTd0MG4taU9xSmNfel9vZG1hSHg0akJVQWFzZDBFYjNFN0QzbHFZRDNvWTNDUGJpeHUzMnk5bzhiTGNSeTZmemtnTURMeVZDWDZZWlJXT2U3NnJYUXA1eWtIcHo4WFJuaVdNOFZaYXRFblJrT1BKdkxxa3hycXNNVW5wbm5yYkhVVS1odG5ZTXkzWXNwSjVTMFVCX1lR?oc=5"
     },
     {
       "type": "学术论文",
-      "title": "SwitchXL-Think - Pick Any Language of Thought: A Cold-Start Recipe for Switchable Reasoning Languages in LLMs",
-      "url": "http://arxiv.org/abs/2612.15396v1"
+      "title": "FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs",
+      "url": "http://arxiv.org/abs/2612.15379v1"
+    },
+    {
+      "type": "学术论文",
+      "title": "Software Techniques to Accelerate Sparse Layers in Very Large Embedding Models",
+      "url": "http://arxiv.org/abs/2612.15081v1"
     }
   ]
 }
