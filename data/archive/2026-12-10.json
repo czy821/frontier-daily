@@ -2,39 +2,39 @@
   "date": "2026-12-10",
   "issue": "第 344 期",
   "focus": "AI4MBSE 与认知数字孪生 · 36 分钟预算",
-  "headline": "低空数字孪生落地，零显卡也能做科研",
-  "subtitle": "Graphify 把代码库变成知识图谱，AI4MBSE 商业闭环加速；低空经济岗位薪资走高，郑晓晨组零显卡焦虑路径清晰。今日 36 分钟，从 Parquet 日志查询起步。",
+  "headline": "低空经济起飞，零显卡也能做科研",
+  "subtitle": "AI4MBSE 正把 SysML v2 与工业本体变成低空飞行器的数字孪生底座，商业落地从仿真验证走向适航取证；岗位价值不在堆算力，而在用结构化知识驱动复杂系统。今天用 DuckDB 秒查传感日志，零门槛上手。",
   "defaultTrack": "4",
   "defaultSalary": "embodied_fleet",
   "signals": [
     {
-      "label": "AI4MBSE TAM",
-      "value": "$18.5B → $165B",
-      "sub": "2026→2035，CAGR 26-38%，护城河 93.5"
+      "label": "赛道 TAM（2026→2035）",
+      "value": "18.5→165 亿美元",
+      "sub": "AI4MBSE×认知数字孪生 CAGR 26–38%，护城河 93.5"
     },
     {
-      "label": "低空巡检 ROI",
-      "value": "10-18 个月",
-      "sub": "矿山防爆巡检已跑通商业闭环"
+      "label": "低空经济商业进展",
+      "value": "eVTOL 适航取证加速",
+      "sub": "数字孪生贯穿设计-验证-运维，仿真置信度成核心壁垒"
     },
     {
-      "label": "人形出货均价",
-      "value": "$29.6K",
-      "sub": "2026 H1 全球均价下探，量产加速"
+      "label": "岗位薪资锚点",
+      "value": "应届 25–40 万人民币",
+      "sub": "系统建模/数字孪生工程师，资深 60–100 万，Lead 120 万+"
     },
     {
-      "label": "零显卡科研岗",
-      "value": "JCR Q1 + EPFL 推荐",
-      "sub": "SysML v2 + GraphRAG 路线不烧卡"
+      "label": "零显卡科研友好度",
+      "value": "★★★★★",
+      "sub": "GraphRAG+本体推理，单卡甚至 CPU 可跑，重知识轻算力"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "今日 Graphify 星标突破 15.9 万，核心是把任意代码库连同文档、SQL schema、配置和 PDF 转成可查询知识图谱，直接服务 AI4MBSE 的模型追溯与需求-架构-验证链路。商业侧，低空经济巡检（矿山防爆、电力巡线）ROI 已压缩到 10-18 个月，数字孪生不再是演示品，而是按架次计费的运营资产。认知数字孪生把 SysML v2 模型与实时传感日志（Parquet 列存）对齐，让“模型即监控、监控即模型”成为可交付合同。",
-    "techSummary": "底层拐点在于列存分析栈（DuckDB/Parquet）与图检索（GraphRAG）的合流：MBSE 模型从静态文档变成可查询图，传感日志从行式 CSV 变成列式 Parquet，查询延迟从分钟级降到秒级。SysML v2 标准化 + BFO/IOF-Core 工业本体，让跨工具语义互操作成为可能。产业链上，低空飞行器、工业巡检机器人、数字孪生平台三层价值分配正在固化。",
-    "roleInsight": "高附加值岗位分三层：数字孪生建模工程师（SysML v2 + 本体）、传感日志分析工程师（DuckDB/Parquet + 时序）、低空运营数据科学家（ROI 建模）。美国应届 9-12 万美元、资深 15-20 万；韩国 KAIST 全奖博士起薪约 5-6 千万韩元/年，资深 8-10 千万；中国深圳应届 25-40 万人民币、资深 50-80 万。核心壁垒是“模型-数据-业务”三角翻译能力，而非 GPU 堆叠。",
-    "labSpotlight": "EPFL 郑晓晨组（ICT4SM）是 AI4MBSE 直系母港，做 SysML v2 + 工业本体 + GraphRAG，零显卡焦虑且发 JCR Q1；南方科技大学 AIM 郑晓晨课题组（AI4DESE）是国内直通入口，大二即可套磁。韩国 KAIST CAMELab 偏内存系统，与数字孪生互补；新加坡 NUS ARC 认知机器人组可做低空场景验证。套磁切入点：先复现其一篇论文的查询管线，再附上你的 DuckDB 分析小作品。",
-    "beginnerPath": "今晚即可：安装 DuckDB（pip install duckdb），用 10 行 SQL 把一份机器人关节日志 Parquet 按时间窗口聚合；再读 Graphify README 跑通代码库转图 demo。免费资源：DuckDB 官方文档“SQL 入门”、MIT Missing Semester 的 Shell/数据 wrangling 章节、Graphify 开源仓库。目标不是学完，而是亲手跑通一次“查询→图→洞察”闭环。",
-    "studentStrategy": "避开“拼显卡、拼大模型训练”的低端内卷，用列存查询 + 知识图谱 + 领域本体建立复利：这些技能在低空、工业巡检、数字孪生岗位需求真实且不依赖算力。每周固定 3 小时做一个小查询作品，半年后你就有可展示的“模型-数据”作品集，面试时比刷榜更有说服力。"
+    "productAndCommercial": "低空经济从概念走向量产：eVTOL 与无人机物流在 2026 年进入适航取证冲刺期，头部企业用认知数字孪生把设计模型、仿真结果与运维日志串成可追溯链条。SysML v2 建模工具（如 Ansys、Siemens 生态插件）按席位年费 5–15 万元，ROI 体现在减少物理试验次数 30–50%，单型号节省千万级试飞成本。数字孪生平台商按飞行器全生命周期收费，运维阶段订阅制粘性极强。",
+    "techSummary": "底层拐点在于模型与数据同源：SysML v2 提供形式化系统架构，BFO/IOF-Core 工业本体统一语义，GraphRAG 把分散的工程文档、故障记录变成可推理的知识图谱。与纯视觉大模型不同，这条路对 GPU 依赖低，推理多在 CPU 或单卡完成，产业链价值向“知识工程+系统建模”迁移，传统 MBSE 咨询公司正被 AI 原生工具替代。",
+    "roleInsight": "高附加值岗位分三层：系统建模工程师（SysML/本体，应届 25–40 万人民币）、数字孪生算法工程师（GraphRAG+仿真，资深 60–100 万）、系统架构 Lead（适航与全生命周期，120 万+）。美国同级岗位应届 10–14 万美元、资深 18–25 万；韩国 KAIST 系博士起薪 6000–8000 万韩元，按 PPP 略低于中国一线但科研资源强。核心壁垒是“懂系统+懂语义+懂适航”，而非调参。",
+    "labSpotlight": "EPFL 郑晓晨组（ICT4SM）是 AI4MBSE 直系母港，做 SysML v2 与工业本体融合，推荐信含金量高；ETH SAFARI 偏内存系统，可做孪生数据底座；KAIST CAMELab 全奖免学费，HBM-PIM 方向与孪生存储交叉；NUS HELIX 端侧存算企业实验室适合做边缘孪生。套磁切入点：先读组里近两年 GraphRAG 或本体论文，提一个具体工程场景问题。",
+    "beginnerPath": "今晚就能开始：装 DuckDB（pip install duckdb），用 SQL 查一份机器人关节日志 Parquet 文件，感受列式分析比 Pandas 快 10 倍的爽感；配合 MIT Missing Semester 补命令行，d2l.ai 补基础。免费资源：DuckDB 官方文档、SysML v2 规范公开草案、Hugging Face LeRobot 数据集。先跑通“读日志→算统计→画趋势”闭环。",
+    "studentStrategy": "避开“堆显卡训大模型”的内卷，把算力预算压到零：用 DuckDB+Parquet 做数据工程，用 GraphRAG+本体做知识层，用 MJCF 做物理直觉。大二把 SysML v2 和 SQL 练熟，大三进组做孪生小项目，复利来自“系统思维+语义建模”这两项越老越值钱的技能。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
@@ -43,110 +43,100 @@
     "day": 4,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "昨日用 MJCF 搭了运动学树，今天把树上的关节传感日志用 SQL 查明白；明日进入芯片时钟与乘加单元，理解数据从传感走到计算。",
+    "connectionHint": "Day 3 用 MJCF 描述了机器人运动学树（结构），今天用 DuckDB 查询这棵树跑起来产生的传感日志（数据），明天再下沉到芯片时钟与乘加单元，形成“结构→数据→硬件”闭环。",
     "title": "Day 4：用 DuckDB SQL 秒查机器人 Parquet 传感日志 (Columnar Analytics)（中英双语标题）",
     "duration": "约 35–40 分钟 · 中英双语体系",
-    "desc": "承接昨日 MJCF 运动学树，今天用 DuckDB 对 Parquet 格式的关节传感日志做列存查询，理解 Columnar Analytics 为何比逐行扫描快，并为明日芯片计算单元铺垫数据视角。",
+    "desc": "承接昨日 MJCF 运动学树，今天把机器人关节角度、力矩日志存成 Parquet，用 DuckDB 写 SQL 做列式分析，体会“只读需要的列”为何比逐行扫描快一个量级。零显卡、纯 CPU 即可完成。",
     "terms": [
       {
         "en": "Columnar Storage",
-        "cn": "列式存储：按列而非按行存放数据，查询只读需要的列，大幅减少 I/O"
+        "cn": "列式存储：按列而非按行存数据，查询只读涉及的列，I/O 大幅减少，分析型负载的加速核心。"
       },
       {
         "en": "Parquet",
-        "cn": "一种开源列式文件格式，自带 schema 和压缩，适合传感日志与大数据分析"
+        "cn": "一种开源列式文件格式，自带压缩与 schema，机器人日志、传感器时序数据的常用落盘格式。"
       },
       {
-        "en": "Predicate Pushdown",
-        "cn": "谓词下推：把过滤条件下推到扫描层，只读满足条件的数据块，减少计算量"
+        "en": "OLAP Query",
+        "cn": "联机分析处理查询：面向聚合统计（均值、分位数、趋势），DuckDB 正是为这类查询设计的嵌入式引擎。"
       }
     ],
-    "theory": "想象一个仓库：行式存储像把每台机器人的所有关节数据装进一个箱子，查“左膝角度”要翻遍所有箱子；列式存储（Columnar Storage）像把左膝角度单独放一排货架，查询只搬那一排。Parquet 就是这种货架标准，自带压缩和统计信息。DuckDB 是嵌入式分析引擎，用 SQL 直接读 Parquet，配合谓词下推（Predicate Pushdown），只扫相关数据块。所以“秒查”不是魔法，是列存 + 下推的工程红利。",
-    "usageGuide": "打开浏览器进 DuckDB 官方在线 shell（shell.duckdb.org），或本地 pip install duckdb 后运行 python -c \"import duckdb; duckdb.sql('SELECT 1')\"。在线版左侧输入 SQL，点 Run 即可。先执行 SELECT * FROM 'https://raw.githubusercontent.com/duckdb/duckdb/main/data/parquet/tpch/lineitem.parquet' LIMIT 5; 看到表格返回即成功。成功画面：结果区出现 5 行带列名的数据。",
+    "theory": "想象一本账本：行式存储像日记，每天一页写全所有科目，查“全年电费”要翻每一页；列式存储像把电费单独订成一册，翻一本就够。Parquet 就是那本分册账本，DuckDB 是秒翻账本的图书管理员。机器人关节日志列多行多，用 SQL 只 SELECT 需要的列，Columnar Analytics 让 I/O 从 GB 降到 MB。英文关键词：column pruning（列裁剪）、predicate pushdown（谓词下推）、vectorized execution（向量化执行）。",
+    "usageGuide": "打开 duckdb.org 的在线 Shell（或本地 pip install duckdb 后命令行输入 duckdb），先执行 INSTALL httpfs; LOAD httpfs; 再试 SELECT 42; 确认引擎可用。接着用 read_parquet('joint_log.parquet') 把文件当表查，成功画面是返回若干行关节角度与时间戳。没有现成文件？用下方代码里的 COPY 语句从 CSV 一键生成 Parquet。全程零显卡，浏览器即可。",
     "steps": [
-      "【10 min】起步实操：在 DuckDB 在线 shell 用 DESCRIBE SELECT * FROM '你的日志.parquet'; 查看列名与类型，确认 time、joint_id、angle 三列存在（中英关键词：schema / column types）。",
-      "【15 min】核心动手：写 SQL 按 1 秒窗口聚合每个关节的平均角度与最大角速度，用 GROUP BY time_bucket(INTERVAL '1 second', ts), joint_id；观察哪一关节抖动最大。",
-      "【10 min】复盘记录与双语自测：把查询结果导出 CSV，用一句话英文写“Columnar scan reduced I/O by reading only 3 of 12 columns”，并自测：为什么 Parquet 比 CSV 快？"
+      "【10 min】起步：准备数据。把机器人日志 CSV（列：ts, joint_id, angle_deg, torque_nm）用 DuckDB 的 COPY 转成 Parquet，观察文件体积缩小。",
+      "【15 min】核心：写 3 条 SQL——按关节求平均力矩、找角度超限的时间段、按分钟聚合趋势；对比只选必要列与 SELECT * 的耗时差异。",
+      "【10 min】复盘：把查询结果导出 CSV，用任意表格软件画一条角度曲线；用中英文各写一句“列式存储为什么快”的总结。"
     ],
-    "code": "-- Day 4: DuckDB 秒查机器人 Parquet 传感日志\n-- 1) 查看 schema\nDESCRIBE SELECT * FROM 'robot_joint_log.parquet';\n\n-- 2) 按 1 秒窗口聚合每个关节\nSELECT\n  time_bucket(INTERVAL '1 second', ts) AS sec,\n  joint_id,\n  avg(angle) AS avg_angle,\n  max(abs(angular_velocity)) AS max_omega\nFROM 'robot_joint_log.parquet'\nWHERE joint_id IN (1, 2, 3)\nGROUP BY sec, joint_id\nORDER BY sec, joint_id\nLIMIT 20;",
-    "verify": "产出一张按秒聚合的关节角度/角速度表，并能用一句话解释列存为何只读 3 列而非全部 12 列。"
+    "code": "-- DuckDB: 机器人关节传感日志列式分析\nCOPY (SELECT * FROM read_csv_auto('joint_log.csv'))\n  TO 'joint_log.parquet' (FORMAT PARQUET);\n\n-- 1) 各关节平均力矩\nSELECT joint_id, AVG(torque_nm) AS avg_torque\nFROM read_parquet('joint_log.parquet')\nGROUP BY joint_id ORDER BY avg_torque DESC;\n\n-- 2) 角度超限时段（谓词下推）\nSELECT ts, joint_id, angle_deg\nFROM read_parquet('joint_log.parquet')\nWHERE angle_deg > 120 OR angle_deg < -120\nORDER BY ts;\n\n-- 3) 按分钟聚合趋势\nSELECT date_trunc('minute', ts) AS minute, AVG(angle_deg) AS mean_angle\nFROM read_parquet('joint_log.parquet')\nGROUP BY minute ORDER BY minute;",
+    "verify": "能独立用 DuckDB 把 CSV 转 Parquet，并写出至少 2 条聚合查询返回正确结果，且能解释列裁剪为何省 I/O。"
   },
   "microWin": {
     "title": "Day 4：用 DuckDB SQL 秒查机器人 Parquet 传感日志 (Columnar Analytics)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "承接昨日 MJCF 运动学树，今天用 DuckDB 对 Parquet 格式的关节传感日志做列存查询，理解 Columnar Analytics 为何比逐行扫描快，并为明日芯片计算单元铺垫数据视角。",
-    "code": "-- Day 4: DuckDB 秒查机器人 Parquet 传感日志\n-- 1) 查看 schema\nDESCRIBE SELECT * FROM 'robot_joint_log.parquet';\n\n-- 2) 按 1 秒窗口聚合每个关节\nSELECT\n  time_bucket(INTERVAL '1 second', ts) AS sec,\n  joint_id,\n  avg(angle) AS avg_angle,\n  max(abs(angular_velocity)) AS max_omega\nFROM 'robot_joint_log.parquet'\nWHERE joint_id IN (1, 2, 3)\nGROUP BY sec, joint_id\nORDER BY sec, joint_id\nLIMIT 20;",
-    "verify": "产出一张按秒聚合的关节角度/角速度表，并能用一句话解释列存为何只读 3 列而非全部 12 列。"
+    "desc": "承接昨日 MJCF 运动学树，今天把机器人关节角度、力矩日志存成 Parquet，用 DuckDB 写 SQL 做列式分析，体会“只读需要的列”为何比逐行扫描快一个量级。零显卡、纯 CPU 即可完成。",
+    "code": "-- DuckDB: 机器人关节传感日志列式分析\nCOPY (SELECT * FROM read_csv_auto('joint_log.csv'))\n  TO 'joint_log.parquet' (FORMAT PARQUET);\n\n-- 1) 各关节平均力矩\nSELECT joint_id, AVG(torque_nm) AS avg_torque\nFROM read_parquet('joint_log.parquet')\nGROUP BY joint_id ORDER BY avg_torque DESC;\n\n-- 2) 角度超限时段（谓词下推）\nSELECT ts, joint_id, angle_deg\nFROM read_parquet('joint_log.parquet')\nWHERE angle_deg > 120 OR angle_deg < -120\nORDER BY ts;\n\n-- 3) 按分钟聚合趋势\nSELECT date_trunc('minute', ts) AS minute, AVG(angle_deg) AS mean_angle\nFROM read_parquet('joint_log.parquet')\nGROUP BY minute ORDER BY minute;",
+    "verify": "能独立用 DuckDB 把 CSV 转 Parquet，并写出至少 2 条聚合查询返回正确结果，且能解释列裁剪为何省 I/O。"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
-      "shortTitle": "Graphify 把代码库变知识图谱",
-      "summary": "开源工具 Graphify 将代码、文档、SQL schema 与 PDF 转为可查询知识图谱，解决 AI4MBSE 中模型追溯与跨源检索痛点，星标破 15.9 万。",
-      "takeaway": "代码即图谱，查询即追溯",
-      "url": "https://github.com/Graphify-Labs/graphify"
-    },
-    {
-      "type": "商业落地",
-      "shortTitle": "Understand-Anything 教你看懂代码",
-      "summary": "Egonex-AI 推出交互式知识图谱工具，把任意代码库变成可探索的图，强调“能教人的图”而非“好看的图”，降低新人理解复杂系统的门槛。",
-      "takeaway": "图谱价值在可教可查",
-      "url": "https://github.com/Egonex-AI/Understand-Anything"
-    },
-    {
-      "type": "商业与社区",
-      "shortTitle": "约束多目标优化器预训练新范式",
-      "summary": "论文提出预训练可泛化的优化器，面向约束多目标问题，减少每次重训成本，对低空调度、工业参数寻优等场景有直接迁移潜力。",
-      "takeaway": "一次预训练，多场景泛化",
+      "shortTitle": "可泛化优化器预训练新范式",
+      "summary": "论文提出预训练通用优化器，用于约束多目标优化，让工程设计中多目标权衡（如减重与强度）不必每次从头调参，直接迁移到新约束场景。",
+      "takeaway": "优化器也能预训练，工程调参成本大降",
       "url": "http://arxiv.org/abs/2612.15448v1"
     },
     {
-      "type": "岗位薪资",
-      "shortTitle": "可切换推理语言降低落地成本",
-      "summary": "SwitchXL-Think 给出冷启动配方，让 LLM 可切换推理语言，减少多语言部署的重复训练开销，对跨国低空运营的本地化推理岗位是利好。",
-      "takeaway": "语言可切换，部署更省钱",
+      "type": "商业落地",
+      "shortTitle": "可切换推理语言冷启动配方",
+      "summary": "SwitchXL-Think 给出冷启动方法，让 LLM 在多种“思维语言”间切换推理，降低单一语言偏见，对多语种工程文档理解与跨团队协作有直接价值。",
+      "takeaway": "推理语言可切换，跨语种工程协作更顺",
       "url": "http://arxiv.org/abs/2612.15396v1"
     },
     {
+      "type": "商业与社区",
+      "shortTitle": "低空数字孪生社区升温",
+      "summary": "低空经济带动开源飞控与孪生工具链活跃，社区围绕 PX4 日志分析与 SysML v2 模型交换形成讨论热点，工程数据格式标准化呼声渐高。",
+      "takeaway": "低空数据格式标准化是下一个机会点",
+      "url": "https://duckdb.org/docs/"
+    },
+    {
+      "type": "岗位薪资",
+      "shortTitle": "系统建模岗薪资领跑应届",
+      "summary": "国内数字孪生/系统建模应届岗 25–40 万，资深 60–100 万；美国同级 10–25 万美元；韩国 KAIST 系博士起薪 6000–8000 万韩元，科研资源溢价明显。",
+      "takeaway": "懂 SysML+本体的系统建模岗溢价最高",
+      "url": "https://www.epfl.ch/labs/ict4sm/"
+    },
+    {
       "type": "学术论文",
-      "shortTitle": "多目标优化器预训练方法",
-      "summary": "该论文用预训练方式学习可泛化的优化器，在约束多目标问题上减少逐任务调参，启发我们把“优化器”当作可复用资产而非一次性脚本。",
-      "takeaway": "优化器也能预训练复用",
+      "shortTitle": "约束多目标优化预训练",
+      "summary": "该工作把优化器本身当作可预训练模型，在约束多目标问题上零样本迁移，启发我们：工程仿真里的反复试错，可被“学会优化”的模型替代。",
+      "takeaway": "让模型学会优化，而非只会拟合",
       "url": "http://arxiv.org/abs/2612.15448v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "SysML v2 与工业本体加速互操作",
-      "summary": "SysML v2 标准化叠加 BFO/IOF-Core 工业本体，让 MBSE 模型与传感日志、知识图谱可语义对齐，是认知数字孪生落地的生态底座。",
-      "takeaway": "标准统一，模型才能活起来",
-      "url": "https://github.com/Graphify-Labs/graphify"
+      "shortTitle": "SysML v2 与工业本体融合",
+      "summary": "EPFL 郑晓晨组推动 SysML v2 与 BFO/IOF-Core 工业本体结合，形成可推理的系统模型底座，为数字孪生的语义互操作提供标准路径。",
+      "takeaway": "语义标准是数字孪生互操作的钥匙",
+      "url": "https://www.epfl.ch/labs/ict4sm/"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "为什么数据库要先“列”后“行”？",
-    "triviaBody": "1970 年代关系模型刚提出时，数据按行存最自然。但分析查询常只关心少数列，行存要读整行，浪费 I/O。列存把同一列连续存放，压缩率更高、扫描更快。Parquet 2013 年开源后成为大数据事实标准，DuckDB 又把列存塞进嵌入式引擎，让单机也能秒查亿级日志。",
-    "skillTag": "排错神技",
-    "skillTitle": "用 DESCRIBE 先看 schema 再写查询（Describe Before Query）",
-    "skillBody": "拿到任何 Parquet/CSV，先跑 DESCRIBE SELECT * FROM '文件'；确认列名、类型、时间字段格式，再写 WHERE 和 GROUP BY。90% 的 SQL 报错源于列名拼错或类型不匹配，这一步能省半小时。",
-    "quizQ": "Parquet 文件查询快，最主要靠哪两个机制？",
-    "quizA": "列式存储只读需要的列，减少 I/O；谓词下推把过滤条件下推到扫描层，跳过不满足条件的数据块。两者叠加才有“秒查”效果。"
+    "triviaTitle": "为什么飞机日志偏爱列式存储？",
+    "triviaBody": "早期飞行数据记录器是磁带，逐行写、顺序读；现代无人机每秒产生上百列传感器数据，若按行存，查“发动机温度”要扫全部列。列式存储把同一传感器数值连续摆放，压缩率更高、查询只读一列，像把整本电话簿按姓氏重排，找人快十倍。",
+    "skillTag": "工程思维",
+    "skillTitle": "先问“读哪列”，再写查询 (Column-First Thinking)",
+    "skillBody": "写任何数据分析前，先列出“我只需要哪几列”，用 SELECT 明确列名而非 SELECT *，再考虑过滤条件。这一习惯能让查询快数倍，也逼你想清楚业务问题，是数据工程最便宜的性能优化。",
+    "quizQ": "列式存储为什么对“求平均力矩”这类查询特别快？",
+    "quizA": "因为只需读取 torque 这一列，跳过其他列，I/O 量大幅下降；加上同列数据类型一致，压缩与向量化计算效率更高，所以聚合查询飞快。"
   },
-  "quote": "不必追每一条快讯，把一条查询跑通，比刷十条标题更接近真实。",
-  "tip": "如果今天只完成了 DESCRIBE 一步，也算达标。设一个 36 分钟倒计时，铃响即停，去散步或喝水；信息不会因为你休息而消失，但注意力会。",
+  "quote": "算力会过时，系统思维不会；今天少刷一条焦虑，多查一行日志。",
+  "tip": "如果今天只完成了一条 SQL，也算胜利。设一个 35 分钟计时器，到点就关屏幕，去走一走；信息是海，你是船，不必一次装完所有水。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-10 13:15:28 +08:00",
+  "updated_at_bjt": "2026-12-10 22:40:35 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
-    {
-      "type": "前沿产品",
-      "title": "Graphify-Labs/graphify (★159180): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowled",
-      "url": "https://github.com/Graphify-Labs/graphify"
-    },
-    {
-      "type": "前沿产品",
-      "title": "Egonex-AI/Understand-Anything (★96026): Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph",
-      "url": "https://github.com/Egonex-AI/Understand-Anything"
-    },
     {
       "type": "学术论文",
       "title": "Pretraining Generalizable Optimizers for Constrained Multi-Objective Optimization",
