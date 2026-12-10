@@ -19,6 +19,7 @@ permissions:
 concurrency:
   group: "pages-daily-update"
   cancel-in-progress: false
+
 jobs:
   update-and-build:
     runs-on: ubuntu-latest
@@ -31,7 +32,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Call LLM API to generate tonight's 36-min edition
+      - name: Call LLM API to generate tonight's edition
         env:
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           DASHSCOPE_BASE_URL: ${{ secrets.DASHSCOPE_BASE_URL }}
