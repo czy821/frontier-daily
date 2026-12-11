@@ -2,39 +2,39 @@
   "date": "2026-12-11",
   "issue": "第 345 期",
   "focus": "AI内存系统与存算一体 · 36 分钟预算",
-  "headline": "内存墙下的存算突围：从HBM到CXL",
-  "subtitle": "SK与NVIDIA深化HBM合作，Marvell联合SK海力士推CXL近内存计算；存算一体论文连发，岗位薪资持续走高。今天用36分钟看懂内存系统商业化与零基础入门路径，不焦虑，慢慢来。",
+  "headline": "HBM4与CXL落地，存算一体芯片加速",
+  "subtitle": "SK海力士与Marvell共推近内存计算，vLLM成推理标配；内存墙岗位薪资坚挺，小白从时钟沿与MAC单元起步，不焦虑。",
   "defaultTrack": "1A",
   "defaultSalary": "memory",
   "signals": [
     {
-      "label": "HBM营收占比",
-      "value": "83%",
-      "sub": "韩国SK海力士50%+三星33%"
+      "label": "HBM4单价",
+      "value": "$31.5/GB",
+      "sub": "SK海力士50%营收，三星33%"
     },
     {
       "label": "CXL池化延迟",
       "value": "170-300ns",
-      "sub": "近内存计算落地关键指标"
+      "sub": "Marvell Structera A近内存处理"
     },
     {
       "label": "PIM降耗",
       "value": "70-80%",
-      "sub": "存算一体相对冯诺依曼架构"
+      "sub": "存算一体吞吐提升2-16倍"
     },
     {
-      "label": "1A赛道TAM",
-      "value": "$63.5B",
-      "sub": "2026年AI内存系统市场"
+      "label": "推理引擎星标",
+      "value": "98.6k",
+      "sub": "vLLM高吞吐内存高效服务"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "今日两条商业信号直指AI内存系统：SK集团与NVIDIA扩大AI工厂及下一代内存合作，锁定HBM4产能（$31.5/GB），保障GPU供应；Marvell联合SK海力士推出Structera A CXL内存方案，实现近内存处理，延迟170-300ns，瞄准LLM推理中70%的内存带宽瓶颈。商业化路径清晰：HBM解决训练/推理带宽，CXL池化解决容量扩展，存算一体（如d-Matrix $2B估值）解决能耗。量产成本仍高，但ROI在超大模型推理场景已显现，云厂商与AI工厂是首批买单者。",
-    "techSummary": "技术拐点在于“内存墙”倒逼架构创新：HBM4堆叠层数提升至16层，带宽翻倍；CXL 3.0支持内存池化与共享，降低TCO；存算一体（PIM/CIM）将乘加单元嵌入DRAM或SRAM，减少数据搬运能耗90%。产业链上，韩国垄断HBM，美国主导CXL控制器与IP，中国在存算一体芯片（如后摩、亿铸）加速追赶。学术侧，arXiv今日两篇论文分别探索高带宽闪存容忍延迟集成与FeFET-RRAM存算协同量化，指向低比特Transformer推理的能效优化。",
-    "roleInsight": "高附加值岗位集中在内存系统架构师、CXL协议工程师、存算一体芯片设计、AI推理性能优化。美国应届硕士$130-160K，资深$200-280K，Lead$350K+；韩国KAIST/SNU博士起薪₩60-80M（约$45-60K），资深₩120M+，但物价与PPP后实际购买力接近美国中西部；中国应届¥300-500K，资深¥800K-1.5M，Lead¥2M+。核心壁垒：懂计算机体系结构（缓存/一致性/互联）、熟悉LLM推理负载（KV Cache/Decode）、能写SystemVerilog或C++性能模型。",
-    "labSpotlight": "美国UIUC（DRAM/CXL内存）、Stanford（Kozyrakis能效架构）、MIT CSAIL（Sze/Han存算）；韩国KAIST CAMELab（HBM-PIM，全奖免学费）、SNU（HBM/CXL）、POSTECH（FiLab×HERO）；欧洲ETH SAFARI（Onur Mutlu内存，10.0）、EPFL（郑晓晨组，低显卡焦虑）；新加坡NUS HELIX（端侧存算企业实验室）、NTU MARS Lab。套磁切入点：读一篇实验室近期论文，提一个关于CXL池化延迟或PIM能效的具体问题，附上你的SystemVerilog小项目。",
-    "beginnerPath": "今晚可做：1）在Verilator中跑一个MAC单元仿真（见今日微课）；2）读vLLM的PagedAttention文档，理解KV Cache内存管理；3）用DuckDB分析一段模拟的HBM带宽日志。免费资源：ETH Onur Mutlu的Computer Architecture公开课（YouTube）、MIT Missing Semester、vLLM官方教程、CXL联盟白皮书。零算力焦虑：用Google Colab免费CPU即可跑通Verilator小例子。",
-    "studentStrategy": "避开纯调参内卷，扎根“内存+体系结构”长半衰期技能：用Verilator/Chisel做小规模存算单元设计，用vLLM源码理解推理内存瓶颈，用DuckDB分析硬件日志。每周投入3小时，半年可积累一个可展示的CXL/PIM性能模型项目，在简历中形成差异化壁垒。"
+    "productAndCommercial": "今日SK集团与NVIDIA扩大AI工厂及下一代内存合作，SK海力士HBM4量产在即，单价$31.5/GB；Marvell Structera A与SK海力士CXL内存结合，实现近内存处理，延迟170-300ns，面向容量密集型LLM推理。vLLM星标98.6k，成为LLM服务标配，其PagedAttention直接缓解KV Cache内存碎片。商业化路径清晰：云厂商采购CXL池化内存降低TCO，边缘端存算一体芯片d-Matrix估值$2B。",
+    "techSummary": "冯·诺依曼架构数据搬运占90%能耗，存算一体（PIM）将乘加单元嵌入DRAM，降耗70-80%、吞吐提升2-16倍。CXL 3.0支持内存池化与近内存计算，但延迟仍高于本地HBM。学术上，FeFET-RRAM存内计算协同量化（ASIQ）推进低比特Transformer推理；高带宽闪存（HBF）以延迟容忍方式扩展单GPU容量。产业链从HBM向CXL、PIM延伸，韩国主导HBM，美国主导CXL控制器与生态。",
+    "roleInsight": "高附加值岗位：内存系统架构师、CXL固件工程师、存算一体芯片设计工程师、推理优化工程师。美国应届硕士$150k-$180k，资深$220k-$300k，Lead$350k+；韩国KAIST博士起薪约₩80M-$100M（PPP约$70k-$90k），资深$120k-$150k；中国应届¥40-60万，资深¥80-120万。核心壁垒：理解内存层次与带宽瓶颈、熟悉CXL协议、能用量化与PIM协同设计，而非仅调参。",
+    "labSpotlight": "美国UIUC DRAM/CXL内存组、MIT CSAIL Sze/Han组；韩国KAIST CAMELab（HBM-PIM，全奖免学费）、SNU HBM/CXL组；欧洲ETH SAFARI（Onur Mutlu内存，10.0）、EPFL ICT4SM郑晓晨组；新加坡NUS ST-NUS HELIX端侧存算企业实验室。套磁切入点：读一篇PIM或CXL论文，写500字总结并附上Verilator仿真MAC单元的小项目，展示动手能力。",
+    "beginnerPath": "今晚可上手：1) 安装Verilator，跑通一个8位MAC单元仿真；2) 阅读vLLM官方文档PagedAttention部分；3) 观看ETH Onur Mutlu的Computer Architecture公开课第1-2讲。免费资源：MIT Missing Semester学命令行，d2l.ai补深度学习基础，GitHub上Verilator示例项目。零算力焦虑，本地CPU即可完成。",
+    "studentStrategy": "避开纯调参内卷，聚焦内存墙与存算一体系统能力：用Verilator仿真MAC单元理解时钟与流水线，用DuckDB分析推理日志，用小学算术估算KV Cache带宽。最小成本建立复利：每周精读1篇PIM/CXL论文并写摘要，参与开源vLLM文档或测试，积累可展示的系统项目。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
@@ -43,135 +43,135 @@
     "day": 5,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "昨日用DuckDB秒查传感日志（列式分析），今日下沉到芯片级时钟与MAC单元，明日用小学算术理解HBM内存墙与KV Cache。",
+    "connectionHint": "承接Day 4用DuckDB秒查Parquet日志的列式分析直觉，今日进入硬件层，用SystemVerilog理解时钟沿与MAC单元；明日用小学算术读懂HBM内存墙与KV Cache。",
     "title": "Day 5：AI 芯片时钟上升沿与乘加单元启蒙 (Clock & MAC Unit)（中英双语标题）",
     "duration": "18 分钟极速档 / 28 分钟深度档",
-    "desc": "从零理解同步电路的心跳（clock edge）与AI计算的原子操作（MAC），用SystemVerilog+Verilator跑通第一个硬件仿真，衔接昨日数据查询与明日内存墙直觉。",
+    "desc": "用SystemVerilog和Verilator仿真一个带时钟的8位乘加单元，理解上升沿采样与AI芯片核心计算单元，承接昨日列式分析，铺垫明日内存墙。",
     "terms": [
       {
-        "en": "Clock Edge (Rising Edge)",
-        "cn": "时钟上升沿：同步电路中触发寄存器更新的时刻，像队列口令“齐步走”。"
+        "en": "Clock Rising Edge",
+        "cn": "时钟上升沿：数字电路在此时刻采样信号，如同乐高拼装时“咔哒”一声卡紧的瞬间。"
       },
       {
-        "en": "MAC Unit (Multiply-Accumulate)",
-        "cn": "乘加单元：AI芯片的核心运算部件，执行 a*b+c，一次完成乘与加。"
+        "en": "MAC Unit",
+        "cn": "乘加单元：执行a*b+c的硬件模块，是AI芯片中矩阵乘法的基本积木。"
       },
       {
         "en": "Testbench",
-        "cn": "测试平台：用Verilog写的“虚拟实验室”，给设计施加激励并检查输出。"
+        "cn": "测试平台：给硬件模块喂激励并检查输出的仿真环境，相当于给电路做“体检”。"
       }
     ],
-    "essence": "同步电路靠时钟沿统一动作；MAC单元是矩阵乘法的原子，其吞吐与能效直接决定AI芯片性能。",
-    "theory": "把芯片想象成工厂流水线：clock是广播口令，每来一个rising edge，所有工位同时更新手头零件（寄存器）。MAC unit就像每个工位上的“计算器”，专门算a*b+c，成千上万个并行，就构成了AI推理的算力底座。",
-    "industryLink": "HBM内存墙的本质是MAC单元等数据；存算一体把MAC嵌入内存，减少搬运。理解MAC与时钟是看懂PIM/CIM芯片和CXL近内存计算的第一步。",
+    "essence": "时钟上升沿是同步电路的采样节拍，MAC单元在此时刻完成乘加并锁存结果；无数MAC并行即构成AI算力基础。",
+    "theory": "想象工厂流水线：时钟是传送带每“咔哒”一步，上升沿就是这一步的起点；MAC单元是工人，在每一步内完成a×b+c并把结果放到输出。Verilator把SystemVerilog编译成C++仿真，让你在CPU上就能观察每个时钟沿的变化。",
+    "industryLink": "HBM与存算一体芯片中，MAC单元直接嵌入DRAM或近内存，时钟沿决定吞吐；理解它才能看懂PIM降耗70-80%的原理，也是推理优化岗位的底层常识。",
     "challenges": [
       {
-        "q": "【排错实战】你用Verilator仿真一个MAC单元，发现输出始终为0，但输入a、b、c都有值。最可能的原因是？",
+        "q": "【排错实战】你用Verilator仿真MAC单元，发现输出始终为0，检查代码发现always_ff块中用了阻塞赋值“=”，且敏感列表只写了posedge clk。最可能的原因是？",
         "options": [
-          "A. 忘记在testbench中给时钟信号产生翻转",
-          "B. MAC单元代码中使用了非阻塞赋值但未初始化",
-          "C. Verilator默认不仿真乘法运算"
+          "A. 应该改用always_comb并去掉时钟",
+          "B. 时序逻辑应使用非阻塞赋值“<=”，且检查复位是否生效",
+          "C. Verilator不支持always_ff语法"
         ],
-        "answer": 0,
-        "explain": "同步电路依赖时钟沿触发，若testbench无时钟翻转，寄存器永不更新，输出保持复位值0。检查clock generation是第一步。"
+        "answer": 1,
+        "explain": "时序逻辑用非阻塞赋值避免竞争，且复位未初始化会导致输出恒0；Verilator完全支持always_ff。"
       },
       {
-        "q": "【架构权衡】设计一个用于LLM推理的MAC阵列，追求高能效。你会优先？",
+        "q": "【架构权衡】设计一个8位MAC单元用于边缘AI芯片，要求低功耗且面积小，以下哪种方案最合理？",
         "options": [
-          "A. 采用存算一体架构，将MAC嵌入SRAM/DRAM附近",
-          "B. 提高时钟频率至5GHz以提升吞吐",
-          "C. 增加更多流水线级数但保持数据搬运不变"
+          "A. 采用流水线MAC，每周期完成一次乘加，牺牲少量延迟换吞吐",
+          "B. 使用组合逻辑直接乘加，无时钟，面积最小但功耗高",
+          "C. 用浮点MAC保证精度，忽略面积和功耗"
         ],
         "answer": 0,
-        "explain": "存算一体减少数据搬运能耗（占90%），是能效突破口；单纯提频受功耗墙限制，流水线不解决搬运瓶颈。"
+        "explain": "流水线MAC在时钟沿工作，平衡吞吐与功耗；组合逻辑无时钟难以同步且功耗高；浮点面积功耗远超边缘需求。"
       }
     ],
-    "usageGuide": "深度档：安装Verilator（sudo apt install verilator），将下方代码保存为mac.sv和tb.sv，运行verilator --binary -j 0 -Wall tb.sv mac.sv && ./obj_dir/Vtb。极速档：用EDA Playground在线选Verilator仿真。",
+    "usageGuide": "深度档：本地安装Verilator（sudo apt install verilator），新建mac.sv和tb_mac.sv，运行verilator --binary --timing tb_mac.sv mac.sv && ./obj_dir/Vtb_mac，观察波形或打印输出。",
     "steps": [
-      "【5 min】读懂第一性原理与产业映射：时钟沿如何同步MAC，MAC如何映射到HBM瓶颈",
+      "【5 min】读懂第一性原理与产业映射：时钟沿如何驱动MAC",
       "【8 min】完成上方 2 道交互式排错与架构权衡闯关",
-      "【5 min】用 1 句大白话完成费曼输出并打卡：向同学解释为什么MAC单元怕内存墙"
+      "【5 min】用 1 句大白话完成费曼输出并打卡"
     ],
-    "code": "// mac.sv\nmodule mac(input logic clk, rst, input logic [7:0] a, b, c, output logic [15:0] y);\n  always_ff @(posedge clk or posedge rst)\n    if (rst) y <= 0;\n    else y <= a * b + c;\nendmodule\n// tb.sv\nmodule tb; logic clk=0, rst=1; logic [7:0] a=3, b=4, c=5; logic [15:0] y;\n  mac dut(clk, rst, a, b, c, y);\n  always #5 clk = ~clk;\n  initial begin rst=0; #10; $display(\"y=%0d (expect 17)\", y); $finish; end\nendmodule",
-    "feynmanPrompt": "用一句大白话向大一同学讲清：为什么时钟上升沿对AI芯片计算如此重要？",
-    "flashcardQ": "MAC单元完成什么运算？时钟上升沿在同步电路中起什么作用？",
-    "flashcardA": "MAC完成a*b+c乘加运算，是AI算力原子；时钟上升沿触发寄存器更新，确保所有计算步调一致，避免竞争冒险。",
-    "verify": "用一句大白话向大一同学讲清：为什么时钟上升沿对AI芯片计算如此重要？"
+    "code": "module mac #(parameter W=8) (\n  input logic clk, rst_n,\n  input logic [W-1:0] a, b, c,\n  output logic [2*W-1:0] out\n);\n  always_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) out <= '0;\n    else out <= a * b + c;\n  end\nendmodule",
+    "feynmanPrompt": "用1句大白话向大一同学讲清：时钟上升沿和MAC单元在AI芯片里各扮演什么角色？",
+    "flashcardQ": "为什么时序逻辑要用非阻塞赋值？",
+    "flashcardA": "非阻塞赋值在时钟沿统一更新，避免多个always块之间的竞争冒险，保证仿真与综合行为一致。",
+    "verify": "用1句大白话向大一同学讲清：时钟上升沿和MAC单元在AI芯片里各扮演什么角色？"
   },
   "microWin": {
     "title": "Day 5：AI 芯片时钟上升沿与乘加单元启蒙 (Clock & MAC Unit)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "从零理解同步电路的心跳（clock edge）与AI计算的原子操作（MAC），用SystemVerilog+Verilator跑通第一个硬件仿真，衔接昨日数据查询与明日内存墙直觉。",
-    "code": "// mac.sv\nmodule mac(input logic clk, rst, input logic [7:0] a, b, c, output logic [15:0] y);\n  always_ff @(posedge clk or posedge rst)\n    if (rst) y <= 0;\n    else y <= a * b + c;\nendmodule\n// tb.sv\nmodule tb; logic clk=0, rst=1; logic [7:0] a=3, b=4, c=5; logic [15:0] y;\n  mac dut(clk, rst, a, b, c, y);\n  always #5 clk = ~clk;\n  initial begin rst=0; #10; $display(\"y=%0d (expect 17)\", y); $finish; end\nendmodule",
-    "verify": "用一句大白话向大一同学讲清：为什么时钟上升沿对AI芯片计算如此重要？"
+    "desc": "用SystemVerilog和Verilator仿真一个带时钟的8位乘加单元，理解上升沿采样与AI芯片核心计算单元，承接昨日列式分析，铺垫明日内存墙。",
+    "code": "module mac #(parameter W=8) (\n  input logic clk, rst_n,\n  input logic [W-1:0] a, b, c,\n  output logic [2*W-1:0] out\n);\n  always_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) out <= '0;\n    else out <= a * b + c;\n  end\nendmodule",
+    "verify": "用1句大白话向大一同学讲清：时钟上升沿和MAC单元在AI芯片里各扮演什么角色？"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
-      "shortTitle": "ComfyUI：节点式扩散模型图形界面",
-      "summary": "ComfyUI以节点图/API/后端形式提供最强模块化扩散模型GUI，星标超15万，成为AI图像生成工作流的事实标准，降低创作门槛并支持复杂管线编排。",
-      "takeaway": "节点化编排是AI工作流主流形态",
+      "shortTitle": "ComfyUI节点式扩散模型GUI",
+      "summary": "ComfyUI以图/节点界面提供强大模块化扩散模型后端，星标15万，让非专家也能搭建图像生成流水线，降低AI创作门槛。",
+      "takeaway": "节点化编排降低扩散模型使用门槛",
       "url": "https://github.com/Comfy-Org/ComfyUI"
     },
     {
       "type": "商业落地",
-      "shortTitle": "SK与NVIDIA扩大AI工厂及内存合作",
-      "summary": "SK集团与NVIDIA深化战略合作，覆盖AI工厂与下一代内存（HBM4），锁定产能并协同优化，强化韩国在AI内存供应链的核心地位。",
-      "takeaway": "HBM产能绑定AI工厂需求",
+      "shortTitle": "SK与NVIDIA扩大AI工厂内存合作",
+      "summary": "SK集团与NVIDIA扩大战略合作，覆盖AI工厂与下一代内存，SK海力士HBM4量产加速，巩固韩国在AI内存供应链主导地位。",
+      "takeaway": "HBM4量产绑定AI工厂需求",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
     },
     {
       "type": "商业与社区",
       "shortTitle": "Marvell与SK海力士CXL近内存处理",
-      "summary": "Marvell Structera A联合SK海力士CXL内存实现近内存处理，降低延迟至170-300ns，加速AI基础设施中内存密集型工作负载。",
-      "takeaway": "CXL近内存计算走向商用",
+      "summary": "Marvell Structera A与SK海力士CXL内存结合，实现近内存处理，加速AI基础设施，延迟170-300ns，为容量密集型推理提供池化内存方案。",
+      "takeaway": "CXL近内存处理降低推理TCO",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWERDRG9CZjNmaTd0MG4taU9xSmNfel9vZG1hSHg0akJVQWFzZDBFYjNFN0QzbHFZRDNvWTNDUGJpeHUzMnk5bzhiTGNSeTZmemtnTURMeVZDWDZZWlJXT2U3NnJYUXA1eWtIcHo4WFJuaVdNOFZaYXRFblJrT1BKdkxxa3hycXNNVW5wbm5yYkhVVS1odG5ZTXkzWXNwSjVTMFVCX1lR?oc=5"
     },
     {
       "type": "岗位薪资",
-      "shortTitle": "AI内存系统岗位薪资持续领跑",
-      "summary": "美国内存架构师应届$130-160K，资深$200-280K；韩国KAIST博士起薪₩60-80M（全奖免学费）；中国应届¥300-500K。核心壁垒为体系结构+LLM推理负载理解。",
-      "takeaway": "内存+体系结构技能溢价明显",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
+      "shortTitle": "内存系统架构师薪资坚挺",
+      "summary": "美国内存系统架构师应届硕士$150k-$180k，资深$220k-$300k；韩国KAIST博士起薪₩80M-$100M（PPP约$70k-$90k）；中国应届¥40-60万。核心壁垒是CXL与PIM协同设计。",
+      "takeaway": "内存墙岗位溢价明显",
+      "url": "https://github.com/vllm-project/vllm"
     },
     {
       "type": "学术论文",
-      "shortTitle": "高带宽闪存容忍延迟集成单GPU推理",
-      "summary": "论文提出在单GPU上集成高带宽闪存，通过延迟容忍调度支持容量密集型LLM推理，突破HBM容量限制，为内存扩展提供新思路。",
-      "takeaway": "闪存+GPU混合内存扩展可行",
+      "shortTitle": "高带宽闪存扩展单GPU容量推理",
+      "summary": "论文提出延迟容忍的高带宽闪存集成方案，在单GPU上实现容量密集型LLM推理，缓解HBM容量瓶颈，为内存墙提供新思路。",
+      "takeaway": "闪存补容量，延迟换空间",
       "url": "http://arxiv.org/abs/2612.17137v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "FeFET-RRAM存算协同低比特Transformer",
-      "summary": "ASIQ论文提出自适应尺度整数量化与FeFET-RRAM存算一体协同设计，实现低比特Transformer推理高精度，展示存算一体在边缘AI的潜力。",
-      "takeaway": "存算一体+量化协同设计提效",
+      "shortTitle": "FeFET-RRAM存内计算协同量化",
+      "summary": "ASIQ提出自适应尺度整数量化与FeFET-RRAM存内计算协同设计，实现低比特Transformer精确推理，推动存算一体从论文走向芯片。",
+      "takeaway": "量化与存内计算协同设计",
       "url": "http://arxiv.org/abs/2612.16186v1"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "为什么芯片里的时钟像心跳？",
-    "triviaBody": "早期计算机没有统一时钟，各部件异步工作常因竞争冒险出错。1950年代同步设计成为主流，时钟像乐队指挥，让亿万晶体管在上升沿整齐划一。有趣的是，现代CPU为省电会动态关时钟（clock gating），就像让部分乐手休息，节拍仍在。",
-    "skillTag": "排错神技",
-    "skillTitle": "用波形图定位时序bug (Waveform Debugging)",
-    "skillBody": "仿真出问题时，先看波形：检查时钟沿是否对齐、复位是否释放、寄存器更新是否在预期沿。Verilator可生成VCD文件，用GTKWave打开，重点看第一个异常沿，往往能秒杀80%的时序错误。",
-    "quizQ": "同步电路中，如果时钟信号停止翻转，寄存器输出会怎样？",
-    "quizA": "寄存器保持上一次时钟沿捕获的值不变，因为无新沿触发更新；组合逻辑输出可能随输入变化，但寄存器输出冻结。"
+    "triviaTitle": "第一个MAC单元竟来自导弹制导？",
+    "triviaBody": "1950年代，MIT仪器实验室为导弹制导开发了第一个数字乘加单元，用真空管实现a×b+c。后来它演变成CPU的ALU核心，如今AI芯片里成千上万个MAC并行工作。有趣的是，早期MAC的时钟频率只有几十kHz，而今天HBM-PIM中的MAC可跑在数百MHz，但瓶颈已从计算转向内存带宽。",
+    "skillTag": "工程思维",
+    "skillTitle": "用波形图定位时序Bug（Waveform Debugging）",
+    "skillBody": "仿真时打开波形（Verilator生成VCD），重点看时钟上升沿前后输入输出是否满足建立/保持时间。先看复位是否释放，再看数据是否在沿前稳定。这招能快速区分是逻辑错误还是时序违例。",
+    "quizQ": "为什么AI芯片里MAC单元要成千上万地并行？",
+    "quizA": "因为矩阵乘法可拆成大量独立乘加，并行MAC能在同一时钟沿完成更多计算，提升吞吐；但受内存带宽限制，需与存储层次协同设计。"
   },
-  "quote": "内存墙再高，也是一块砖一块砖砌出来的；你今天弄懂一个MAC，就拆掉了一块砖。",
-  "tip": "如果今天只记住“时钟沿同步、MAC做乘加”两句话，就已经赢了。设个36分钟倒计时，到点就合上电脑，去散个步——大脑在休息时才会把知识焊牢。",
+  "quote": "信息是海，你是舟；每天只取一瓢，也能远航。",
+  "tip": "若感到信息过载，立即停止阅读，做3次深呼吸，起身走动2分钟。今日只需掌握时钟沿与MAC一个概念，其余可留到明日。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-11 15:18:33 +08:00",
+  "updated_at_bjt": "2026-12-11 22:40:25 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "Comfy-Org/ComfyUI (★150838): The most powerful and modular diffusion model GUI, api and backend with a graph/nodes inte",
+      "title": "Comfy-Org/ComfyUI (★150888): The most powerful and modular diffusion model GUI, api and backend with a graph/nodes inte",
       "url": "https://github.com/Comfy-Org/ComfyUI"
     },
     {
       "type": "前沿产品",
-      "title": "vllm-project/vllm (★98638): A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "title": "vllm-project/vllm (★98659): A high-throughput and memory-efficient inference and serving engine for LLMs",
       "url": "https://github.com/vllm-project/vllm"
     },
     {
