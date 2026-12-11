@@ -1,13 +1,13 @@
 {
   "retention_days": 40,
-  "updated_at_bjt": "2026-12-11 00:50:30 +08:00",
+  "updated_at_bjt": "2026-12-11 15:18:33 +08:00",
   "editions": [
     {
       "date": "2026-12-11",
       "issue": "第 345 期",
       "focus": "AI内存系统与存算一体 · 36 分钟预算",
-      "headline": "SK×英伟达扩产HBM，CXL近存计算落地",
-      "subtitle": "今日看SK海力士与英伟达绑定AI工厂内存、Marvell CXL近存加速落地；拆解内存系统岗位中美韩薪资与ETH/KAIST/清华实验室路径，再花18分钟用SystemVerilog跑通MAC单元，零基础也能稳稳上手。",
+      "headline": "内存墙下的存算突围：从HBM到CXL",
+      "subtitle": "SK与NVIDIA深化HBM合作，Marvell联合SK海力士推CXL近内存计算；存算一体论文连发，岗位薪资持续走高。今天用36分钟看懂内存系统商业化与零基础入门路径，不焦虑，慢慢来。",
       "file": "data/archive/2026-12-11.json"
     },
     {
