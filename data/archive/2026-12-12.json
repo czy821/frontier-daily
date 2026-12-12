@@ -2,8 +2,8 @@
   "date": "2026-12-12",
   "issue": "第 346 期",
   "focus": "物理AI与世界模型 · 36 分钟预算",
-  "headline": "物理AI量产前夜：世界模型与内存墙下的高薪岗",
-  "subtitle": "Figure估值390亿、人形均价降至2.96万美元，商业闭环渐近；高薪算法岗拼的是内存直觉与系统思维。今天用小学算术拆解HBM内存墙，零基础也能建立不焦虑的工程判断力。",
+  "headline": "物理AI落地提速：世界模型与内存墙下的高薪岗",
+  "subtitle": "今日拆解人形机器人量产与成本、世界模型算法岗薪资，并带你用小学算术读懂 HBM 内存墙；不追热点，只建系统认知，拒绝焦虑。",
   "defaultTrack": "2A",
   "defaultSalary": "world_model",
   "signals": [
@@ -13,28 +13,28 @@
       "sub": "2026→2035，CAGR 21-40%"
     },
     {
+      "label": "Figure AI 估值",
+      "value": "$39B",
+      "sub": "人形机器人头部标的"
+    },
+    {
       "label": "人形机器人均价",
       "value": "$29.6K",
-      "sub": "2026全球均价，量产拐点"
+      "sub": "2026 全球均价下探"
     },
     {
-      "label": "Figure AI估值",
-      "value": "$39B",
-      "sub": "物理AI头部标的"
-    },
-    {
-      "label": "HBM内存墙",
-      "value": "70% Decode受限",
-      "sub": "LLM推理带宽瓶颈"
+      "label": "HBM 内存墙",
+      "value": "70% Decode 受限",
+      "sub": "LLM 推理瓶颈在带宽"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "物理AI正从Demo走向量产：Figure AI估值390亿美元，Physical Intelligence 200亿美元，NVIDIA物理AI年化营收250亿美元。2026上半年人形机器人出货智元8600台（39.5%）、宇树5600台（25.7%）、优必选1800台，全球均价降至2.96万美元。商业落地集中在工业巡检、矿山防爆（ROI 10-18个月）与物流搬运。成本结构上，多指触觉灵巧手占BOM 20-30%，是降本关键。深圳机器人产值2400亿元，中国供应链优势明显，但高端触觉传感器与VLA模型仍依赖海外。",
-    "techSummary": "世界模型与VLA（视觉-语言-动作）成为物理AI算法核心，Isaac Lab、Genesis、MuJoCo MJX等仿真平台降低数据采集成本。然而，LLM解码70%受限于内存带宽，HBM4单价31.5美元/GB，CXL池化延迟170-300ns，内存墙直接制约机器人实时推理。存算一体（PIM）可降耗70-80%、吞吐提升2-16倍，d-Matrix估值20亿美元。物理AI的竞争正从算法转向“算法+内存系统”的协同设计。",
-    "roleInsight": "高附加值岗位集中在世界模型算法工程师、VLA研究员、机器人系统架构师。美国应届博士起薪18-25万美元，资深30-45万，Lead超60万；中国应届40-70万人民币，资深80-150万，Lead 200万+；韩国KAIST/SNU博士起薪约8-12万美元（PPP购买力强，全奖免学费）。核心壁垒：理解内存带宽对推理延迟的影响、掌握Roofline分析、能协同设计模型与硬件。纯调参岗正被自动化工具替代，系统级思维是溢价关键。",
-    "labSpotlight": "美国CMU RI（机器人第一）、MIT CSAIL（Tedrake世界模型）、Stanford SAIL；韩国KAIST CAMELab（HBM-PIM，全奖免学费）、SNU；欧洲ETH RSL（ANYmal）、EPFL郑晓晨组（AI4MBSE，低显卡焦虑，直系推荐信）、MPI-IS（世界模型/触觉）；新加坡NUS ARC、NTU MMLab（Mundo&RoMA）。套磁切入点：展示对内存墙与物理AI结合的理解，附上Roofline分析小项目，比空谈热情更有效。",
-    "beginnerPath": "今晚可上手：1）哈佛CS249r《Machine Learning Systems》第四卷Physical AI免费开源，读内存墙章节；2）Genesis仿真平台pip安装，跑一个抓取Demo；3）用Roofline模型手算一次LLM解码的带宽需求。零算力焦虑：本地CPU即可完成算术推演，无需GPU。推荐资源：MIT Missing Semester、d2l.ai、Hugging Face LeRobot、鱼香ROS 2。",
-    "studentStrategy": "避开纯调参内卷，用最小算力建立“内存直觉+系统思维”复利。每周精读1篇Roofline相关论文，用纸笔推导带宽瓶颈；在GitHub复现一个小型VLA推理优化，记录延迟分解。长期看，能贯通算法与硬件的复合型人才在物理AI浪潮中稀缺且抗周期。"
+    "productAndCommercial": "物理AI正从演示走向量产：Figure AI 估值 $39B、Physical Intelligence $20B，NVIDIA 物理AI年化 $25B；2026 H1 人形机器人出货智元 8600 台（39.5%）、宇树 5600 台（25.7%），全球均价降至 $29.6K。商业落地集中在汽车产线、仓储物流与矿山防爆巡检，ROI 约 10-18 个月。成本结构上，多指触觉灵巧手占 BOM 20-30%，是降本关键。",
+    "techSummary": "底层拐点在于世界模型与仿真平台融合：Genesis 等 GPU 加速仿真让机器人策略在虚拟环境大规模预训练；VLA（视觉-语言-动作）模型把大模型推理能力迁移到物理世界。同时，LLM 解码 70% 受限于内存带宽，HBM4 单价 $31.5/GB，CXL 池化延迟 170-300ns，推动存算一体与近存计算成为物理AI端侧部署的刚需。",
+    "roleInsight": "高附加值岗位分三层：世界模型算法工程师（仿真+RL+VLA）、机器人系统工程师（实时控制+感知融合）、物理AI产品架构师。美国应届 18-25 万美元、资深 30-45 万、Lead 50 万+；中国应届 40-70 万人民币、资深 100-200 万；韩国 KAIST 等博士起薪 1.2-1.8 亿韩元/年（PPP 约合 60-90 万人民币）。核心壁垒是跨栈能力：懂控制、懂学习、懂部署。",
+    "labSpotlight": "美国 CMU RI（机器人第一）、MIT CSAIL（Tedrake 组）、Stanford SAIL；韩国 KAIST（HUBO 人形、全奖免学费）、SNU 触觉实验室；欧洲 ETH RSL（ANYmal 四足）、EPFL LASA 与郑晓晨组（AI4MBSE 低显卡焦虑）；新加坡 NUS ARC 认知机器人、NTU MARS Lab（NVIDIA Grant）。套磁切入点：先复现其开源代码并提交有意义的 issue 或 PR。",
+    "beginnerPath": "今晚即可：1）在 Hugging Face 跑 LeRobot 的仿真 demo；2）用 Genesis 在线示例观察机器人抓取；3）读 Harvard CS249r 教材的 Physical AI 章节。零门槛资源：鱼香ROS 2 教程、MIT Missing Semester、d2l.ai 动手学深度学习。每天 30 分钟，两周建立物理AI直觉。",
+    "studentStrategy": "避开纯调参内卷，用最小算力建立“仿真-控制-部署”闭环认知：本地跑轻量仿真，重点理解内存墙与实时约束；把课程项目做成可复现的 GitHub 仓库，积累工程信用。长期复利来自系统思维，而非追新框架。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
@@ -43,135 +43,135 @@
     "day": 6,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "承接Day 5的时钟与乘加单元，今天用算术理解内存带宽如何成为AI推理的隐形天花板；明天将用TypeScript定义防幻觉工具接口契约，把内存直觉转化为工程约束。",
+    "connectionHint": "承接 Day 5 的时钟与乘加单元，今日把“算得多快”升级为“数据搬得多快”，为明日 TypeScript 工具接口契约打地基。",
     "title": "Day 6：用小学算术读懂 HBM 内存墙与 KV Cache (Memory-Bound Intuition)（中英双语标题）",
     "duration": "18 分钟极速档 / 28 分钟深度档",
-    "desc": "从生活类比出发，用乘除法估算LLM解码的内存带宽需求，理解HBM与KV Cache的瓶颈；承接昨日MAC单元，铺垫明日工具接口契约设计。",
+    "desc": "用一次乘加与一次搬数的对比，建立 Memory-Bound 直觉；理解 HBM 带宽与 KV Cache 如何卡住 LLM 解码，衔接昨日 MAC 单元。",
     "terms": [
       {
         "en": "Memory Wall",
-        "cn": "内存墙：处理器速度远快于内存带宽，导致数据搬运成为瓶颈"
+        "cn": "内存墙：算力增长快于内存带宽，数据搬运成为瓶颈"
       },
       {
         "en": "KV Cache",
-        "cn": "键值缓存：自回归生成时缓存历史Key/Value，避免重复计算，但占用大量显存带宽"
+        "cn": "键值缓存：自回归生成时缓存历史 K/V，避免重复计算"
       },
       {
         "en": "Roofline Model",
-        "cn": "屋顶线模型：用算术强度判断计算受限还是内存受限的直观工具"
+        "cn": "屋顶线模型：用算术强度判断受限于算力还是带宽"
       }
     ],
-    "essence": "LLM解码每生成一个token，都要把模型权重和KV Cache从HBM搬到计算单元；带宽固定时，搬运量决定延迟，算力再强也白等。",
-    "theory": "想象你是一个厨师（GPU），菜谱（模型权重）放在远处仓库（HBM）。每做一道菜（生成一个token），你都要跑仓库取一次菜谱和已备好的半成品（KV Cache）。你切菜再快（算力强），取菜的路（带宽）堵了，出菜速度就卡在搬运上。这就是Memory-Bound。",
-    "industryLink": "物理AI机器人要求实时推理，VLA模型解码延迟直接决定控制频率；理解内存墙才能优化KV Cache、选择HBM或CXL方案，这是高薪算法岗与系统架构师的共同语言。",
+    "essence": "每生成一个 token，都要把整个 KV Cache 从 HBM 搬进计算单元；搬运时间远大于计算时间，所以解码是 Memory-Bound。",
+    "theory": "把 HBM 想成超大仓库，计算单元是小厨房。做一道菜（算一个 token）只需 1 秒，但从仓库搬食材要 10 秒——厨房再快也得等。KV Cache 就是提前备好的食材，越攒越多，搬运越慢。",
+    "industryLink": "物理AI的 VLA 模型端侧推理同样受带宽限制；HBM4 $31.5/GB、CXL 池化延迟 170-300ns，直接决定机器人反应速度与成本。",
     "challenges": [
       {
-        "q": "【排错实战】你部署一个7B模型到边缘机器人，GPU算力足够但生成每个token耗时200ms，远超预期。检查发现KV Cache占用显存带宽过高。最有效的第一步优化是？",
+        "q": "【排错实战】部署 7B 模型做机器人对话，GPU 利用率仅 20%，延迟却高达 800ms。最可能的原因是？",
         "options": [
-          "A. 换更大算力的GPU",
-          "B. 量化KV Cache到INT8并启用PagedAttention",
-          "C. 增大batch size"
+          "A. 模型参数量太大，必须换更小模型",
+          "B. KV Cache 随序列增长，HBM 带宽成为瓶颈",
+          "C. GPU 风扇转速不够导致降频"
         ],
         "answer": 1,
-        "explain": "算力已足够，瓶颈在带宽。量化KV Cache直接减少搬运字节数，PagedAttention减少碎片，是内存受限场景的高杠杆解法。换GPU不解决带宽瓶颈，增大batch反而加重缓存压力。"
+        "explain": "解码阶段每 token 需搬运全部 KV Cache，带宽受限导致 GPU 空转；应先量化 KV Cache 或使用 PagedAttention，而非盲目换模型。"
       },
       {
-        "q": "【架构权衡】设计一个机器人实时VLA推理系统，要求低延迟且成本可控。在HBM容量有限时，以下哪种策略最合理？",
+        "q": "【架构权衡】端侧机器人需低延迟推理，预算有限。以下哪种方案最高杠杆？",
         "options": [
-          "A. 将KV Cache分层：热数据放HBM，冷数据放CXL池化内存",
-          "B. 全部KV Cache放HBM，不惜成本",
-          "C. 完全不用KV Cache，每次重新计算"
+          "A. 用 4-bit 量化 + KV Cache 分页，优先降带宽",
+          "B. 直接上最贵 HBM 堆满显存",
+          "C. 把模型放到云端，机器人只做执行"
         ],
         "answer": 0,
-        "explain": "分层存储平衡延迟与成本：热数据在HBM保证速度，冷数据在CXL降低容量压力。全部放HBM成本过高，不用KV Cache则重复计算导致算力浪费。"
+        "explain": "端侧瓶颈在带宽与内存容量，量化与分页能同时降搬运量和占用；堆显存成本高，上云则牺牲实时性与可靠性。"
       }
     ],
-    "usageGuide": "深度档：打开浏览器访问Roofline在线计算器（如https://roofline-model.org），输入你的模型参数量和HBM带宽，拖动算术强度滑块观察瓶颈切换点。",
+    "usageGuide": "深度档：打开浏览器访问 Roofline 在线计算器（如 NVIDIA Nsight 或开源 roofline 网页），输入你的 GPU 峰值算力与 HBM 带宽，拖动算术强度滑块观察拐点。",
     "steps": [
       "【5 min】读懂第一性原理与产业映射",
       "【8 min】完成上方 2 道交互式排错与架构权衡闯关",
       "【5 min】用 1 句大白话完成费曼输出并打卡"
     ],
-    "code": "# Roofline · AI Memory 估算片段\n# 模型：7B参数，FP16，HBM带宽=1.5 TB/s\nweights_bytes = 7e9 * 2  # 14 GB\nkv_cache_per_token = 2 * 32 * 4096 * 2  # 层数*隐藏维*FP16，约0.5 MB/token\nbatch = 1\nseq_len = 1024\ntotal_bytes = weights_bytes + batch * seq_len * kv_cache_per_token\n# 解码一个token需搬运全部权重+KV Cache\nbandwidth = 1.5e12  # B/s\nlatency = total_bytes / bandwidth\nprint(f\"理论解码延迟: {latency*1000:.1f} ms/token\")  # 约9.6 ms",
-    "feynmanPrompt": "用1句大白话向大一同学讲清：为什么GPU算力很强，生成token还是可能很慢？",
-    "flashcardQ": "KV Cache为什么能加速解码，却又可能成为瓶颈？",
-    "flashcardA": "它缓存历史Key/Value避免重复计算，节省算力；但每个token都要从HBM搬运全部缓存，带宽固定时缓存越大延迟越高，形成内存墙。",
-    "verify": "用1句大白话向大一同学讲清：为什么GPU算力很强，生成token还是可能很慢？"
+    "code": "# Roofline / AI Memory 伪代码\npeak_flops = 100e12      # 100 TFLOPS\nhbm_bw    = 2e12         # 2 TB/s\nkv_bytes_per_token = 2 * 32 * 4096 * 2  # 2(K/V)*层*维度*FP16\nseq_len = 4096\nkv_total = kv_bytes_per_token * seq_len\nmem_time = kv_total / hbm_bw\ncompute_time = 2 * 7e9 / peak_flops  # 7B 参数一次前向\nprint(\"Memory-bound?\", mem_time > compute_time)\nprint(f\"搬运 {kv_total/1e9:.1f} GB, 耗时 {mem_time*1e3:.1f} ms\")",
+    "feynmanPrompt": "用一句大白话向大一同学解释：为什么大模型生成文字时，GPU 算得快却常常在等内存？",
+    "flashcardQ": "KV Cache 为什么会导致解码阶段 Memory-Bound？",
+    "flashcardA": "每生成一个 token 都要读取全部历史 K/V，搬运字节数随序列线性增长，而计算量增长缓慢，因此带宽成为瓶颈。",
+    "verify": "用一句大白话向大一同学解释：为什么大模型生成文字时，GPU 算得快却常常在等内存？"
   },
   "microWin": {
     "title": "Day 6：用小学算术读懂 HBM 内存墙与 KV Cache (Memory-Bound Intuition)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "从生活类比出发，用乘除法估算LLM解码的内存带宽需求，理解HBM与KV Cache的瓶颈；承接昨日MAC单元，铺垫明日工具接口契约设计。",
-    "code": "# Roofline · AI Memory 估算片段\n# 模型：7B参数，FP16，HBM带宽=1.5 TB/s\nweights_bytes = 7e9 * 2  # 14 GB\nkv_cache_per_token = 2 * 32 * 4096 * 2  # 层数*隐藏维*FP16，约0.5 MB/token\nbatch = 1\nseq_len = 1024\ntotal_bytes = weights_bytes + batch * seq_len * kv_cache_per_token\n# 解码一个token需搬运全部权重+KV Cache\nbandwidth = 1.5e12  # B/s\nlatency = total_bytes / bandwidth\nprint(f\"理论解码延迟: {latency*1000:.1f} ms/token\")  # 约9.6 ms",
-    "verify": "用1句大白话向大一同学讲清：为什么GPU算力很强，生成token还是可能很慢？"
+    "desc": "用一次乘加与一次搬数的对比，建立 Memory-Bound 直觉；理解 HBM 带宽与 KV Cache 如何卡住 LLM 解码，衔接昨日 MAC 单元。",
+    "code": "# Roofline / AI Memory 伪代码\npeak_flops = 100e12      # 100 TFLOPS\nhbm_bw    = 2e12         # 2 TB/s\nkv_bytes_per_token = 2 * 32 * 4096 * 2  # 2(K/V)*层*维度*FP16\nseq_len = 4096\nkv_total = kv_bytes_per_token * seq_len\nmem_time = kv_total / hbm_bw\ncompute_time = 2 * 7e9 / peak_flops  # 7B 参数一次前向\nprint(\"Memory-bound?\", mem_time > compute_time)\nprint(f\"搬运 {kv_total/1e9:.1f} GB, 耗时 {mem_time*1e3:.1f} ms\")",
+    "verify": "用一句大白话向大一同学解释：为什么大模型生成文字时，GPU 算得快却常常在等内存？"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
-      "shortTitle": "哈佛CS249r开源：物理AI系统教材",
-      "summary": "哈佛Edge团队发布《Machine Learning Systems》四卷本，覆盖基础、扩展、Agentic AI与Physical AI，GitHub星标超3万，免费开源，系统讲解内存墙与推理优化。",
-      "takeaway": "零成本系统学习物理AI全栈",
+      "shortTitle": "哈佛 CS249r 教材覆盖物理AI",
+      "summary": "Machine Learning Systems 四卷本新增 Agentic AI 与 Physical AI 章节，系统讲解仿真、部署与内存瓶颈，是零基础建立全栈认知的免费教材。",
+      "takeaway": "一本教材打通系统与物理AI",
       "url": "https://github.com/harvard-edge/cs249r_book"
     },
     {
       "type": "商业落地",
-      "shortTitle": "Fortune：锯齿前沿有了身体",
-      "summary": "Fortune报道物理AI商业落地进入“锯齿前沿”，能力突进但可靠性参差；工业场景ROI明确，但通用家庭场景仍需时间，创业者需找准切口。",
-      "takeaway": "落地要选ROI清晰的垂直场景",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
+      "shortTitle": "Genesis 世界仿真平台开源",
+      "summary": "Genesis 提供 GPU 加速的通用机器人仿真，支持大规模并行训练与真实感渲染，降低物理AI策略预训练门槛，社区星标超 3 万。",
+      "takeaway": "仿真加速让机器人学习平民化",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
     },
     {
       "type": "商业与社区",
-      "shortTitle": "全球人形机器人市场2025-2030",
-      "summary": "Yahoo Finance发布全球人形机器人市场报告，聚焦中美，Figure AI、Agility、Tesla、优必选、宇树等头部玩家在列，2026均价降至2.96万美元，量产竞赛加速。",
-      "takeaway": "中美双雄主导，成本快速下探",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWVhmNU4yS0xkOEVuU1NfdDF5UlhkSG9iNGdZLTNnUjNLVHZRQkZnb1ZWN1AzbjJ4SVJHa19zTXo1bHhQemF4czNyUGMtSGVPSHVUVkt2NUV1UHExajhNaEJWWlRueGNDMjRrUXh0ZXZPaUd6Z2libUQ1VE4zajJnQkNTc1JwNUhrR09TUXFVYVlIVmhLQmc?oc=5"
+      "shortTitle": "物理AI的锯齿前沿有了身体",
+      "summary": "Fortune 报道物理AI能力呈锯齿状：部分任务超越人类，部分仍笨拙；商业化需聚焦高ROI场景，避免过度承诺。",
+      "takeaway": "落地要选对场景，不追全能",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
     },
     {
       "type": "岗位薪资",
-      "shortTitle": "物理AI算法岗薪资：中美韩对比",
-      "summary": "世界模型/VLA算法岗美国应届18-25万美元，中国40-70万人民币，韩国8-12万美元（PPP强）；资深与Lead差距更大，核心壁垒在内存系统与算法协同设计能力。",
-      "takeaway": "系统级思维是薪资分水岭",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
+      "shortTitle": "人形机器人市场 2025-2030 报告",
+      "summary": "报告聚焦中美，Figure AI、Agility、Tesla、优必选、宇树等头部玩家；量产成本下降与场景验证是估值核心，算法岗需求向仿真与部署倾斜。",
+      "takeaway": "中美主导人形机器人商业化",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWVhmNU4yS0xkOEVuU1NfdDF5UlhkSG9iNGdZLTNnUjNLVHZRQkZnb1ZWN1AzbjJ4SVJHa19zTXo1bHhQemF4czNyUGMtSGVPSHVUVkt2NUV1UHExajhNaEJWWlRueGNDMjRrUXh0ZXZPaUd6Z2libUQ1VE4zajJnQkNTc1JwNUhrR09TUXFVYVlIVmhLQmc?oc=5"
     },
     {
       "type": "学术论文",
       "shortTitle": "生成式动作合成：从运动学演示推断",
-      "summary": "论文提出从运动学演示中生成机器人动作的方法，无需大量真实交互数据，降低物理AI训练成本，为世界模型提供新思路。",
-      "takeaway": "用演示数据降低训练门槛",
+      "summary": "论文提出从少量运动学演示中生成机器人动作，降低对真实数据依赖，可加速物理AI策略学习与仿真到现实迁移。",
+      "takeaway": "少数据也能学动作",
       "url": "http://arxiv.org/abs/2612.17334v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "Genesis：通用机器人仿真平台",
-      "summary": "Genesis开源仿真平台星标超3万，支持通用机器人学习与具身AI，GPU加速，降低仿真环境搭建成本，成为物理AI社区新基建。",
-      "takeaway": "开源仿真降低物理AI门槛",
-      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
+      "shortTitle": "DexReach：GPU加速全身抓取生成",
+      "summary": "DexReach 用 GPU 加速任务驱动的全身抓取与接触感知运动生成，并带在线安全滤波，提升灵巧操作在真实环境的可靠性。",
+      "takeaway": "灵巧手抓取走向实时安全",
+      "url": "http://arxiv.org/abs/2612.17331v1"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "为什么你的手机越用越慢？内存墙的百年历史",
-    "triviaBody": "1946年冯·诺依曼提出存储程序概念时，就埋下了“搬运瓶颈”的种子。今天CPU算力增长百万倍，内存带宽只增长千倍，差距就是内存墙。有趣的是，早期计算机用延迟线存储器，数据像传送带一样循环，取数要等——和今天GPU等HBM带宽异曲同工。",
+    "triviaTitle": "为什么内存墙比算力墙更早卡住AI？",
+    "triviaBody": "2000 年代初，处理器主频逼近 4GHz 后难再提升，而内存带宽增长更慢，形成“内存墙”。AI 大模型兴起后，解码阶段每生成一个词都要搬运全部历史缓存，带宽瓶颈再次放大。工程师用 HBM 堆叠、CXL 池化和近存计算拆墙，但物理极限仍在。",
     "skillTag": "工程思维",
-    "skillTitle": "用Roofline快速判断瓶颈（Roofline Quick Check）",
-    "skillBody": "拿到任何模型，先算算术强度：FLOPs ÷ Bytes。若低于机器拐点（如H100约300），就是内存受限，优化方向是量化、缓存、融合算子；反之才是计算受限。一张纸一支笔，5分钟避免瞎调参。",
-    "quizQ": "7B模型FP16解码时算术强度大约是多少？",
-    "quizA": "每token约2×7e9 FLOPs，搬运约14GB，算术强度≈1 FLOP/Byte，远低于拐点，典型内存受限。"
+    "skillTitle": "用 Roofline 快速判断瓶颈 (Bottleneck First)",
+    "skillBody": "遇到性能问题先算算术强度：FLOPs 除以 Bytes。若低于机器拐点，就是 Memory-Bound，优先优化数据搬运（量化、缓存、融合算子），而不是盲目加算力。",
+    "quizQ": "Roofline 模型中，算术强度低于拐点说明什么？",
+    "quizA": "说明每字节数据只伴随少量计算，性能受限于内存带宽，而非峰值算力。"
   },
-  "quote": "信息是海，你是舟；不必追浪，学会看星。",
-  "tip": "如果今天只记住“内存墙”三个字，就已经跑赢焦虑。设一个25分钟计时器，到点合上电脑，去散步10分钟——带宽需要休息，大脑也是。",
+  "quote": "信息是海，认知是舟；每天只取一瓢，也能渡到对岸。",
+  "tip": "若今天只记住“解码等内存”一句话，就已足够。设 25 分钟计时器，到点即停，去散步或喝水，让大脑离线整理。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-12 15:14:49 +08:00",
+  "updated_at_bjt": "2026-12-12 22:40:22 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "harvard-edge/cs249r_book (★30453): Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • ",
+      "title": "harvard-edge/cs249r_book (★30456): Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • ",
       "url": "https://github.com/harvard-edge/cs249r_book"
     },
     {
       "type": "前沿产品",
-      "title": "Genesis-Embodied-AI/genesis-world (★30409): Simulation platform for general-purpose robotics & embodied AI learning.",
+      "title": "Genesis-Embodied-AI/genesis-world (★30412): Simulation platform for general-purpose robotics & embodied AI learning.",
       "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
     },
     {
