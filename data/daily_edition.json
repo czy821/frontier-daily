@@ -1,198 +1,198 @@
 {
-  "date": "2026-12-11",
-  "issue": "第 345 期",
-  "focus": "AI内存系统与存算一体 · 36 分钟预算",
-  "headline": "HBM4与CXL落地，存算一体芯片加速",
-  "subtitle": "SK海力士与Marvell共推近内存计算，vLLM成推理标配；内存墙岗位薪资坚挺，小白从时钟沿与MAC单元起步，不焦虑。",
-  "defaultTrack": "1A",
-  "defaultSalary": "memory",
+  "date": "2026-12-12",
+  "issue": "第 346 期",
+  "focus": "物理AI与世界模型 · 36 分钟预算",
+  "headline": "物理AI量产前夜：世界模型与内存墙下的高薪岗",
+  "subtitle": "Figure估值390亿、人形均价降至2.96万美元，商业闭环渐近；高薪算法岗拼的是内存直觉与系统思维。今天用小学算术拆解HBM内存墙，零基础也能建立不焦虑的工程判断力。",
+  "defaultTrack": "2A",
+  "defaultSalary": "world_model",
   "signals": [
     {
-      "label": "HBM4单价",
-      "value": "$31.5/GB",
-      "sub": "SK海力士50%营收，三星33%"
+      "label": "物理AI TAM",
+      "value": "$47.6B → $522B",
+      "sub": "2026→2035，CAGR 21-40%"
     },
     {
-      "label": "CXL池化延迟",
-      "value": "170-300ns",
-      "sub": "Marvell Structera A近内存处理"
+      "label": "人形机器人均价",
+      "value": "$29.6K",
+      "sub": "2026全球均价，量产拐点"
     },
     {
-      "label": "PIM降耗",
-      "value": "70-80%",
-      "sub": "存算一体吞吐提升2-16倍"
+      "label": "Figure AI估值",
+      "value": "$39B",
+      "sub": "物理AI头部标的"
     },
     {
-      "label": "推理引擎星标",
-      "value": "98.6k",
-      "sub": "vLLM高吞吐内存高效服务"
+      "label": "HBM内存墙",
+      "value": "70% Decode受限",
+      "sub": "LLM推理带宽瓶颈"
     }
   ],
   "aiDeepDive": {
-    "productAndCommercial": "今日SK集团与NVIDIA扩大AI工厂及下一代内存合作，SK海力士HBM4量产在即，单价$31.5/GB；Marvell Structera A与SK海力士CXL内存结合，实现近内存处理，延迟170-300ns，面向容量密集型LLM推理。vLLM星标98.6k，成为LLM服务标配，其PagedAttention直接缓解KV Cache内存碎片。商业化路径清晰：云厂商采购CXL池化内存降低TCO，边缘端存算一体芯片d-Matrix估值$2B。",
-    "techSummary": "冯·诺依曼架构数据搬运占90%能耗，存算一体（PIM）将乘加单元嵌入DRAM，降耗70-80%、吞吐提升2-16倍。CXL 3.0支持内存池化与近内存计算，但延迟仍高于本地HBM。学术上，FeFET-RRAM存内计算协同量化（ASIQ）推进低比特Transformer推理；高带宽闪存（HBF）以延迟容忍方式扩展单GPU容量。产业链从HBM向CXL、PIM延伸，韩国主导HBM，美国主导CXL控制器与生态。",
-    "roleInsight": "高附加值岗位：内存系统架构师、CXL固件工程师、存算一体芯片设计工程师、推理优化工程师。美国应届硕士$150k-$180k，资深$220k-$300k，Lead$350k+；韩国KAIST博士起薪约₩80M-$100M（PPP约$70k-$90k），资深$120k-$150k；中国应届¥40-60万，资深¥80-120万。核心壁垒：理解内存层次与带宽瓶颈、熟悉CXL协议、能用量化与PIM协同设计，而非仅调参。",
-    "labSpotlight": "美国UIUC DRAM/CXL内存组、MIT CSAIL Sze/Han组；韩国KAIST CAMELab（HBM-PIM，全奖免学费）、SNU HBM/CXL组；欧洲ETH SAFARI（Onur Mutlu内存，10.0）、EPFL ICT4SM郑晓晨组；新加坡NUS ST-NUS HELIX端侧存算企业实验室。套磁切入点：读一篇PIM或CXL论文，写500字总结并附上Verilator仿真MAC单元的小项目，展示动手能力。",
-    "beginnerPath": "今晚可上手：1) 安装Verilator，跑通一个8位MAC单元仿真；2) 阅读vLLM官方文档PagedAttention部分；3) 观看ETH Onur Mutlu的Computer Architecture公开课第1-2讲。免费资源：MIT Missing Semester学命令行，d2l.ai补深度学习基础，GitHub上Verilator示例项目。零算力焦虑，本地CPU即可完成。",
-    "studentStrategy": "避开纯调参内卷，聚焦内存墙与存算一体系统能力：用Verilator仿真MAC单元理解时钟与流水线，用DuckDB分析推理日志，用小学算术估算KV Cache带宽。最小成本建立复利：每周精读1篇PIM/CXL论文并写摘要，参与开源vLLM文档或测试，积累可展示的系统项目。"
+    "productAndCommercial": "物理AI正从Demo走向量产：Figure AI估值390亿美元，Physical Intelligence 200亿美元，NVIDIA物理AI年化营收250亿美元。2026上半年人形机器人出货智元8600台（39.5%）、宇树5600台（25.7%）、优必选1800台，全球均价降至2.96万美元。商业落地集中在工业巡检、矿山防爆（ROI 10-18个月）与物流搬运。成本结构上，多指触觉灵巧手占BOM 20-30%，是降本关键。深圳机器人产值2400亿元，中国供应链优势明显，但高端触觉传感器与VLA模型仍依赖海外。",
+    "techSummary": "世界模型与VLA（视觉-语言-动作）成为物理AI算法核心，Isaac Lab、Genesis、MuJoCo MJX等仿真平台降低数据采集成本。然而，LLM解码70%受限于内存带宽，HBM4单价31.5美元/GB，CXL池化延迟170-300ns，内存墙直接制约机器人实时推理。存算一体（PIM）可降耗70-80%、吞吐提升2-16倍，d-Matrix估值20亿美元。物理AI的竞争正从算法转向“算法+内存系统”的协同设计。",
+    "roleInsight": "高附加值岗位集中在世界模型算法工程师、VLA研究员、机器人系统架构师。美国应届博士起薪18-25万美元，资深30-45万，Lead超60万；中国应届40-70万人民币，资深80-150万，Lead 200万+；韩国KAIST/SNU博士起薪约8-12万美元（PPP购买力强，全奖免学费）。核心壁垒：理解内存带宽对推理延迟的影响、掌握Roofline分析、能协同设计模型与硬件。纯调参岗正被自动化工具替代，系统级思维是溢价关键。",
+    "labSpotlight": "美国CMU RI（机器人第一）、MIT CSAIL（Tedrake世界模型）、Stanford SAIL；韩国KAIST CAMELab（HBM-PIM，全奖免学费）、SNU；欧洲ETH RSL（ANYmal）、EPFL郑晓晨组（AI4MBSE，低显卡焦虑，直系推荐信）、MPI-IS（世界模型/触觉）；新加坡NUS ARC、NTU MMLab（Mundo&RoMA）。套磁切入点：展示对内存墙与物理AI结合的理解，附上Roofline分析小项目，比空谈热情更有效。",
+    "beginnerPath": "今晚可上手：1）哈佛CS249r《Machine Learning Systems》第四卷Physical AI免费开源，读内存墙章节；2）Genesis仿真平台pip安装，跑一个抓取Demo；3）用Roofline模型手算一次LLM解码的带宽需求。零算力焦虑：本地CPU即可完成算术推演，无需GPU。推荐资源：MIT Missing Semester、d2l.ai、Hugging Face LeRobot、鱼香ROS 2。",
+    "studentStrategy": "避开纯调参内卷，用最小算力建立“内存直觉+系统思维”复利。每周精读1篇Roofline相关论文，用纸笔推导带宽瓶颈；在GitHub复现一个小型VLA推理优化，记录延迟分解。长期看，能贯通算法与硬件的复合型人才在物理AI浪潮中稀缺且抗周期。"
   },
   "sprint": {
     "typeLabel": "Phase 1 · Lv.1 零基础起步体系",
-    "lang": "SystemVerilog · Verilator",
+    "lang": "Roofline · AI Memory",
     "seriesTitle": "自动化小白启蒙：工程基建 × 物理直觉 × 跨产业多语言初探",
-    "day": 5,
+    "day": 6,
     "totalDays": 10,
     "finalGoal": "零压力打通工程环境、控制直觉与 5 种前沿产业语言，完成后自动解锁 Phase 2 微项目实战",
-    "connectionHint": "承接Day 4用DuckDB秒查Parquet日志的列式分析直觉，今日进入硬件层，用SystemVerilog理解时钟沿与MAC单元；明日用小学算术读懂HBM内存墙与KV Cache。",
-    "title": "Day 5：AI 芯片时钟上升沿与乘加单元启蒙 (Clock & MAC Unit)（中英双语标题）",
+    "connectionHint": "承接Day 5的时钟与乘加单元，今天用算术理解内存带宽如何成为AI推理的隐形天花板；明天将用TypeScript定义防幻觉工具接口契约，把内存直觉转化为工程约束。",
+    "title": "Day 6：用小学算术读懂 HBM 内存墙与 KV Cache (Memory-Bound Intuition)（中英双语标题）",
     "duration": "18 分钟极速档 / 28 分钟深度档",
-    "desc": "用SystemVerilog和Verilator仿真一个带时钟的8位乘加单元，理解上升沿采样与AI芯片核心计算单元，承接昨日列式分析，铺垫明日内存墙。",
+    "desc": "从生活类比出发，用乘除法估算LLM解码的内存带宽需求，理解HBM与KV Cache的瓶颈；承接昨日MAC单元，铺垫明日工具接口契约设计。",
     "terms": [
       {
-        "en": "Clock Rising Edge",
-        "cn": "时钟上升沿：数字电路在此时刻采样信号，如同乐高拼装时“咔哒”一声卡紧的瞬间。"
+        "en": "Memory Wall",
+        "cn": "内存墙：处理器速度远快于内存带宽，导致数据搬运成为瓶颈"
       },
       {
-        "en": "MAC Unit",
-        "cn": "乘加单元：执行a*b+c的硬件模块，是AI芯片中矩阵乘法的基本积木。"
+        "en": "KV Cache",
+        "cn": "键值缓存：自回归生成时缓存历史Key/Value，避免重复计算，但占用大量显存带宽"
       },
       {
-        "en": "Testbench",
-        "cn": "测试平台：给硬件模块喂激励并检查输出的仿真环境，相当于给电路做“体检”。"
+        "en": "Roofline Model",
+        "cn": "屋顶线模型：用算术强度判断计算受限还是内存受限的直观工具"
       }
     ],
-    "essence": "时钟上升沿是同步电路的采样节拍，MAC单元在此时刻完成乘加并锁存结果；无数MAC并行即构成AI算力基础。",
-    "theory": "想象工厂流水线：时钟是传送带每“咔哒”一步，上升沿就是这一步的起点；MAC单元是工人，在每一步内完成a×b+c并把结果放到输出。Verilator把SystemVerilog编译成C++仿真，让你在CPU上就能观察每个时钟沿的变化。",
-    "industryLink": "HBM与存算一体芯片中，MAC单元直接嵌入DRAM或近内存，时钟沿决定吞吐；理解它才能看懂PIM降耗70-80%的原理，也是推理优化岗位的底层常识。",
+    "essence": "LLM解码每生成一个token，都要把模型权重和KV Cache从HBM搬到计算单元；带宽固定时，搬运量决定延迟，算力再强也白等。",
+    "theory": "想象你是一个厨师（GPU），菜谱（模型权重）放在远处仓库（HBM）。每做一道菜（生成一个token），你都要跑仓库取一次菜谱和已备好的半成品（KV Cache）。你切菜再快（算力强），取菜的路（带宽）堵了，出菜速度就卡在搬运上。这就是Memory-Bound。",
+    "industryLink": "物理AI机器人要求实时推理，VLA模型解码延迟直接决定控制频率；理解内存墙才能优化KV Cache、选择HBM或CXL方案，这是高薪算法岗与系统架构师的共同语言。",
     "challenges": [
       {
-        "q": "【排错实战】你用Verilator仿真MAC单元，发现输出始终为0，检查代码发现always_ff块中用了阻塞赋值“=”，且敏感列表只写了posedge clk。最可能的原因是？",
+        "q": "【排错实战】你部署一个7B模型到边缘机器人，GPU算力足够但生成每个token耗时200ms，远超预期。检查发现KV Cache占用显存带宽过高。最有效的第一步优化是？",
         "options": [
-          "A. 应该改用always_comb并去掉时钟",
-          "B. 时序逻辑应使用非阻塞赋值“<=”，且检查复位是否生效",
-          "C. Verilator不支持always_ff语法"
+          "A. 换更大算力的GPU",
+          "B. 量化KV Cache到INT8并启用PagedAttention",
+          "C. 增大batch size"
         ],
         "answer": 1,
-        "explain": "时序逻辑用非阻塞赋值避免竞争，且复位未初始化会导致输出恒0；Verilator完全支持always_ff。"
+        "explain": "算力已足够，瓶颈在带宽。量化KV Cache直接减少搬运字节数，PagedAttention减少碎片，是内存受限场景的高杠杆解法。换GPU不解决带宽瓶颈，增大batch反而加重缓存压力。"
       },
       {
-        "q": "【架构权衡】设计一个8位MAC单元用于边缘AI芯片，要求低功耗且面积小，以下哪种方案最合理？",
+        "q": "【架构权衡】设计一个机器人实时VLA推理系统，要求低延迟且成本可控。在HBM容量有限时，以下哪种策略最合理？",
         "options": [
-          "A. 采用流水线MAC，每周期完成一次乘加，牺牲少量延迟换吞吐",
-          "B. 使用组合逻辑直接乘加，无时钟，面积最小但功耗高",
-          "C. 用浮点MAC保证精度，忽略面积和功耗"
+          "A. 将KV Cache分层：热数据放HBM，冷数据放CXL池化内存",
+          "B. 全部KV Cache放HBM，不惜成本",
+          "C. 完全不用KV Cache，每次重新计算"
         ],
         "answer": 0,
-        "explain": "流水线MAC在时钟沿工作，平衡吞吐与功耗；组合逻辑无时钟难以同步且功耗高；浮点面积功耗远超边缘需求。"
+        "explain": "分层存储平衡延迟与成本：热数据在HBM保证速度，冷数据在CXL降低容量压力。全部放HBM成本过高，不用KV Cache则重复计算导致算力浪费。"
       }
     ],
-    "usageGuide": "深度档：本地安装Verilator（sudo apt install verilator），新建mac.sv和tb_mac.sv，运行verilator --binary --timing tb_mac.sv mac.sv && ./obj_dir/Vtb_mac，观察波形或打印输出。",
+    "usageGuide": "深度档：打开浏览器访问Roofline在线计算器（如https://roofline-model.org），输入你的模型参数量和HBM带宽，拖动算术强度滑块观察瓶颈切换点。",
     "steps": [
-      "【5 min】读懂第一性原理与产业映射：时钟沿如何驱动MAC",
+      "【5 min】读懂第一性原理与产业映射",
       "【8 min】完成上方 2 道交互式排错与架构权衡闯关",
       "【5 min】用 1 句大白话完成费曼输出并打卡"
     ],
-    "code": "module mac #(parameter W=8) (\n  input logic clk, rst_n,\n  input logic [W-1:0] a, b, c,\n  output logic [2*W-1:0] out\n);\n  always_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) out <= '0;\n    else out <= a * b + c;\n  end\nendmodule",
-    "feynmanPrompt": "用1句大白话向大一同学讲清：时钟上升沿和MAC单元在AI芯片里各扮演什么角色？",
-    "flashcardQ": "为什么时序逻辑要用非阻塞赋值？",
-    "flashcardA": "非阻塞赋值在时钟沿统一更新，避免多个always块之间的竞争冒险，保证仿真与综合行为一致。",
-    "verify": "用1句大白话向大一同学讲清：时钟上升沿和MAC单元在AI芯片里各扮演什么角色？"
+    "code": "# Roofline · AI Memory 估算片段\n# 模型：7B参数，FP16，HBM带宽=1.5 TB/s\nweights_bytes = 7e9 * 2  # 14 GB\nkv_cache_per_token = 2 * 32 * 4096 * 2  # 层数*隐藏维*FP16，约0.5 MB/token\nbatch = 1\nseq_len = 1024\ntotal_bytes = weights_bytes + batch * seq_len * kv_cache_per_token\n# 解码一个token需搬运全部权重+KV Cache\nbandwidth = 1.5e12  # B/s\nlatency = total_bytes / bandwidth\nprint(f\"理论解码延迟: {latency*1000:.1f} ms/token\")  # 约9.6 ms",
+    "feynmanPrompt": "用1句大白话向大一同学讲清：为什么GPU算力很强，生成token还是可能很慢？",
+    "flashcardQ": "KV Cache为什么能加速解码，却又可能成为瓶颈？",
+    "flashcardA": "它缓存历史Key/Value避免重复计算，节省算力；但每个token都要从HBM搬运全部缓存，带宽固定时缓存越大延迟越高，形成内存墙。",
+    "verify": "用1句大白话向大一同学讲清：为什么GPU算力很强，生成token还是可能很慢？"
   },
   "microWin": {
-    "title": "Day 5：AI 芯片时钟上升沿与乘加单元启蒙 (Clock & MAC Unit)（中英双语标题）",
+    "title": "Day 6：用小学算术读懂 HBM 内存墙与 KV Cache (Memory-Bound Intuition)（中英双语标题）",
     "duration": "约 15 分钟",
-    "desc": "用SystemVerilog和Verilator仿真一个带时钟的8位乘加单元，理解上升沿采样与AI芯片核心计算单元，承接昨日列式分析，铺垫明日内存墙。",
-    "code": "module mac #(parameter W=8) (\n  input logic clk, rst_n,\n  input logic [W-1:0] a, b, c,\n  output logic [2*W-1:0] out\n);\n  always_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) out <= '0;\n    else out <= a * b + c;\n  end\nendmodule",
-    "verify": "用1句大白话向大一同学讲清：时钟上升沿和MAC单元在AI芯片里各扮演什么角色？"
+    "desc": "从生活类比出发，用乘除法估算LLM解码的内存带宽需求，理解HBM与KV Cache的瓶颈；承接昨日MAC单元，铺垫明日工具接口契约设计。",
+    "code": "# Roofline · AI Memory 估算片段\n# 模型：7B参数，FP16，HBM带宽=1.5 TB/s\nweights_bytes = 7e9 * 2  # 14 GB\nkv_cache_per_token = 2 * 32 * 4096 * 2  # 层数*隐藏维*FP16，约0.5 MB/token\nbatch = 1\nseq_len = 1024\ntotal_bytes = weights_bytes + batch * seq_len * kv_cache_per_token\n# 解码一个token需搬运全部权重+KV Cache\nbandwidth = 1.5e12  # B/s\nlatency = total_bytes / bandwidth\nprint(f\"理论解码延迟: {latency*1000:.1f} ms/token\")  # 约9.6 ms",
+    "verify": "用1句大白话向大一同学讲清：为什么GPU算力很强，生成token还是可能很慢？"
   },
   "distilledSignals": [
     {
       "type": "前沿产品",
-      "shortTitle": "ComfyUI节点式扩散模型GUI",
-      "summary": "ComfyUI以图/节点界面提供强大模块化扩散模型后端，星标15万，让非专家也能搭建图像生成流水线，降低AI创作门槛。",
-      "takeaway": "节点化编排降低扩散模型使用门槛",
-      "url": "https://github.com/Comfy-Org/ComfyUI"
+      "shortTitle": "哈佛CS249r开源：物理AI系统教材",
+      "summary": "哈佛Edge团队发布《Machine Learning Systems》四卷本，覆盖基础、扩展、Agentic AI与Physical AI，GitHub星标超3万，免费开源，系统讲解内存墙与推理优化。",
+      "takeaway": "零成本系统学习物理AI全栈",
+      "url": "https://github.com/harvard-edge/cs249r_book"
     },
     {
       "type": "商业落地",
-      "shortTitle": "SK与NVIDIA扩大AI工厂内存合作",
-      "summary": "SK集团与NVIDIA扩大战略合作，覆盖AI工厂与下一代内存，SK海力士HBM4量产加速，巩固韩国在AI内存供应链主导地位。",
-      "takeaway": "HBM4量产绑定AI工厂需求",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
+      "shortTitle": "Fortune：锯齿前沿有了身体",
+      "summary": "Fortune报道物理AI商业落地进入“锯齿前沿”，能力突进但可靠性参差；工业场景ROI明确，但通用家庭场景仍需时间，创业者需找准切口。",
+      "takeaway": "落地要选ROI清晰的垂直场景",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
     },
     {
       "type": "商业与社区",
-      "shortTitle": "Marvell与SK海力士CXL近内存处理",
-      "summary": "Marvell Structera A与SK海力士CXL内存结合，实现近内存处理，加速AI基础设施，延迟170-300ns，为容量密集型推理提供池化内存方案。",
-      "takeaway": "CXL近内存处理降低推理TCO",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWERDRG9CZjNmaTd0MG4taU9xSmNfel9vZG1hSHg0akJVQWFzZDBFYjNFN0QzbHFZRDNvWTNDUGJpeHUzMnk5bzhiTGNSeTZmemtnTURMeVZDWDZZWlJXT2U3NnJYUXA1eWtIcHo4WFJuaVdNOFZaYXRFblJrT1BKdkxxa3hycXNNVW5wbm5yYkhVVS1odG5ZTXkzWXNwSjVTMFVCX1lR?oc=5"
+      "shortTitle": "全球人形机器人市场2025-2030",
+      "summary": "Yahoo Finance发布全球人形机器人市场报告，聚焦中美，Figure AI、Agility、Tesla、优必选、宇树等头部玩家在列，2026均价降至2.96万美元，量产竞赛加速。",
+      "takeaway": "中美双雄主导，成本快速下探",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWVhmNU4yS0xkOEVuU1NfdDF5UlhkSG9iNGdZLTNnUjNLVHZRQkZnb1ZWN1AzbjJ4SVJHa19zTXo1bHhQemF4czNyUGMtSGVPSHVUVkt2NUV1UHExajhNaEJWWlRueGNDMjRrUXh0ZXZPaUd6Z2libUQ1VE4zajJnQkNTc1JwNUhrR09TUXFVYVlIVmhLQmc?oc=5"
     },
     {
       "type": "岗位薪资",
-      "shortTitle": "内存系统架构师薪资坚挺",
-      "summary": "美国内存系统架构师应届硕士$150k-$180k，资深$220k-$300k；韩国KAIST博士起薪₩80M-$100M（PPP约$70k-$90k）；中国应届¥40-60万。核心壁垒是CXL与PIM协同设计。",
-      "takeaway": "内存墙岗位溢价明显",
-      "url": "https://github.com/vllm-project/vllm"
+      "shortTitle": "物理AI算法岗薪资：中美韩对比",
+      "summary": "世界模型/VLA算法岗美国应届18-25万美元，中国40-70万人民币，韩国8-12万美元（PPP强）；资深与Lead差距更大，核心壁垒在内存系统与算法协同设计能力。",
+      "takeaway": "系统级思维是薪资分水岭",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
     },
     {
       "type": "学术论文",
-      "shortTitle": "高带宽闪存扩展单GPU容量推理",
-      "summary": "论文提出延迟容忍的高带宽闪存集成方案，在单GPU上实现容量密集型LLM推理，缓解HBM容量瓶颈，为内存墙提供新思路。",
-      "takeaway": "闪存补容量，延迟换空间",
-      "url": "http://arxiv.org/abs/2612.17137v1"
+      "shortTitle": "生成式动作合成：从运动学演示推断",
+      "summary": "论文提出从运动学演示中生成机器人动作的方法，无需大量真实交互数据，降低物理AI训练成本，为世界模型提供新思路。",
+      "takeaway": "用演示数据降低训练门槛",
+      "url": "http://arxiv.org/abs/2612.17334v1"
     },
     {
       "type": "生态标准",
-      "shortTitle": "FeFET-RRAM存内计算协同量化",
-      "summary": "ASIQ提出自适应尺度整数量化与FeFET-RRAM存内计算协同设计，实现低比特Transformer精确推理，推动存算一体从论文走向芯片。",
-      "takeaway": "量化与存内计算协同设计",
-      "url": "http://arxiv.org/abs/2612.16186v1"
+      "shortTitle": "Genesis：通用机器人仿真平台",
+      "summary": "Genesis开源仿真平台星标超3万，支持通用机器人学习与具身AI，GPU加速，降低仿真环境搭建成本，成为物理AI社区新基建。",
+      "takeaway": "开源仿真降低物理AI门槛",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
     }
   ],
   "dailySpark": {
-    "triviaTitle": "第一个MAC单元竟来自导弹制导？",
-    "triviaBody": "1950年代，MIT仪器实验室为导弹制导开发了第一个数字乘加单元，用真空管实现a×b+c。后来它演变成CPU的ALU核心，如今AI芯片里成千上万个MAC并行工作。有趣的是，早期MAC的时钟频率只有几十kHz，而今天HBM-PIM中的MAC可跑在数百MHz，但瓶颈已从计算转向内存带宽。",
+    "triviaTitle": "为什么你的手机越用越慢？内存墙的百年历史",
+    "triviaBody": "1946年冯·诺依曼提出存储程序概念时，就埋下了“搬运瓶颈”的种子。今天CPU算力增长百万倍，内存带宽只增长千倍，差距就是内存墙。有趣的是，早期计算机用延迟线存储器，数据像传送带一样循环，取数要等——和今天GPU等HBM带宽异曲同工。",
     "skillTag": "工程思维",
-    "skillTitle": "用波形图定位时序Bug（Waveform Debugging）",
-    "skillBody": "仿真时打开波形（Verilator生成VCD），重点看时钟上升沿前后输入输出是否满足建立/保持时间。先看复位是否释放，再看数据是否在沿前稳定。这招能快速区分是逻辑错误还是时序违例。",
-    "quizQ": "为什么AI芯片里MAC单元要成千上万地并行？",
-    "quizA": "因为矩阵乘法可拆成大量独立乘加，并行MAC能在同一时钟沿完成更多计算，提升吞吐；但受内存带宽限制，需与存储层次协同设计。"
+    "skillTitle": "用Roofline快速判断瓶颈（Roofline Quick Check）",
+    "skillBody": "拿到任何模型，先算算术强度：FLOPs ÷ Bytes。若低于机器拐点（如H100约300），就是内存受限，优化方向是量化、缓存、融合算子；反之才是计算受限。一张纸一支笔，5分钟避免瞎调参。",
+    "quizQ": "7B模型FP16解码时算术强度大约是多少？",
+    "quizA": "每token约2×7e9 FLOPs，搬运约14GB，算术强度≈1 FLOP/Byte，远低于拐点，典型内存受限。"
   },
-  "quote": "信息是海，你是舟；每天只取一瓢，也能远航。",
-  "tip": "若感到信息过载，立即停止阅读，做3次深呼吸，起身走动2分钟。今日只需掌握时钟沿与MAC一个概念，其余可留到明日。",
+  "quote": "信息是海，你是舟；不必追浪，学会看星。",
+  "tip": "如果今天只记住“内存墙”三个字，就已经跑赢焦虑。设一个25分钟计时器，到点合上电脑，去散步10分钟——带宽需要休息，大脑也是。",
   "generatedBy": "GitHub Actions · 通义千问 (deepseek-v4.1-flash-1017)",
-  "updated_at_bjt": "2026-12-11 22:40:25 +08:00",
+  "updated_at_bjt": "2026-12-12 15:14:49 +08:00",
   "reading_budget_minutes": 36,
   "liveSignals": [
     {
       "type": "前沿产品",
-      "title": "Comfy-Org/ComfyUI (★150888): The most powerful and modular diffusion model GUI, api and backend with a graph/nodes inte",
-      "url": "https://github.com/Comfy-Org/ComfyUI"
+      "title": "harvard-edge/cs249r_book (★30453): Machine Learning Systems: Foundations, Scaling, Agentic AI, and Physical AI (Vols I–IV) • ",
+      "url": "https://github.com/harvard-edge/cs249r_book"
     },
     {
       "type": "前沿产品",
-      "title": "vllm-project/vllm (★98659): A high-throughput and memory-efficient inference and serving engine for LLMs",
-      "url": "https://github.com/vllm-project/vllm"
+      "title": "Genesis-Embodied-AI/genesis-world (★30409): Simulation platform for general-purpose robotics & embodied AI learning.",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world"
     },
     {
       "type": "商业落地",
-      "title": "SK Group and NVIDIA Expand Strategic Partnership Across AI Factories and Next-Generation Memory - SK hynix",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hcUhKM0trcFhPRF9sTDU4d2t6YVNfcG4zWmFTMHA0YWZBSXc3QUdPXzl5UzJVS1hpMDY1dTBra0pVaU9PZVVNbXlVV2FxejNhckw3ZU9FYkw3QVBUekhXY2l4UnVwMmx0a1RrbQ?oc=5"
+      "title": "The jagged frontier gets a body - Fortune",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUHloQWlNODlsR3dpZ3FWb2l4SzRfWEhHVVhSV2p5MjJrZWV5WE42dXp1U19IVlVjdFdCYWZBbWVqUW5tU2RGMVB2VXd2X2JzanJ0ZEoyT0dWcnlmNHp5YTlId0M4VnFpOVF5QTZoRmoxZEVadDR5aXNORGhxNjE2ZlM4VjMyTDh3TEZNeHpYQUk3ZEVzQmlWejZqNFI?oc=5"
     },
     {
       "type": "商业落地",
-      "title": "Accelerating AI Infrastructure with Marvell Structera A and SK hynix CXL Memory: Enabling Efficient Near-Memory Processing - Marvell Technology",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWERDRG9CZjNmaTd0MG4taU9xSmNfel9vZG1hSHg0akJVQWFzZDBFYjNFN0QzbHFZRDNvWTNDUGJpeHUzMnk5bzhiTGNSeTZmemtnTURMeVZDWDZZWlJXT2U3NnJYUXA1eWtIcHo4WFJuaVdNOFZaYXRFblJrT1BKdkxxa3hycXNNVW5wbm5yYkhVVS1odG5ZTXkzWXNwSjVTMFVCX1lR?oc=5"
+      "title": "Global Commercial Humanoid Robotics Market Research 2025-2030 with Focus on China and United States Featuring Figure AI, Agility, Tesla, UBTECH, Boston Dynamics, Apptronik, AgiBot, Unitree, and Leju - Yahoo Finance UK",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWVhmNU4yS0xkOEVuU1NfdDF5UlhkSG9iNGdZLTNnUjNLVHZRQkZnb1ZWN1AzbjJ4SVJHa19zTXo1bHhQemF4czNyUGMtSGVPSHVUVkt2NUV1UHExajhNaEJWWlRueGNDMjRrUXh0ZXZPaUd6Z2libUQ1VE4zajJnQkNTc1JwNUhrR09TUXFVYVlIVmhLQmc?oc=5"
     },
     {
       "type": "学术论文",
-      "title": "Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU",
-      "url": "http://arxiv.org/abs/2612.17137v1"
+      "title": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
+      "url": "http://arxiv.org/abs/2612.17334v1"
     },
     {
       "type": "学术论文",
-      "title": "ASIQ: Adaptive-Scale Integer Quantization and FeFET-RRAM Computing-in-Memory Co-Design for Accurate Low-Bit Transformer Inference",
-      "url": "http://arxiv.org/abs/2612.16186v1"
+      "title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+      "url": "http://arxiv.org/abs/2612.17331v1"
     }
   ]
 }
